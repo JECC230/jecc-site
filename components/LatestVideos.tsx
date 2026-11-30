@@ -8,15 +8,32 @@ import SectionHeading from './ui/SectionHeading';
 
 const CATEGORY_ICONS = { music: Music2, auto: CarFront } as const;
 
+const MONTHS = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'],
+} as const;
+
+// Chihuahua has been fixed at UTC-6 with no DST since 2022.
+const SITE_UTC_OFFSET_HOURS = -6;
+
+// Deterministic on purpose: toLocaleDateString() uses the runtime's timezone
+// and ICU data, so the static HTML (built in UTC on GitHub Actions) and the
+// visitor's browser could print different days — React #418 on hydrate.
+// Pinning the offset and the month names makes server and client agree.
+function formatDate(iso: string, lang: 'en' | 'es') {
+  const d = new Date(new Date(iso).getTime() + SITE_UTC_OFFSET_HOURS * 3_600_000);
+  const day = d.getUTCDate();
+  const month = MONTHS[lang][d.getUTCMonth()];
+  const year = d.getUTCFullYear();
+  return lang === 'es' ? `${day} ${month} ${year}` : `${month} ${day}, ${year}`;
+}
+
 // lib/latest-content.json is rewritten by scripts/fetch-content.js on a
 // 12-hour GitHub Actions schedule, which then redeploys the static export.
 export default function LatestVideos() {
   const { t, lang } = useLanguage();
   const videos = latest.youtube;
   if (videos.length === 0) return null;
-
-  const formatDate = (iso: string) =>
-    new Date(iso).toLocaleDateString(lang === 'es' ? 'es-MX' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' });
 
   return (
     <section id="latest" className="section-shell">
@@ -63,7 +80,7 @@ export default function LatestVideos() {
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="line-clamp-2 text-base leading-snug">{video.title}</h3>
                 <div className="mt-auto flex items-center justify-between pt-5 text-xs text-zinc-500 dark:text-zinc-400">
-                  <time dateTime={video.publishedAt}>{formatDate(video.publishedAt)}</time>
+                  <time dateTime={video.publishedAt}>{formatDate(video.publishedAt, lang)}</time>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </div>
               </div>

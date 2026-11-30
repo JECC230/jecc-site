@@ -62,7 +62,7 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-6xl px-6 pb-36 pt-4 sm:px-8 md:pb-28 lg:px-10">
         <p className="max-w-3xl text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">{t.legal.disclaimer}</p>
         <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-          © {new Date().getFullYear()} {SITE.name} · {SITE.location} · {t.footer.rights}
+          © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {SITE.name} · {SITE.location} · {t.footer.rights}
         </p>
       </div>
     </footer>

@@ -86,6 +86,6 @@
   }
 
   .kicker {
-    @apply text-xs font-semibold uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-glow;
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-glow;
   }
 }
