@@ -1,0 +1,46 @@
+# JECC — Juan Esteban Campos Cruz
+
+> Personal hub of Juan Esteban Campos Cruz (JECC), based in Chihuahua, MX: Software Engineer & Data Analyst, DJ & Music Producer, and Automotive Builder (Nissan 350Z / VQ35). The site is bilingual (English / Spanish).
+
+JECC builds clean systems by day — web apps, Android apps, data pipelines and automation — plays club sets by night (Tech House, Bass House, House, Afro House, UK Bass, French House, Nu-Disco), and documents two Nissan 350Z builds in the garage.
+
+## Site sections
+
+- [Hub](https://info.jecc.mx/): Overview of all three profiles, latest videos and featured work
+- [Code](https://info.jecc.mx/tech/): Software engineering profile, tech stack and featured projects
+- [Sound](https://info.jecc.mx/dj/): DJ & producer profile, genres, gear, live sets, discography and gigs
+- [Garage](https://info.jecc.mx/car/): Nissan 350Z builds (2003 VQ35DE manual, 2007 VQ35HR automatic) and their mod lists
+- [Media](https://info.jecc.mx/media/): Video and photo gallery across music and cars
+- [Contact](https://info.jecc.mx/contact/): Booking and project inquiries — contacto@jecc.mx
+
+## Software projects
+
+- [DeckCue](https://deckcue.jecc.mx/): Turns a DJ set recording plus its rekordbox play history into timestamped YouTube chapters; local-first, runs in the browser (Next.js, Tauri, TypeScript, Web Audio API)
+- [SmartHome App](https://github.com/JECC230/smarthome-frontend): Full-stack inventory and home-automation management system with centralized device control and real-time alerts (Next.js, Node.js, MySQL, REST API); backend at https://github.com/JECC230/smarthome-backend
+- [CoDi](https://github.com/JECC230/CoDi): Roommate-matching Android app with a swipe flow (Kotlin, Jetpack Compose, Firebase Auth, Cloud Firestore)
+- [ML Car Classifier](https://github.com/JECC230/ML_cars_v2): Image-classification model that sorts vehicles by type — cars, F1, motorcycles, SUVs, pickup trucks (Python, machine learning, computer vision)
+- Fleet Automation Engine: Private client project — cloud automation for fleet expiration and maintenance tracking with proactive alerts and automated reporting
+
+Tech stack: Java, Python, TypeScript, JavaScript, SQL, Kotlin, React, Next.js, Jetpack Compose, Tailwind CSS, Node.js, MySQL, AWS, Git, Google Apps Script, Mendix.
+
+## Music
+
+- [Electronic Press Kit (MavelPoint)](https://www.mavelpoint.com/artist/jecc/overview): Official EPK and booking availability
+- [Live events](https://www.mavelpoint.com/es/artist/jecc/events): Upcoming and past gigs
+- [Spotify](https://open.spotify.com/artist/5gkSgYJ9D9ppVOBkoollNi)
+- [Apple Music](https://music.apple.com/us/artist/jecc/1389364965)
+- [SoundCloud](https://soundcloud.com/user-249930961)
+- [YouTube](https://www.youtube.com/@jecc23): Live sets and mixes
+
+## Profiles
+
+- [GitHub](https://github.com/JECC230)
+- [Instagram](https://www.instagram.com/jecc23)
+- [TikTok](https://www.tiktok.com/@Jecc__23)
+- [Facebook](https://www.facebook.com/DJJECC)
+- [Linktree](https://linktr.ee/JECC_23)
+
+## Optional
+
+- [Privacy](https://info.jecc.mx/privacy/): Privacy policy
+- [Sitemap](https://info.jecc.mx/sitemap.xml)
