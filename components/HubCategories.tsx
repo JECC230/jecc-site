@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, Car, Code2, Disc3 } from 'lucide-react';
-import { CARS, PROJECTS } from '@/lib/data';
+import { CARS, CARS_COVER, PROJECTS } from '@/lib/data';
 import { DISCOGRAPHY } from '@/lib/discography';
 import { CONFIRMED_GIG_COUNT } from '@/lib/events';
 import { useLanguage } from '@/app/providers';
@@ -17,13 +17,13 @@ export default function HubCategories() {
   const c = t.home.categories;
 
   const panels = [
-    { id: 'tech', href: '/tech', icon: Code2, images: ['/assets/projects/deckcue.webp'], fit: 'object-top', facts: [`${PROJECTS.length} ${c.projects}`] },
-    { id: 'car', href: '/car', icon: Car, images: CARS.map((car) => car.cover), fit: 'object-center', facts: CARS.map((car) => `${car.year} · ${car.engine}`) },
+    { id: 'tech', href: '/tech', icon: Code2, image: '/assets/projects/deckcue.webp', fit: 'object-top', facts: [`${PROJECTS.length} ${c.projects}`] },
+    { id: 'car', href: '/car', icon: Car, image: CARS_COVER, fit: 'object-center', facts: CARS.map((car) => `${car.year} · ${car.engine}`) },
     {
       id: 'dj',
       href: '/dj',
       icon: Disc3,
-      images: ['/assets/press/broll-panorama-sunset.webp'],
+      image: '/assets/press/broll-panorama-sunset.webp',
       fit: 'object-center',
       facts: [`${CONFIRMED_GIG_COUNT} ${c.shows}`, `${DISCOGRAPHY.length} ${c.releases}`],
     },
@@ -42,27 +42,22 @@ export default function HubCategories() {
           {c.title}
         </h2>
         <div className="flex flex-col gap-3 md:flex-row">
-          {panels.map(({ id, href, icon: Icon, images, fit, facts }) => (
+          {panels.map(({ id, href, icon: Icon, image, fit, facts }) => (
             <Link
               key={id}
               href={href}
               className="group relative flex flex-col overflow-hidden rounded-3xl bg-zinc-950 text-white outline-none transition-[flex-grow] duration-500 ease-out focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-50 motion-reduce:transition-none dark:focus-visible:ring-offset-zinc-950 md:grow md:basis-0 md:hover:grow-[1.3] md:focus-visible:grow-[1.3]"
             >
-              {/* The photos sit above the copy, never under it. Both cars share the
-                  frame, stacked, so each one shows whole at every panel width. */}
-              <span className={cn('relative flex shrink-0 flex-col overflow-hidden md:h-52 lg:h-72 xl:h-80', images.length > 1 ? 'h-80' : 'h-64')}>
-                {images.map((src) => (
-                  <img
-                    key={src}
-                    src={src}
-                    alt=""
-                    className={cn(
-                      'min-h-0 w-full flex-1 object-cover transition-transform duration-700 ease-out motion-reduce:transition-none',
-                      fit,
-                      images.length === 1 && 'group-hover:scale-105 motion-reduce:group-hover:scale-100'
-                    )}
-                  />
-                ))}
+              {/* The photo sits above the copy, never under it. */}
+              <span className="relative block h-72 shrink-0 overflow-hidden md:h-52 lg:h-72 xl:h-80">
+                <img
+                  src={image}
+                  alt=""
+                  className={cn(
+                    'h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100',
+                    fit
+                  )}
+                />
                 <span aria-hidden className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-zinc-950 to-transparent" />
               </span>
               {/* Fixed width: the copy doesn't rewrap while the panel grows. */}

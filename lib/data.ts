@@ -274,10 +274,27 @@ export const CARS: CarBuild[] = [
   },
 ];
 
-// No real photos of either car are available from any account this site can
-// pull from automatically — left empty on purpose (see AutoSection's
-// "coming soon" placeholder) rather than fabricated/broken paths.
-export const AUTO_GALLERY: { src: ImageSrc; alt: string }[] = [];
+// Photos by JECC, plus four frames from the @jecc_23 Shorts (steering, engines,
+// wheel). Plates are painted out: keep it that way when adding more. Captions
+// live in i18n auto.gallery. `size` is the tile in the grid; the large, the wide
+// and the ten single ones fill it exactly, with no gaps.
+export const AUTO_GALLERY: { id: string; src: AssetPath; size?: 'large' | 'wide'; focus?: string }[] = [
+  { id: 'duo-front', src: '/assets/auto/350z-duo-front.webp', size: 'large' },
+  { id: '2003', src: '/assets/auto/350z-2003.webp' },
+  { id: '2007', src: '/assets/auto/350z-2007.webp', focus: '55% 50%' },
+  { id: '2003-steering', src: '/assets/auto/350z-2003-steering.webp' },
+  { id: '2003-wheel', src: '/assets/auto/350z-2003-wheel.webp', focus: '50% 80%' },
+  { id: 'duo-side', src: '/assets/auto/350z-duo-side.webp', size: 'wide', focus: '50% 42%' },
+  { id: '2003-engine', src: '/assets/auto/350z-2003-engine.webp' },
+  { id: '2007-engine', src: '/assets/auto/350z-2007-engine.webp', focus: '50% 25%' },
+  { id: '2007-front', src: '/assets/auto/350z-2007-front.webp', focus: '35% 50%' },
+  { id: 'duo-wings', src: '/assets/auto/350z-duo-wings.webp', focus: '50% 65%' },
+  { id: 'duo-headlight', src: '/assets/auto/350z-duo-headlight.webp', focus: '50% 40%' },
+  { id: 'duo-rear', src: '/assets/auto/350z-duo-rear.webp', focus: '0% 50%' },
+];
+
+// Both cars in one frame, for the hub.
+export const CARS_COVER: AssetPath = '/assets/auto/350z-duo-front.webp';
 
 // ---------------------------------------------------------------------------
 // E. Creative Media & Lifestyle

@@ -15,3 +15,6 @@ next-env.d.ts
 
 # Raw press clips: too heavy for the repo, linked through externalUrl in lib/epk.ts.
 /videos/
+
+# Original car photos (GPS data, plates): only the clean copies in public/assets/auto/ are published.
+/car/

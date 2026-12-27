@@ -2,14 +2,14 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Gauge, ImageOff } from 'lucide-react';
-import { AUTO_GALLERY, CARS } from '@/lib/data';
+import { ChevronDown, Gauge } from 'lucide-react';
+import { CARS } from '@/lib/data';
 import { useLanguage } from '@/app/providers';
 import SectionHeading from './ui/SectionHeading';
 import GlassCard from './ui/GlassCard';
 import Badge from './ui/Badge';
 import YoutubeEmbed from './ui/YoutubeEmbed';
-import SmartImage from './ui/SmartImage';
+import AutoGallery from './AutoGallery';
 import { cn } from '@/lib/utils';
 
 // A paint chip. The ring keeps Pearl White visible on light backgrounds and
@@ -28,7 +28,6 @@ export default function AutoSection() {
   const { t } = useLanguage();
   const [carId, setCarId] = useState(CARS[0].id);
   const [openCategory, setOpenCategory] = useState<string | null>(CARS[0].modCategories[0]?.id ?? null);
-  const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
 
   const car = CARS.find((c) => c.id === carId) ?? CARS[0];
 
@@ -151,62 +150,10 @@ export default function AutoSection() {
               ))}
             </motion.div>
           </AnimatePresence>
-
-          <h3 className="mb-4 mt-8 text-lg font-semibold">{t.auto.galleryTitle}</h3>
-          {AUTO_GALLERY.length > 0 ? (
-            <div className="grid grid-cols-2 gap-3">
-              {AUTO_GALLERY.map((image) => (
-                <button
-                  key={image.src}
-                  type="button"
-                  onClick={() => setLightboxSrc(image.src)}
-                  className="group overflow-hidden rounded-2xl border border-black/5 "
-                >
-                  <SmartImage
-                    src={image.src}
-                    alt={image.alt}
-                    wrapperClassName="aspect-square w-full"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-black/10 bg-black/[0.03] p-8 text-center text-zinc-600 dark:bg-white/[0.02] dark:text-zinc-400">
-              <ImageOff className="h-5 w-5" />
-              <p className="text-sm font-medium">{t.auto.galleryComingSoonTitle}</p>
-              <p className="text-xs">{t.auto.galleryComingSoonText}</p>
-            </div>
-          )}
         </div>
       </div>
 
-      <AnimatePresence>
-        {lightboxSrc && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setLightboxSrc(null)}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-6 backdrop-blur-sm"
-          >
-            <motion.div
-              initial={{ scale: 0.92 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.92 }}
-              className="max-h-[85vh] max-w-full"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <SmartImage
-                src={lightboxSrc}
-                alt=""
-                wrapperClassName="max-h-[85vh] max-w-full overflow-hidden rounded-2xl"
-                className="max-h-[85vh] max-w-full rounded-2xl object-contain"
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <AutoGallery />
     </section>
   );
 }
