@@ -19,11 +19,11 @@ export function ProjectGrid() {
         {PROJECTS.map((project, i) => (
           <motion.div
             key={project.id}
-            className={i === 0 ? 'md:col-span-2' : undefined}
+            className={project.image ? 'lg:col-span-2' : undefined}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.45, delay: i * 0.06 }}
+            transition={{ duration: 0.45, delay: (i % 2) * 0.08 }}
           >
             <ProjectCard
               project={project}

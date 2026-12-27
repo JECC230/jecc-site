@@ -8,16 +8,17 @@ JECC builds clean systems by day — web apps, Android apps, data pipelines and 
 
 - [Hub](https://info.jecc.mx/): Overview of all three profiles, latest videos and featured work
 - [Code](https://info.jecc.mx/tech/): Software engineering profile, tech stack and featured projects
-- [Sound](https://info.jecc.mx/dj/): Official DJ & producer press kit — upcoming and past events, biography, press photos, technical rider, booking, live sets and discography
-- [Garage](https://info.jecc.mx/car/): Nissan 350Z builds (2003 VQ35DE manual, 2007 VQ35HR automatic) and their mod lists
+- [DJ](https://info.jecc.mx/dj/): Official DJ & producer press kit — upcoming and past events, biography, press photos, technical rider, booking, live sets and discography
+- [Cars](https://info.jecc.mx/car/): Nissan 350Z builds (2003 VQ35DE manual, 2007 VQ35HR automatic) and their mod lists
 - [Media](https://info.jecc.mx/media/): Video and photo gallery across music and cars
 - [Contact](https://info.jecc.mx/contact/): Booking and project inquiries — contacto@jecc.mx
 
 ## Software projects
 
 - [DeckCue](https://deckcue.jecc.mx/): Turns a DJ set recording plus its rekordbox play history into timestamped YouTube chapters; local-first, runs in the browser (Next.js, Tauri, TypeScript, Web Audio API)
-- [SmartHome App](https://github.com/JECC230/smarthome-frontend): Full-stack inventory and home-automation management system with centralized device control and real-time alerts (Next.js, Node.js, MySQL, REST API); backend at https://github.com/JECC230/smarthome-backend
-- [CoDi](https://github.com/JECC230/CoDi): Roommate-matching Android app with a swipe flow (Kotlin, Jetpack Compose, Firebase Auth, Cloud Firestore)
+- SmartHome App: Full-stack inventory and home-automation management system with centralized device control and real-time alerts (Next.js, Node.js, MySQL, REST API)
+- [La Barber 777](https://www.labarber777.com): Website and online booking for a barbershop in Chihuahua, with prices and a digital loyalty card (Next.js, Tailwind CSS)
+- [CoDi](https://codi.jecc.mx/): Roommate-matching Android app with a swipe flow (Kotlin, Jetpack Compose, Firebase Auth, Cloud Firestore)
 - [ML Car Classifier](https://github.com/JECC230/ML_cars_v2): Image-classification model that sorts vehicles by type — cars, F1, motorcycles, SUVs, pickup trucks (Python, machine learning, computer vision)
 - Fleet Automation Engine: Private client project — cloud automation for fleet expiration and maintenance tracking with proactive alerts and automated reporting
 

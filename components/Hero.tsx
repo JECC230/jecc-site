@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLenis } from 'lenis/react';
-import { ArrowDown, ArrowRight, FileText, Mail } from 'lucide-react';
+import { ArrowDown, ArrowRight, Mail } from 'lucide-react';
 import { SITE } from '@/lib/data';
 import { useLanguage } from '@/app/providers';
 import Badge from './ui/Badge';
@@ -29,6 +29,8 @@ export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
+    // Under reduced motion the first role simply stays.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = setInterval(() => setRoleIndex((i) => (i + 1) % roles.length), 2600);
     return () => clearInterval(id);
   }, [roles.length]);
@@ -36,13 +38,13 @@ export default function Hero() {
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    if (lenis) lenis.scrollTo(el, { offset: -64 });
+    if (lenis) lenis.scrollTo(el, { offset: -80, immediate: window.matchMedia('(prefers-reduced-motion: reduce)').matches });
     else el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="hero" className="relative flex min-h-[100svh] items-center overflow-hidden">
-      <div className="section-shell !py-32">
+    <section id="hero" className="relative flex min-h-[92svh] items-center overflow-hidden">
+      <div className="section-shell !pb-24 !pt-28">
         <motion.div {...rise(0)} className="mb-8 flex flex-wrap gap-2">
           {t.hero.badges.map((badge) => {
             const Icon = BADGE_ICONS[badge.id as keyof typeof BADGE_ICONS];
@@ -76,7 +78,7 @@ export default function Hero() {
           </AnimatePresence>
         </motion.div>
 
-        <motion.p {...rise(0.24)} className="mt-6 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-lg">
+        <motion.p {...rise(0.24)} className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-800 dark:text-zinc-100 sm:text-xl">
           {t.hero.tagline}
         </motion.p>
 
@@ -92,26 +94,19 @@ export default function Hero() {
             <Mail className="h-4 w-4" />
             {t.hero.ctaContact}
           </Link>
-          <Link
-            href={SITE.epkUrl}
-            className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100"
-          >
-            <FileText className="h-4 w-4" />
-            {t.hero.ctaEpk}
-          </Link>
         </motion.div>
       </div>
 
       <motion.button
         type="button"
-        onClick={() => scrollTo('projects')}
+        onClick={() => scrollTo('categories')}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.6 }}
-        className="absolute bottom-28 left-1/2 hidden -translate-x-1/2 flex-col md:flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col md:flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-300"
       >
         {t.hero.scrollHint}
-        <ArrowDown className="h-4 w-4 animate-bounce" />
+        <ArrowDown className="h-4 w-4 animate-bounce motion-reduce:animate-none" />
       </motion.button>
     </section>
   );

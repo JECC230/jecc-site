@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { dictionaries, type Lang } from '@/lib/i18n';
 
 // ---------------------------------------------------------------------------
@@ -117,7 +118,10 @@ export function useLanguage() {
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider>
-      <LanguageProvider>{children}</LanguageProvider>
+      <LanguageProvider>
+        {/* Framer drops movement and keeps fades when the OS asks for less motion. */}
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      </LanguageProvider>
     </ThemeProvider>
   );
 }

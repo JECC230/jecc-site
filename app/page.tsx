@@ -1,4 +1,5 @@
 import Hero from '@/components/Hero';
+import HubCategories from '@/components/HubCategories';
 import MiniBio from '@/components/MiniBio';
 import ProjectsSection from '@/components/ProjectsSection';
 import LatestVideos from '@/components/LatestVideos';
@@ -9,10 +10,11 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <HubCategories />
+      <ExploreGrid />
       <ProjectsSection />
       <LatestVideos />
       <MiniBio />
-      <ExploreGrid />
       <StatsStrip />
     </>
   );

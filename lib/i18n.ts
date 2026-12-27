@@ -9,8 +9,8 @@ const en = {
   nav: {
     hero: 'Hub',
     tech: 'Code',
-    dj: 'Sound',
-    car: 'Garage',
+    dj: 'DJ',
+    car: 'Cars',
     media: 'Media',
     contact: 'Contact',
     homeLabel: 'Go to home',
@@ -47,6 +47,8 @@ const en = {
         'Turns a DJ set recording plus its rekordbox play history into timestamped YouTube chapters — local-first, everything runs in your browser.',
       'smarthome-app':
         'Full-stack inventory and home automation management system, split into its own frontend and backend, with centralized device control and real-time alerts.',
+      'la-barber-777':
+        'Website and online booking for a barbershop in Chihuahua: services with prices, appointments and a digital loyalty card.',
       codi: 'A roommate-matching Android app with a Tinder-style swipe flow, built with Kotlin and Jetpack Compose, Firebase Auth and reactive Cloud Firestore.',
       'fleet-automation-engine':
         'Cloud automation engine for fleet expiration and maintenance tracking, with proactive alerts and automated reporting.',
@@ -222,10 +224,17 @@ const en = {
     exploreIntro: 'Four sides of the same person — pick where you want to start.',
     cards: {
       tech: { title: 'Code', teaser: 'Software, data, and clean systems.' },
-      dj: { title: 'Sound', teaser: 'Sets, releases, and the gear behind the booth.' },
-      car: { title: 'Garage', teaser: 'The VQ35 build, mod by mod.' },
+      dj: { title: 'DJ', teaser: 'Sets, releases, and the gear behind the booth.' },
+      car: { title: 'Cars', teaser: 'Two VQ35-powered 350Zs, mod by mod.' },
       media: { title: 'Media', teaser: 'Photography, setup, and everyday aesthetic.' },
     } as Record<string, { title: string; teaser: string }>,
+    categories: { title: 'Where do you want to start?', projects: 'projects', shows: 'live shows', releases: 'releases' },
+    explore: {
+      car: 'A manual and an automatic, both with a VQ35. Every part has its reason.',
+      mods: 'mods',
+      lastShow: 'Latest show',
+      mediaAlt: 'JECC and Le Prof in the rooftop booth at dusk',
+    },
     statsProjects: 'Projects shipped',
     statsTracks: 'Tracks released',
     statsGigs: 'Live performances',
@@ -257,10 +266,10 @@ const en = {
     title: 'Fresh from the channels',
     intro: 'The newest uploads from both channels — sound and garage — refreshed automatically twice a day.',
     filterLabel: 'Filter videos',
-    filters: { all: 'All', music: 'Music', auto: 'Garage', video: 'Full sets', live: 'Live Sets', studio: 'Studio Sets', short: 'Shorts' },
+    filters: { all: 'All', music: 'Music', auto: 'Cars', video: 'Full sets', live: 'Live Sets', studio: 'Studio Sets', short: 'Shorts' },
     sets: { live: 'Live Set', studio: 'Studio Set' },
     kinds: { video: 'Video', short: 'Short' },
-    categories: { music: 'Music', auto: 'Garage' },
+    categories: { music: 'Music', auto: 'Cars' },
     watch: 'Watch on YouTube',
   },
   modal: { close: 'Close' },
@@ -280,9 +289,10 @@ const en = {
   projectsHub: {
     kicker: 'Project Hub',
     title: 'Things I build and ship',
-    intro: 'Products running in production, open-source work, and client systems — each with a link to the real thing.',
+    intro: 'Products running in production, open-source work, and client systems.',
     live: 'Live',
-    open: 'Open app',
+    open: 'Visit',
+    screenshotAlt: 'Screenshot of',
   },
   legal: {
     brandTagline: 'Code, sound, and builds from Chihuahua, MX.',
@@ -351,8 +361,8 @@ const es: typeof en = {
   nav: {
     hero: 'Hub',
     tech: 'Código',
-    dj: 'Sonido',
-    car: 'Garage',
+    dj: 'DJ',
+    car: 'Carros',
     media: 'Media',
     contact: 'Contacto',
     homeLabel: 'Ir al inicio',
@@ -389,6 +399,8 @@ const es: typeof en = {
         'Convierte la grabación de un set y su historial de rekordbox en capítulos de YouTube con timestamps — local-first, todo corre en tu navegador.',
       'smarthome-app':
         'Sistema full-stack de inventario y gestión de automatización del hogar, dividido en su propio frontend y backend, con control centralizado de dispositivos y alertas en tiempo real.',
+      'la-barber-777':
+        'Sitio y citas en línea para una barbería de Chihuahua: servicios con precios, agenda y tarjeta de sellos digital.',
       codi: 'App de Android para encontrar roomies compatibles con dinámica de swipe estilo Tinder, construida con Kotlin y Jetpack Compose, autenticación con Firebase y Cloud Firestore reactivo.',
       'fleet-automation-engine':
         'Motor de automatización en la nube para el control de vencimientos de flotas y mantenimientos, con alertas proactivas y reportes automatizados.',
@@ -563,9 +575,16 @@ const es: typeof en = {
     exploreIntro: 'Cuatro facetas de la misma persona — elige por dónde empezar.',
     cards: {
       tech: { title: 'Código', teaser: 'Software, datos y sistemas limpios.' },
-      dj: { title: 'Sonido', teaser: 'Sets, lanzamientos y el equipo detrás de la cabina.' },
-      car: { title: 'Garage', teaser: 'El proyecto VQ35, modificación por modificación.' },
+      dj: { title: 'DJ', teaser: 'Sets, lanzamientos y el equipo detrás de la cabina.' },
+      car: { title: 'Carros', teaser: 'Dos 350Z con motor VQ35, pieza por pieza.' },
       media: { title: 'Media', teaser: 'Fotografía, setup y estética cotidiana.' },
+    },
+    categories: { title: '¿Por dónde quieres empezar?', projects: 'proyectos', shows: 'shows en vivo', releases: 'lanzamientos' },
+    explore: {
+      car: 'Uno manual y uno automático, los dos con VQ35. Cada pieza tiene su razón.',
+      mods: 'modificaciones',
+      lastShow: 'Último show',
+      mediaAlt: 'JECC y Le Prof en la cabina de la azotea al atardecer',
     },
     statsProjects: 'Proyectos entregados',
     statsTracks: 'Lanzamientos musicales',
@@ -598,10 +617,10 @@ const es: typeof en = {
     title: 'Recién salido de los canales',
     intro: 'Lo más nuevo de ambos canales — sonido y garage — actualizado automáticamente dos veces al día.',
     filterLabel: 'Filtrar videos',
-    filters: { all: 'Todo', music: 'Música', auto: 'Garage', video: 'Sets completos', live: 'Live Sets', studio: 'Studio Sets', short: 'Shorts' },
+    filters: { all: 'Todo', music: 'Música', auto: 'Carros', video: 'Sets completos', live: 'Live Sets', studio: 'Studio Sets', short: 'Shorts' },
     sets: { live: 'Live Set', studio: 'Studio Set' },
     kinds: { video: 'Video', short: 'Short' },
-    categories: { music: 'Música', auto: 'Garage' },
+    categories: { music: 'Música', auto: 'Carros' },
     watch: 'Ver en YouTube',
   },
   modal: { close: 'Cerrar' },
@@ -621,9 +640,10 @@ const es: typeof en = {
   projectsHub: {
     kicker: 'Hub de Proyectos',
     title: 'Lo que construyo y lanzo',
-    intro: 'Productos en producción, trabajo open-source y sistemas para clientes — cada uno con enlace a lo real.',
+    intro: 'Productos en producción, trabajo open-source y sistemas para clientes.',
     live: 'En vivo',
-    open: 'Abrir app',
+    open: 'Visitar',
+    screenshotAlt: 'Captura de',
   },
   legal: {
     brandTagline: 'Código, sonido y builds desde Chihuahua, MX.',

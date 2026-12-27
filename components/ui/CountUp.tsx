@@ -10,6 +10,10 @@ export default function CountUp({ value, duration = 1.2 }: { value: number; dura
 
   useEffect(() => {
     if (!inView) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplay(value);
+      return;
+    }
     let start: number | null = null;
     let raf = 0;
     const step = (ts: number) => {

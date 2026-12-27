@@ -82,12 +82,14 @@ export type Project = {
   id: string;
   title: string;
   tags: string[];
-  // '' = no image yet (the card falls back to its placeholder).
+  // Screenshot. Projects with one get a double-width card.
   image: ImageSrc | '';
   // `key` looks up its display label in lib/i18n.ts (tech.linkLabels) so it's bilingual.
   links: { key: 'frontend' | 'backend' | 'view'; href: HttpsUrl }[];
   // Public, running product URL — shown as the card's primary action.
   live?: HttpsUrl;
+  // Client work: the card says so instead of linking anywhere.
+  isPrivate?: true;
   // Expensive AI / API capability shown as a "Pro" teaser (label in
   // lib/i18n.ts tech.pro.features[id]). The button only opens a modal — no
   // request is made and no endpoint exists behind it.
@@ -95,14 +97,13 @@ export type Project = {
 };
 
 // Descriptions live in lib/i18n.ts (dictionaries.<lang>.tech.projects[id]) so they're bilingual.
-// Repos verified live on github.com/JECC230 — Fleet Automation Engine is a private/client
-// project, so it ships without a public link.
+// The order fills the 3-column grid: every row holds one double and one single card.
 export const PROJECTS: Project[] = [
   {
     id: 'deckcue',
     title: 'DeckCue',
     tags: ['Next.js', 'Tauri', 'TypeScript', 'Web Audio API'],
-    image: '',
+    image: '/assets/projects/deckcue.webp',
     links: [],
     live: 'https://deckcue.jecc.mx/',
     pro: 'song-recognition',
@@ -111,31 +112,38 @@ export const PROJECTS: Project[] = [
     id: 'smarthome-app',
     title: 'SmartHome App',
     tags: ['Next.js', 'Node.js', 'MySQL', 'REST API'],
-    image: '/assets/projects/smarthome.jpg',
-    links: [
-      { key: 'frontend', href: 'https://github.com/JECC230/smarthome-frontend' },
-      { key: 'backend', href: 'https://github.com/JECC230/smarthome-backend' },
-    ],
-  },
-  {
-    id: 'codi',
-    title: 'CoDi',
-    tags: ['Kotlin', 'Jetpack Compose', 'Firebase', 'Firestore'],
-    image: '/assets/projects/codi.jpg',
-    links: [{ key: 'view', href: 'https://github.com/JECC230/CoDi' }],
+    image: '',
+    links: [],
   },
   {
     id: 'fleet-automation-engine',
     title: 'Fleet Automation Engine',
     tags: ['Cloud', 'Automation', 'SQL', 'Alerting'],
-    image: '/assets/projects/fleet.jpg',
+    image: '',
     links: [],
+    isPrivate: true,
+  },
+  {
+    id: 'la-barber-777',
+    title: 'La Barber 777',
+    tags: ['Next.js', 'Tailwind CSS'],
+    image: '/assets/projects/la-barber-777.webp',
+    links: [],
+    live: 'https://www.labarber777.com',
+  },
+  {
+    id: 'codi',
+    title: 'CoDi',
+    tags: ['Kotlin', 'Jetpack Compose', 'Firebase', 'Firestore'],
+    image: '/assets/projects/codi.webp',
+    links: [],
+    live: 'https://codi.jecc.mx/',
   },
   {
     id: 'ml-car-classifier',
     title: 'ML Car Classifier',
     tags: ['Python', 'Machine Learning', 'Computer Vision'],
-    image: '/assets/projects/ml-cars.jpg',
+    image: '',
     links: [{ key: 'view', href: 'https://github.com/JECC230/ML_cars_v2' }],
     pro: 'live-classifier',
   },
@@ -215,6 +223,8 @@ export type CarBuild = {
   // Paint, shown as a swatch next to the car's name. `id` looks up the
   // bilingual name in i18n auto.colors.
   color: { id: string; hex: string };
+  // Frame from this car's own Shorts on @jecc_23, in public/assets/auto/.
+  cover: AssetPath;
   // Build / maintenance videos for this car, shown when its tab is selected.
   videos: { id: string; title: string }[];
   modCategories: ModCategory[];
@@ -231,6 +241,7 @@ export const CARS: CarBuild[] = [
     trans: 'Manual',
     badges: ['launch-control'],
     color: { id: 'silverstone', hex: '#8e9196' },
+    cover: '/assets/auto/350z-2003.webp',
     videos: [VIDEO.battery, VIDEO.interior, VIDEO.duo],
     modCategories: [
       { id: 'intake', modIds: ['plenum-spacer-z1', 'throttle-body-spacer', 'long-intake'] },
@@ -250,6 +261,7 @@ export const CARS: CarBuild[] = [
     trans: 'Automatic',
     badges: [],
     color: { id: 'pearl-white', hex: '#f5f4ef' },
+    cover: '/assets/auto/350z-2007.webp',
     videos: [VIDEO.hrExhaust, VIDEO.duo],
     modCategories: [
       { id: 'intake', modIds: ['stillen-intake'] },

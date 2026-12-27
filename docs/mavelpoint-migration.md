@@ -61,7 +61,7 @@ y la línea de `public/llms.txt`.
 - [ ] Logo en vector (SVG o PDF).
 - [ ] Crédito de fotografía y permiso de uso en prensa.
 - [x] Clips limpios (B-roll sin texto): los 7 están publicados en el kit, con enlace directo a Drive. Ver [Clips limpios](#clips-limpios).
-- [ ] Reemplazar en Drive `epic centro n.MOV` y `hard rock n.MOV` por sus copias sin GPS: lo que está subido son los originales. Con "Administrar versiones" se conserva el enlace.
+- [x] Reemplazar en Drive `epic centro n.MOV` y `hard rock n.MOV` por sus copias sin GPS. Comprobado el 27 de diciembre de 2026: los archivos de Drive ya no llevan ubicación.
 - [x] Catálogo completo (23 lanzamientos) con portada local y enlaces verificados.
 - [ ] Spotify de FAIRLADY, 80's Disco y SYNC: sin enlace verificado, el modal no muestra ese botón.
 - [ ] HyperFollow de Gold Song, Step It Up, Stand With You y Lucky Red: tienen Spotify y Apple Music.
@@ -71,7 +71,7 @@ y la línea de `public/llms.txt`.
 
 Revisados el 27 de diciembre de 2026. Suman 441 MB y todos son verticales. En los fotogramas revisados no hay textos ni subtítulos encima, solo letreros propios del lugar. `videos/` está en `.gitignore`: el archivo más grande pasa el límite de 100 MB por archivo de GitHub.
 
-| Archivo | Duración | Resolución | Peso | Evento | GPS | Enlace |
+| Archivo | Duración | Resolución | Peso | Evento | GPS en el original | Enlace |
 |---|---|---|---|---|---|---|
 | `epic centro n.MOV` | 1:31 | 1080 × 1920 | 121 MB | Open Decks, 2026-09-10 | Sí | [Drive](https://drive.google.com/file/d/1j7BC1DPMQ3kgT18AfKAw7MwBAvoEE-W8/view) |
 | `epic centro.mov` | 0:28 | 2160 × 3840 | 78 MB | Open Decks, 2026-09-10 | No | [Drive](https://drive.google.com/file/d/1Ng6gkvMz5VutKuc-lE8LwX3gc7HBRGyY/view) |
@@ -81,7 +81,7 @@ Revisados el 27 de diciembre de 2026. Suman 441 MB y todos son verticales. En lo
 | `panorama azotea.MP4` | 2:39 | 720 × 1280 | 62 MB | Le Prof B2B JECC, 2026-11-15 | No | [Drive](https://drive.google.com/file/d/1Wb-G-SxSor1l8oBHv2ljWlhYMPwMxy52/view) |
 | `panorama la azotea.mov` | 0:09 | 720 × 1280 | 4 MB | Le Prof B2B JECC, 2026-11-15 | No | [Drive](https://drive.google.com/file/d/1KlTILpvKxlMcZqp1WiVvLdvTLhuRzsAl/view) |
 
-Los marcados con GPS llevan en sus metadatos la ubicación exacta y el modelo del teléfono. Sus copias limpias se generan así, sin recomprimir:
+Los originales marcados con GPS llevan en sus metadatos la ubicación exacta y el modelo del teléfono; en Drive están sus copias limpias, generadas así, sin recomprimir:
 
 ```bash
 ffmpeg -i "entrada.MOV" -map 0:v:0 -map 0:a:0 -c copy -map_metadata -1 "salida.mov"
