@@ -223,7 +223,7 @@ export type CarBuild = {
   // Paint, shown as a swatch next to the car's name. `id` looks up the
   // bilingual name in i18n auto.colors.
   color: { id: string; hex: string };
-  // Frame from this car's own Shorts on @jecc_23, in public/assets/auto/.
+  // 4:3 photo of this car, whole and centred, in public/assets/auto/. No plates.
   cover: AssetPath;
   // Build / maintenance videos for this car, shown when its tab is selected.
   videos: { id: string; title: string }[];
