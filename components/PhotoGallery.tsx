@@ -2,7 +2,7 @@
 
 import { useState, type KeyboardEvent } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { AUTO_GALLERY } from '@/lib/data';
+import type { GalleryPhoto } from '@/lib/data';
 import { useLanguage } from '@/app/providers';
 import { cn } from '@/lib/utils';
 import Modal from './ui/Modal';
@@ -11,30 +11,44 @@ import { BTN_SECONDARY, MUTED } from './dj/styles';
 
 const SPAN = { large: 'col-span-2 row-span-2', wide: 'col-span-2' } as const;
 
-export default function AutoGallery() {
+// Photo grid that opens in a viewer with arrows. `captions` are keyed by photo id.
+export default function PhotoGallery({
+  id,
+  title,
+  intro,
+  photos,
+  captions,
+}: {
+  id: string;
+  title: string;
+  intro?: string;
+  photos: GalleryPhoto[];
+  captions: Record<string, string>;
+}) {
   const { t } = useLanguage();
   const [index, setIndex] = useState<number | null>(null);
 
-  const photo = index === null ? null : AUTO_GALLERY[index];
-  const step = (by: number) => setIndex((i) => (i === null ? i : (i + by + AUTO_GALLERY.length) % AUTO_GALLERY.length));
+  const photo = index === null ? null : photos[index];
+  const step = (by: number) => setIndex((i) => (i === null ? i : (i + by + photos.length) % photos.length));
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'ArrowLeft') step(-1);
     if (e.key === 'ArrowRight') step(1);
   };
 
   return (
-    <section aria-labelledby="auto-gallery-title">
-      <h3 id="auto-gallery-title" className="mb-4 text-lg font-semibold">
-        {t.auto.galleryTitle}
+    <section id={id} aria-labelledby={`${id}-title`} className="mb-16 scroll-mt-28">
+      <h3 id={`${id}-title`} className="text-lg font-semibold">
+        {title}
       </h3>
-      <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {AUTO_GALLERY.map((item, i) => (
+      {intro && <p className={cn('mt-1 max-w-2xl text-sm', MUTED)}>{intro}</p>}
+      <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {photos.map((item, i) => (
           <li key={item.id} className={cn(item.size ? SPAN[item.size] : 'aspect-square', item.size === 'large' && 'aspect-square')}>
             <button
               type="button"
               onClick={() => setIndex(i)}
               aria-haspopup="dialog"
-              aria-label={`${t.auto.viewPhoto}: ${t.auto.gallery[item.id]}`}
+              aria-label={`${t.auto.viewPhoto}: ${captions[item.id]}`}
               className="group block h-full w-full overflow-hidden rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-50 dark:focus-visible:ring-red-400 dark:focus-visible:ring-offset-zinc-950"
             >
               <SmartImage
@@ -52,7 +66,7 @@ export default function AutoGallery() {
       <Modal
         open={photo !== null}
         onClose={() => setIndex(null)}
-        title={photo ? t.auto.gallery[photo.id] : ''}
+        title={photo ? captions[photo.id] : ''}
         className="max-w-4xl bg-white/95 dark:bg-zinc-900/95"
       >
         {photo && index !== null && (
@@ -60,7 +74,7 @@ export default function AutoGallery() {
             <SmartImage
               key={photo.id}
               src={photo.src}
-              alt={t.auto.gallery[photo.id]}
+              alt={captions[photo.id]}
               wrapperClassName="mt-5 h-[58vh] overflow-hidden rounded-2xl"
               className="h-full w-full object-contain"
             />
@@ -69,7 +83,7 @@ export default function AutoGallery() {
                 <ChevronLeft className="h-4 w-4" aria-hidden />
               </button>
               <p aria-live="polite" className={cn('text-sm tabular-nums', MUTED)}>
-                {index + 1} / {AUTO_GALLERY.length}
+                {index + 1} / {photos.length}
               </p>
               <button type="button" onClick={() => step(1)} aria-label={t.auto.nextPhoto} className={BTN_SECONDARY}>
                 <ChevronRight className="h-4 w-4" aria-hidden />

@@ -10,7 +10,7 @@ JECC builds clean systems by day — web apps, Android apps, data pipelines and 
 - [Code](https://info.jecc.mx/tech/): Software engineering profile, tech stack and featured projects
 - [DJ](https://info.jecc.mx/dj/): Official DJ & producer press kit — upcoming and past events, biography, press photos, technical rider, booking, live sets and discography
 - [Cars](https://info.jecc.mx/car/): Nissan 350Z builds (2003 VQ35DE manual, 2007 VQ35HR automatic) and their mod lists
-- [Media](https://info.jecc.mx/media/): Video and photo gallery across music and cars
+- [Media](https://info.jecc.mx/media/): Style and portraits, sneakers (Vite Cours) and tech setup
 - [Contact](https://info.jecc.mx/contact/): Booking and project inquiries — contacto@jecc.mx
 
 ## Software projects
@@ -36,8 +36,13 @@ Tech stack: Java, Python, TypeScript, JavaScript, SQL, Kotlin, React, Next.js, J
 ## Profiles
 
 - [GitHub](https://github.com/JECC230)
-- [Instagram](https://www.instagram.com/jecc23)
-- [TikTok](https://www.tiktok.com/@Jecc__23)
+- [Instagram, DJ](https://www.instagram.com/jecc23)
+- [TikTok, DJ](https://www.tiktok.com/@jecc__23)
+- [Instagram, cars](https://www.instagram.com/___jecc___/)
+- [TikTok, cars](https://www.tiktok.com/@jecc23)
+- [YouTube, cars](https://www.youtube.com/@JECC_23)
+- [Instagram, sneakers (Vite Cours)](https://www.instagram.com/vite_cours/)
+- [YouTube, sneakers (Vite Cours)](https://www.youtube.com/@vitecours2454)
 - [Facebook](https://www.facebook.com/DJJECC)
 - [Linktree](https://linktr.ee/JECC_23)
 

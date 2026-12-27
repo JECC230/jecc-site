@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Gauge, Play } from 'lucide-react';
-import { CARS } from '@/lib/data';
+import { ChevronDown, Gauge } from 'lucide-react';
+import { AUTO_GALLERY, CARS } from '@/lib/data';
 import { SOCIAL_PROFILES } from '@/lib/links';
 import type { Video } from '@/lib/videos';
 import { useLanguage } from '@/app/providers';
@@ -11,8 +11,9 @@ import SectionHeading from './ui/SectionHeading';
 import GlassCard from './ui/GlassCard';
 import Badge from './ui/Badge';
 import { RAIL } from './dj/Rail';
-import AutoGallery from './AutoGallery';
 import InstagramCard from './InstagramCard';
+import PhotoGallery from './PhotoGallery';
+import VideoCard from './VideoCard';
 import VideoGallery from './VideoGallery';
 import VideoModal from './VideoModal';
 import { cn } from '@/lib/utils';
@@ -162,42 +163,22 @@ export default function AutoSection({ videos }: { videos: Video[] }) {
           >
             {car.videos.map((video) => (
               <li key={video.id} className="w-60 shrink-0 snap-start sm:w-auto">
-                <button
-                  type="button"
-                  onClick={() => setPlaying({ id: video.id, title: video.title[lang] })}
-                  aria-haspopup="dialog"
-                  className="group relative block w-full rounded-2xl text-left outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-50 dark:focus-visible:ring-red-400 dark:focus-visible:ring-offset-zinc-950"
-                >
-                  <span className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-zinc-200 dark:bg-zinc-900">
-                    {/* The Short's own vertical frame; the player loads on click. */}
-                    <img
-                      src={`https://i.ytimg.com/vi/${video.id}/oar2.jpg`}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                    />
-                    {/* Darkens the button's corner, so the red reads on any photo. */}
-                    <span aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(0,0,0,0.75),transparent_55%)]" />
-                    <span className="absolute bottom-4 left-4 flex h-11 w-11 items-center justify-center rounded-full bg-red-600 text-white transition-colors group-hover:bg-red-700">
-                      <Play className="h-4 w-4 translate-x-px" fill="currentColor" aria-hidden />
-                    </span>
-                  </span>
-                  <span className="mt-3 line-clamp-2 text-base font-semibold leading-snug group-hover:text-red-700 dark:group-hover:text-red-400">
-                    <span className="sr-only">{t.auto.playVideo}: </span>
-                    {video.title[lang]}
-                  </span>
-                </button>
+                <VideoCard
+                  title={video.title[lang]}
+                  thumbnail={`https://i.ytimg.com/vi/${video.id}/oar2.jpg`}
+                  aspect="aspect-[4/5]"
+                  onPlay={() => setPlaying({ id: video.id, title: video.title[lang] })}
+                />
               </li>
             ))}
           </motion.ul>
         </AnimatePresence>
       </section>
 
-      <AutoGallery />
+      <PhotoGallery id="photos" title={t.auto.galleryTitle} photos={AUTO_GALLERY} captions={t.auto.gallery} />
 
       {videos.length > 0 && (
-        <section id="videos" aria-labelledby="videos-title" className="mb-16 mt-16 scroll-mt-28">
+        <section id="videos" aria-labelledby="videos-title" className="mb-16 scroll-mt-28">
           <h3 id="videos-title" className="text-lg font-semibold">
             {t.auto.channelTitle}
           </h3>
@@ -216,6 +197,7 @@ export default function AutoSection({ videos }: { videos: Video[] }) {
         handle="@___jecc___"
         href={SOCIAL_PROFILES.instagramCars}
         description={t.instagram.cars}
+        tiktok={{ handle: '@jecc23', href: SOCIAL_PROFILES.tiktokCars }}
         photos={[
           { src: '/assets/auto/350z-duo-side.webp', focus: '62% 50%' },
           { src: '/assets/auto/350z-2007-front.webp', focus: '35% 50%' },

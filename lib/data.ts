@@ -283,7 +283,9 @@ export const CARS: CarBuild[] = [
 // wheel). Plates are painted out: keep it that way when adding more. Captions
 // live in i18n auto.gallery. `size` is the tile in the grid; the large, the wide
 // and the ten single ones fill it exactly, with no gaps.
-export const AUTO_GALLERY: { id: string; src: AssetPath; size?: 'large' | 'wide'; focus?: string }[] = [
+export type GalleryPhoto = { id: string; src: AssetPath; size?: 'large' | 'wide'; focus?: string };
+
+export const AUTO_GALLERY: GalleryPhoto[] = [
   { id: 'duo-front', src: '/assets/auto/350z-duo-front.webp', size: 'large' },
   { id: '2003', src: '/assets/auto/350z-2003.webp' },
   { id: '2007', src: '/assets/auto/350z-2007.webp', focus: '55% 50%' },
@@ -304,19 +306,22 @@ export const CARS_COVER: AssetPath = '/assets/auto/350z-duo-front.webp';
 // ---------------------------------------------------------------------------
 // E. Creative Media & Lifestyle
 // ---------------------------------------------------------------------------
-export type GalleryImage = { src: ImageSrc; alt: string; category: 'concerts' };
+// Captions live in i18n media.portraits. One large and four single tiles fill
+// the grid exactly.
+export const PORTRAITS: GalleryPhoto[] = [
+  { id: 'astro-boy', src: '/assets/press/jecc-epicentro-foro.jpg', size: 'large', focus: '50% 20%' },
+  { id: 'studio', src: '/assets/press/jecc-portrait.jpg' },
+  { id: 'rooftop', src: '/assets/press/broll-panorama-sunset.webp' },
+  { id: 'poolside', src: '/assets/gigs/hard-rock-riviera-maya-2025-09-02.webp', focus: '100% 50%' },
+  { id: 'jersey', src: '/assets/gigs/epicentro-foro-2026-09-02.webp', focus: '50% 70%' },
+];
 
-// Real thumbnails pulled from the @jecc23 YouTube channel — no fabricated
-// placeholders. 'urban' and 'automotive' shots aren't available from any
-// account this site can pull from automatically (Instagram/TikTok don't
-// expose their feeds to a plain fetch); add real files to
-// public/assets/gallery/ and reintroduce those categories when you have them.
-export const MEDIA_GALLERY: GalleryImage[] = [
-  { src: 'https://i.ytimg.com/vi/qbcaDxMx5p0/hqdefault.jpg', alt: 'CLUB IS CALLING — Tech House & Bass Set', category: 'concerts' },
-  { src: 'https://i.ytimg.com/vi/zbGB7Q_aMvY/hqdefault.jpg', alt: 'JECC — House Session', category: 'concerts' },
-  { src: 'https://i.ytimg.com/vi/YwXKxheInNY/hqdefault.jpg', alt: 'DJ set — JECC', category: 'concerts' },
-  { src: 'https://i.ytimg.com/vi/gNpcGNq-Spk/hqdefault.jpg', alt: 'TMIC Set — JECC', category: 'concerts' },
-  { src: 'https://i.ytimg.com/vi/DZCVHeHqJYc/hqdefault.jpg', alt: 'Experimental Set — JECC', category: 'concerts' },
+// Vite Cours, the sneaker project: videos from its YouTube channel, under their
+// original titles.
+export const SNEAKER_VIDEOS = [
+  { id: 'doZPDiEYH5k', title: 'El primer Jordan 1 del año (2021)' },
+  { id: 'eCbCGIVkBLU', title: 'Lo más importante en los sneakers' },
+  { id: 'i_rp2CmTbPk', title: 'Jordan 1 Mid Black Toe' },
 ];
 
 export const SETUP_GEAR = [

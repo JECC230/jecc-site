@@ -139,6 +139,7 @@ export default function MusicSection() {
         handle="@jecc23"
         href={SOCIAL_PROFILES.instagram}
         description={t.instagram.dj}
+        tiktok={{ handle: '@jecc__23', href: SOCIAL_PROFILES.tiktok }}
         photos={[
           { src: '/assets/gigs/epicentro-foro-2026-09.webp', focus: '50% 30%' },
           { src: '/assets/gigs/hard-rock-riviera-maya-2025-09.webp' },
