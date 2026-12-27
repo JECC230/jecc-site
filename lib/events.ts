@@ -33,8 +33,14 @@ export type PastEvent = {
   city: string;
   // Fallback for the card when there is no flyer.
   coverImage: ImageSrc | '';
-  // Official flyer. Shown whole (never cropped) in place of the cover.
+  // Official flyer, in place of the cover. Cards crop it to 4:5; the modal
+  // shows it whole.
   flyerImage?: ImageSrc | '';
+  // Which part of the flyer the card keeps, as a CSS object-position. Default:
+  // '50% 18%', near the top. '50% 0%' is the very top, '50% 100%' the bottom.
+  flyerFocus?: `${number}% ${number}%`;
+  // For flyers with text up to the edges: fit all of it in the frame instead.
+  flyerWhole?: boolean;
   // Photos from that night. When set, the card opens them in a modal.
   gallery?: { src: ImageSrc; alt: string }[];
   // Short clip, aftermovie or photo post from the night.
@@ -119,6 +125,7 @@ export const PAST_EVENTS: PastEvent[] = [
     city: 'Chihuahua, MX',
     coverImage: '',
     flyerImage: '/assets/gigs/el-camino-2026-12-flyer.webp',
+    flyerWhole: true,
   },
   {
     id: 'panorama-azotea-2026-11-15',
@@ -144,6 +151,7 @@ export const PAST_EVENTS: PastEvent[] = [
     city: 'Chihuahua, MX',
     coverImage: '',
     flyerImage: '/assets/gigs/local-8-good-kid-louis-flyer.webp',
+    flyerFocus: '50% 10%',
     setUrl: 'https://www.youtube.com/watch?v=6JzkoivjePk',
   },
   {
@@ -154,6 +162,7 @@ export const PAST_EVENTS: PastEvent[] = [
     city: 'Chihuahua, MX',
     coverImage: '',
     flyerImage: '/assets/gigs/local-8-you-are-the-music-flyer.webp',
+    flyerFocus: '50% 0%',
     setUrl: 'https://www.youtube.com/watch?v=5PxfhA5dXy4',
   },
   {
@@ -181,6 +190,7 @@ export const PAST_EVENTS: PastEvent[] = [
     city: 'Chihuahua, MX',
     coverImage: '',
     flyerImage: '/assets/gigs/local-8-all-hands-on-decks-flyer.webp',
+    flyerFocus: '50% 0%',
   },
   {
     id: 'local-8-2025-10-09',
@@ -190,6 +200,7 @@ export const PAST_EVENTS: PastEvent[] = [
     city: 'Chihuahua, MX',
     coverImage: '/assets/gigs/local-8-2025-10.webp',
     flyerImage: '/assets/gigs/local-8-2025-10-flyer.webp',
+    flyerFocus: '50% 33%',
     gallery: [
       { src: '/assets/gigs/local-8-2025-10.webp', alt: 'JECC mixing at the bar, surrounded by candles' },
       { src: '/assets/gigs/local-8-2025-10-02.webp', alt: 'JECC in the booth above rows of candles' },
@@ -204,6 +215,7 @@ export const PAST_EVENTS: PastEvent[] = [
     city: 'Riviera Maya, MX',
     coverImage: '/assets/gigs/hard-rock-riviera-maya-2025-09.webp',
     flyerImage: '/assets/gigs/hard-rock-riviera-maya-2025-09-flyer.webp',
+    flyerFocus: '50% 70%',
     gallery: [
       { src: '/assets/gigs/hard-rock-riviera-maya-2025-09.webp', alt: 'JECC mixing next to the pool' },
       { src: '/assets/gigs/hard-rock-riviera-maya-2025-09-02.webp', alt: 'JECC in the booth, facing the pool' },
