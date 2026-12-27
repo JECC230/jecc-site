@@ -60,7 +60,8 @@ y la línea de `public/llms.txt`.
 - [ ] Retrato en alta resolución (el de MavelPoint mide 512 × 512).
 - [ ] Logo en vector (SVG o PDF).
 - [ ] Crédito de fotografía y permiso de uso en prensa.
-- [ ] Clips limpios (B-roll sin texto): los 7 de la carpeta local `videos/` están revisados, falta subirlos a Drive y pegar los enlaces. Ver [Clips limpios](#clips-limpios).
+- [x] Clips limpios (B-roll sin texto): los 7 están publicados en el kit, con enlace directo a Drive. Ver [Clips limpios](#clips-limpios).
+- [ ] Reemplazar en Drive `epic centro n.MOV` y `hard rock n.MOV` por sus copias sin GPS: lo que está subido son los originales. Con "Administrar versiones" se conserva el enlace.
 - [x] Catálogo completo (23 lanzamientos) con portada local y enlaces verificados.
 - [ ] Spotify de FAIRLADY, 80's Disco y SYNC: sin enlace verificado, el modal no muestra ese botón.
 - [ ] HyperFollow de Gold Song, Step It Up, Stand With You y Lucky Red: tienen Spotify y Apple Music.
@@ -72,21 +73,21 @@ Revisados el 27 de diciembre de 2026. Suman 441 MB y todos son verticales. En lo
 
 | Archivo | Duración | Resolución | Peso | Evento | GPS | Enlace |
 |---|---|---|---|---|---|---|
-| `epic centro n.MOV` | 1:31 | 1080 × 1920 | 121 MB | Open Decks, 2026-09-10 | Sí | pendiente |
-| `epic centro.mov` | 0:28 | 2160 × 3840 | 78 MB | Open Decks, 2026-09-10 | No | pendiente |
-| `hard rock n.MOV` | 0:24 | 2160 × 3840 | 78 MB | Heaven Pool Party, 2025-09-13 | Sí | pendiente |
-| `hard rock.MOV` | 0:20 | 1080 × 1920 | 60 MB | Heaven Pool Party, 2025-09-13 | No | pendiente |
-| `local 8 primera vez.MP4` | 1:37 | 720 × 1280 | 38 MB | After Classes, 2025-10-09 | No | pendiente |
-| `panorama azotea.MP4` | 2:39 | 720 × 1280 | 62 MB | Le Prof B2B JECC, 2026-11-15 | No | pendiente |
-| `panorama la azotea.mov` | 0:09 | 720 × 1280 | 4 MB | Le Prof B2B JECC, 2026-11-15 | No | pendiente |
+| `epic centro n.MOV` | 1:31 | 1080 × 1920 | 121 MB | Open Decks, 2026-09-10 | Sí | [Drive](https://drive.google.com/file/d/1j7BC1DPMQ3kgT18AfKAw7MwBAvoEE-W8/view) |
+| `epic centro.mov` | 0:28 | 2160 × 3840 | 78 MB | Open Decks, 2026-09-10 | No | [Drive](https://drive.google.com/file/d/1Ng6gkvMz5VutKuc-lE8LwX3gc7HBRGyY/view) |
+| `hard rock n.MOV` | 0:24 | 2160 × 3840 | 78 MB | Heaven Pool Party, 2025-09-13 | Sí | [Drive](https://drive.google.com/file/d/1oUz-KKQ34htEq5ml9oTPaMNhBaASn8CK/view) |
+| `hard rock.MOV` | 0:20 | 1080 × 1920 | 60 MB | Heaven Pool Party, 2025-09-13 | No | [Drive](https://drive.google.com/file/d/1pEJGIfpjOlK6tuic3Q4JjXsUlattRPVW/view) |
+| `local 8 primera vez.MP4` | 1:37 | 720 × 1280 | 38 MB | After Classes, 2025-10-09 | No | [Drive](https://drive.google.com/file/d/1dFygFspl2oXOpILneN-hWjC8UYzckHSX/view) |
+| `panorama azotea.MP4` | 2:39 | 720 × 1280 | 62 MB | Le Prof B2B JECC, 2026-11-15 | No | [Drive](https://drive.google.com/file/d/1Wb-G-SxSor1l8oBHv2ljWlhYMPwMxy52/view) |
+| `panorama la azotea.mov` | 0:09 | 720 × 1280 | 4 MB | Le Prof B2B JECC, 2026-11-15 | No | [Drive](https://drive.google.com/file/d/1KlTILpvKxlMcZqp1WiVvLdvTLhuRzsAl/view) |
 
-Los marcados con GPS llevan en sus metadatos la ubicación exacta y el modelo del teléfono. Subir su copia limpia, no el original. Se generan así, sin recomprimir:
+Los marcados con GPS llevan en sus metadatos la ubicación exacta y el modelo del teléfono. Sus copias limpias se generan así, sin recomprimir:
 
 ```bash
 ffmpeg -i "entrada.MOV" -map 0:v:0 -map 0:a:0 -c copy -map_metadata -1 "salida.mov"
 ```
 
-Para publicar cada clip: subirlo a Drive con acceso para cualquiera que tenga el enlace y pegar el enlace en su entrada de `PRESS_ASSETS` (`lib/epk.ts`), en la línea marcada `PEGAR AQUÍ`. Los que sigan vacíos no se muestran. Con el primero, los clips reemplazan al aviso y "Solicitar clips" queda como enlace secundario.
+Los enlaces viven en `PRESS_ASSETS` (`lib/epk.ts`) y salen de la [carpeta pública de Drive](https://drive.google.com/drive/folders/1MRnDPZjBivEAkWVyXbTy3dY2lpbwAyQB). Si un archivo se borra y se vuelve a subir, su enlace cambia y hay que actualizarlo ahí.
 
 ### Fuera del repo
 

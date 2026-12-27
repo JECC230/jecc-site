@@ -58,12 +58,10 @@ export type PressAsset = LocalPressAsset | ExternalPressAsset;
 // Location metadata is stripped from the photos: keep it that way when
 // replacing them.
 //
-// Clean clips (no text on screen) are hosted on Google Drive. To publish one:
-//   1. Upload it and set General access to "Anyone with the link", as Viewer.
-//   2. Copy its link into externalUrl, on the line marked PEGAR AQUÍ:
-//        externalUrl: 'https://drive.google.com/file/d/.../view',
-// Clips with an empty externalUrl stay hidden. While all of them are empty, the
-// page offers to request them by email.
+// Clean clips (no text on screen) are hosted on Google Drive, shared with
+// "Anyone with the link" as Viewer. To replace a file and keep its link, use
+// "Manage versions" on Drive. A clip with an empty externalUrl stays hidden, and
+// if all of them are empty the page offers to request them by email.
 export const PRESS_ASSETS: PressAsset[] = [
   { id: 'portrait', category: 'studio', file: '/assets/press/jecc-portrait.jpg', spec: 'JPG · 512 × 512' },
   { id: 'epicentro', category: 'live', file: '/assets/press/jecc-epicentro-foro.jpg', spec: 'JPG · 1290 × 1612' },
@@ -71,14 +69,14 @@ export const PRESS_ASSETS: PressAsset[] = [
   { id: 'logoBlack', category: 'logos', file: '/logo-black.png', spec: 'PNG · 806 × 1248', tile: 'light' },
   { id: 'logoWhite', category: 'logos', file: '/logo-white.png', spec: 'PNG · 806 × 1248', tile: 'dark' },
 
-  // epic centro n.mov (copia sin GPS)
+  // epic centro n.MOV
   {
     id: 'broll-epicentro-front',
     category: 'broll',
     label: { en: 'Epicentro Foro, booth front', es: 'Epicentro Foro, cabina de frente' },
     spec: 'MOV · 1:31 · 1080 × 1920',
     preview: '/assets/press/broll-epicentro-front.webp',
-    externalUrl: '', // PEGAR AQUÍ
+    externalUrl: 'https://drive.google.com/file/d/1j7BC1DPMQ3kgT18AfKAw7MwBAvoEE-W8/view',
   },
   // epic centro.mov
   {
@@ -87,16 +85,16 @@ export const PRESS_ASSETS: PressAsset[] = [
     label: { en: 'Epicentro Foro, side view', es: 'Epicentro Foro, vista lateral' },
     spec: 'MOV · 0:28 · 2160 × 3840',
     preview: '/assets/press/broll-epicentro-side.webp',
-    externalUrl: '', // PEGAR AQUÍ
+    externalUrl: 'https://drive.google.com/file/d/1Ng6gkvMz5VutKuc-lE8LwX3gc7HBRGyY/view',
   },
-  // hard rock n.mov (copia sin GPS)
+  // hard rock n.MOV
   {
     id: 'broll-hard-rock-booth',
     category: 'broll',
     label: { en: 'Hard Rock Riviera Maya, booth and pool', es: 'Hard Rock Riviera Maya, cabina y alberca' },
     spec: 'MOV · 0:24 · 2160 × 3840',
     preview: '/assets/press/broll-hard-rock-booth.webp',
-    externalUrl: '', // PEGAR AQUÍ
+    externalUrl: 'https://drive.google.com/file/d/1oUz-KKQ34htEq5ml9oTPaMNhBaASn8CK/view',
   },
   // hard rock.MOV
   {
@@ -105,7 +103,7 @@ export const PRESS_ASSETS: PressAsset[] = [
     label: { en: 'Hard Rock Riviera Maya, from the pool', es: 'Hard Rock Riviera Maya, desde la alberca' },
     spec: 'MOV · 0:20 · 1080 × 1920',
     preview: '/assets/press/broll-hard-rock-pool.webp',
-    externalUrl: '', // PEGAR AQUÍ
+    externalUrl: 'https://drive.google.com/file/d/1pEJGIfpjOlK6tuic3Q4JjXsUlattRPVW/view',
   },
   // local 8 primera vez.MP4
   {
@@ -114,7 +112,7 @@ export const PRESS_ASSETS: PressAsset[] = [
     label: { en: 'Local 8, in the booth', es: 'Local 8, en cabina' },
     spec: 'MP4 · 1:37 · 720 × 1280',
     preview: '/assets/press/broll-local-8.webp',
-    externalUrl: '', // PEGAR AQUÍ
+    externalUrl: 'https://drive.google.com/file/d/1dFygFspl2oXOpILneN-hWjC8UYzckHSX/view',
   },
   // panorama azotea.MP4
   {
@@ -123,7 +121,7 @@ export const PRESS_ASSETS: PressAsset[] = [
     label: { en: 'Panorama Azotea, night', es: 'Panorama Azotea, noche' },
     spec: 'MP4 · 2:39 · 720 × 1280',
     preview: '/assets/press/broll-panorama-night.webp',
-    externalUrl: '', // PEGAR AQUÍ
+    externalUrl: 'https://drive.google.com/file/d/1Wb-G-SxSor1l8oBHv2ljWlhYMPwMxy52/view',
   },
   // panorama la azotea.mov
   {
@@ -132,7 +130,7 @@ export const PRESS_ASSETS: PressAsset[] = [
     label: { en: 'Panorama Azotea, late afternoon', es: 'Panorama Azotea, tarde' },
     spec: 'MOV · 0:09 · 720 × 1280',
     preview: '/assets/press/broll-panorama-sunset.webp',
-    externalUrl: '', // PEGAR AQUÍ
+    externalUrl: 'https://drive.google.com/file/d/1KlTILpvKxlMcZqp1WiVvLdvTLhuRzsAl/view',
   },
 ];
 
