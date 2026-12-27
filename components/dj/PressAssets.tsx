@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, Download, Film, Mail } from 'lucide-react';
 import { SITE } from '@/lib/data';
-import { PRESS_ASSETS, PRESS_CATEGORIES, type PressAsset } from '@/lib/epk';
+import { PRESS_CATEGORIES, PUBLISHED_PRESS_ASSETS, type PressAsset } from '@/lib/epk';
 import { useLanguage } from '@/app/providers';
 import { cn } from '@/lib/utils';
 import GlassCard from '../ui/GlassCard';
@@ -51,29 +51,44 @@ function AssetCard({ asset }: { asset: PressAsset }) {
 }
 
 // Press downloads, one panel per category. A category without assets is left
-// out, except clean clips: those can be requested by email.
+// out, except clean clips: those can be requested by email. Once some are public,
+// the email stays as a secondary link.
 export default function PressAssets() {
   const { t } = useLanguage();
   const mailto = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(t.epk.brollSubject)}`;
+  // With several clips their panel takes a full row, or it would stretch its
+  // neighbour into a tall, mostly empty box.
+  const wideClips = PUBLISHED_PRESS_ASSETS.filter((asset) => asset.category === 'broll').length > 2;
 
   return (
     <>
       <h4 className="mb-3 mt-10 font-semibold">{t.epk.assetsTitle}</h4>
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className={cn('grid grid-cols-1 gap-6 md:grid-cols-2', wideClips && 'lg:grid-cols-3')}>
         {PRESS_CATEGORIES.map((category) => {
-          const assets = PRESS_ASSETS.filter((asset) => asset.category === category);
+          const assets = PUBLISHED_PRESS_ASSETS.filter((asset) => asset.category === category);
           if (assets.length === 0 && category !== 'broll') return null;
+          const wide = wideClips && category === 'broll';
           return (
-            <GlassCard key={category} className="flex flex-col p-5 sm:p-6">
+            <GlassCard key={category} className={cn('flex flex-col p-5 sm:p-6', wide && 'col-span-full')}>
               <h5 className="mb-4 text-sm font-semibold">{t.epk.assetCategories[category]}</h5>
               {assets.length > 0 ? (
-                <ul className="grid grid-cols-2 gap-4">
-                  {assets.map((asset) => (
-                    <li key={asset.id}>
-                      <AssetCard asset={asset} />
-                    </li>
-                  ))}
-                </ul>
+                <>
+                  <ul className={cn('grid grid-cols-2 gap-4', wide && 'md:grid-cols-4')}>
+                    {assets.map((asset) => (
+                      <li key={asset.id}>
+                        <AssetCard asset={asset} />
+                      </li>
+                    ))}
+                  </ul>
+                  {category === 'broll' && (
+                    <p className={cn('mt-4 text-sm', MUTED)}>
+                      {t.epk.brollMore}{' '}
+                      <a href={mailto} className="font-semibold underline underline-offset-4">
+                        {t.epk.brollRequest}
+                      </a>
+                    </p>
+                  )}
+                </>
               ) : (
                 <div className="flex flex-1 flex-col items-start justify-center gap-4">
                   <Film className={cn('h-7 w-7', MUTED)} aria-hidden />

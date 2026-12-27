@@ -80,65 +80,13 @@ Revisados el 27 de diciembre de 2026. Suman 441 MB y todos son verticales. En lo
 | `panorama azotea.MP4` | 2:39 | 720 × 1280 | 62 MB | Le Prof B2B JECC, 2026-11-15 | No | pendiente |
 | `panorama la azotea.mov` | 0:09 | 720 × 1280 | 4 MB | Le Prof B2B JECC, 2026-11-15 | No | pendiente |
 
-Los marcados con GPS llevan en sus metadatos la ubicación exacta y el modelo del teléfono. Para quitarlos sin recomprimir:
+Los marcados con GPS llevan en sus metadatos la ubicación exacta y el modelo del teléfono. Subir su copia limpia, no el original. Se generan así, sin recomprimir:
 
 ```bash
 ffmpeg -i "entrada.MOV" -map 0:v:0 -map 0:a:0 -c copy -map_metadata -1 "salida.mov"
 ```
 
-Al tener los enlaces (Drive con acceso para cualquiera que tenga el enlace, o YouTube no listado), pegar en `PRESS_ASSETS` (`lib/epk.ts`) solo las entradas que ya lo tengan. Con la primera, la tarjeta de clips reemplaza al aviso de "Solicitar clips".
-
-```ts
-  {
-    id: 'broll-epicentro-front',
-    category: 'broll',
-    label: { en: 'Epicentro Foro, booth front', es: 'Epicentro Foro, cabina de frente' },
-    spec: 'MOV · 1:31 · 1080 × 1920',
-    externalUrl: 'https://PEGAR-ENLACE',
-  },
-  {
-    id: 'broll-epicentro-side',
-    category: 'broll',
-    label: { en: 'Epicentro Foro, side view', es: 'Epicentro Foro, vista lateral' },
-    spec: 'MOV · 0:28 · 2160 × 3840',
-    externalUrl: 'https://PEGAR-ENLACE',
-  },
-  {
-    id: 'broll-hard-rock-booth',
-    category: 'broll',
-    label: { en: 'Hard Rock Riviera Maya, booth and pool', es: 'Hard Rock Riviera Maya, cabina y alberca' },
-    spec: 'MOV · 0:24 · 2160 × 3840',
-    externalUrl: 'https://PEGAR-ENLACE',
-  },
-  {
-    id: 'broll-hard-rock-pool',
-    category: 'broll',
-    label: { en: 'Hard Rock Riviera Maya, from the pool', es: 'Hard Rock Riviera Maya, desde la alberca' },
-    spec: 'MOV · 0:20 · 1080 × 1920',
-    externalUrl: 'https://PEGAR-ENLACE',
-  },
-  {
-    id: 'broll-local-8',
-    category: 'broll',
-    label: { en: 'Local 8, in the booth', es: 'Local 8, en cabina' },
-    spec: 'MP4 · 1:37 · 720 × 1280',
-    externalUrl: 'https://PEGAR-ENLACE',
-  },
-  {
-    id: 'broll-panorama-night',
-    category: 'broll',
-    label: { en: 'Panorama Azotea, night', es: 'Panorama Azotea, noche' },
-    spec: 'MP4 · 2:39 · 720 × 1280',
-    externalUrl: 'https://PEGAR-ENLACE',
-  },
-  {
-    id: 'broll-panorama-sunset',
-    category: 'broll',
-    label: { en: 'Panorama Azotea, late afternoon', es: 'Panorama Azotea, tarde' },
-    spec: 'MOV · 0:09 · 720 × 1280',
-    externalUrl: 'https://PEGAR-ENLACE',
-  },
-```
+Para publicar cada clip: subirlo a Drive con acceso para cualquiera que tenga el enlace y pegar el enlace en su entrada de `PRESS_ASSETS` (`lib/epk.ts`), en la línea marcada `PEGAR AQUÍ`. Los que sigan vacíos no se muestran. Con el primero, los clips reemplazan al aviso y "Solicitar clips" queda como enlace secundario.
 
 ### Fuera del repo
 

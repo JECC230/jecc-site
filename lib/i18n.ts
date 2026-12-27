@@ -114,6 +114,7 @@ const en = {
     assetCategories: { studio: 'Studio / Portraits', live: 'Live', logos: 'Logos', broll: 'Clean clips (no text)' },
     brollEmpty: 'Text-free video clips are sent on request once the date is confirmed.',
     brollRequest: 'Request clips',
+    brollMore: 'Need another clip or format?',
     brollSubject: 'Clean clips of JECC',
     assets: {
       portrait: 'Portrait',
@@ -455,6 +456,7 @@ const es: typeof en = {
     assetCategories: { studio: 'Estudio / Retratos', live: 'En vivo', logos: 'Logos', broll: 'Clips limpios (sin texto)' },
     brollEmpty: 'Los clips de video sin texto se envían a solicitud, una vez confirmada la fecha.',
     brollRequest: 'Solicitar clips',
+    brollMore: '¿Necesitas otro clip o formato?',
     brollSubject: 'Clips limpios de JECC',
     assets: {
       portrait: 'Retrato',

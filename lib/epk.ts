@@ -47,7 +47,8 @@ type LocalPressAsset = PressAssetBase & {
 type ExternalPressAsset = PressAssetBase & {
   id: string;
   label: { en: string; es: string };
-  externalUrl: HttpsUrl;
+  // Empty until the file is uploaded.
+  externalUrl: HttpsUrl | '';
   // Still frame. Without one the card shows a film icon.
   preview?: ImageSrc;
 };
@@ -57,22 +58,83 @@ export type PressAsset = LocalPressAsset | ExternalPressAsset;
 // Location metadata is stripped from the photos: keep it that way when
 // replacing them.
 //
-// To add clean clips (no text on screen), host them on Drive or similar, set the
-// link to "anyone with the link" and add an entry like this one. Until there is
-// one, the page offers to request them by email.
-//
-//   {
-//     id: 'broll-2027',
-//     category: 'broll',
-//     label: { en: 'Booth clips', es: 'Clips en cabina' },
-//     spec: 'MP4 · 4K',
-//     externalUrl: 'https://drive.google.com/drive/folders/...',
-//     preview: '/assets/press/broll-2027.webp', // optional
-//   },
+// Clean clips (no text on screen) are hosted on Google Drive. To publish one:
+//   1. Upload it and set General access to "Anyone with the link", as Viewer.
+//   2. Copy its link into externalUrl, on the line marked PEGAR AQUÍ:
+//        externalUrl: 'https://drive.google.com/file/d/.../view',
+// Clips with an empty externalUrl stay hidden. While all of them are empty, the
+// page offers to request them by email.
 export const PRESS_ASSETS: PressAsset[] = [
   { id: 'portrait', category: 'studio', file: '/assets/press/jecc-portrait.jpg', spec: 'JPG · 512 × 512' },
   { id: 'epicentro', category: 'live', file: '/assets/press/jecc-epicentro-foro.jpg', spec: 'JPG · 1290 × 1612' },
   { id: 'hardRock', category: 'live', file: '/assets/press/jecc-hard-rock-riviera-maya.jpg', spec: 'JPG · 3000 × 3000' },
   { id: 'logoBlack', category: 'logos', file: '/logo-black.png', spec: 'PNG · 806 × 1248', tile: 'light' },
   { id: 'logoWhite', category: 'logos', file: '/logo-white.png', spec: 'PNG · 806 × 1248', tile: 'dark' },
+
+  // epic centro n.mov (copia sin GPS)
+  {
+    id: 'broll-epicentro-front',
+    category: 'broll',
+    label: { en: 'Epicentro Foro, booth front', es: 'Epicentro Foro, cabina de frente' },
+    spec: 'MOV · 1:31 · 1080 × 1920',
+    preview: '/assets/press/broll-epicentro-front.webp',
+    externalUrl: '', // PEGAR AQUÍ
+  },
+  // epic centro.mov
+  {
+    id: 'broll-epicentro-side',
+    category: 'broll',
+    label: { en: 'Epicentro Foro, side view', es: 'Epicentro Foro, vista lateral' },
+    spec: 'MOV · 0:28 · 2160 × 3840',
+    preview: '/assets/press/broll-epicentro-side.webp',
+    externalUrl: '', // PEGAR AQUÍ
+  },
+  // hard rock n.mov (copia sin GPS)
+  {
+    id: 'broll-hard-rock-booth',
+    category: 'broll',
+    label: { en: 'Hard Rock Riviera Maya, booth and pool', es: 'Hard Rock Riviera Maya, cabina y alberca' },
+    spec: 'MOV · 0:24 · 2160 × 3840',
+    preview: '/assets/press/broll-hard-rock-booth.webp',
+    externalUrl: '', // PEGAR AQUÍ
+  },
+  // hard rock.MOV
+  {
+    id: 'broll-hard-rock-pool',
+    category: 'broll',
+    label: { en: 'Hard Rock Riviera Maya, from the pool', es: 'Hard Rock Riviera Maya, desde la alberca' },
+    spec: 'MOV · 0:20 · 1080 × 1920',
+    preview: '/assets/press/broll-hard-rock-pool.webp',
+    externalUrl: '', // PEGAR AQUÍ
+  },
+  // local 8 primera vez.MP4
+  {
+    id: 'broll-local-8',
+    category: 'broll',
+    label: { en: 'Local 8, in the booth', es: 'Local 8, en cabina' },
+    spec: 'MP4 · 1:37 · 720 × 1280',
+    preview: '/assets/press/broll-local-8.webp',
+    externalUrl: '', // PEGAR AQUÍ
+  },
+  // panorama azotea.MP4
+  {
+    id: 'broll-panorama-night',
+    category: 'broll',
+    label: { en: 'Panorama Azotea, night', es: 'Panorama Azotea, noche' },
+    spec: 'MP4 · 2:39 · 720 × 1280',
+    preview: '/assets/press/broll-panorama-night.webp',
+    externalUrl: '', // PEGAR AQUÍ
+  },
+  // panorama la azotea.mov
+  {
+    id: 'broll-panorama-sunset',
+    category: 'broll',
+    label: { en: 'Panorama Azotea, late afternoon', es: 'Panorama Azotea, tarde' },
+    spec: 'MOV · 0:09 · 720 × 1280',
+    preview: '/assets/press/broll-panorama-sunset.webp',
+    externalUrl: '', // PEGAR AQUÍ
+  },
 ];
+
+// What the page shows: everything except clips still waiting for their link.
+export const PUBLISHED_PRESS_ASSETS = PRESS_ASSETS.filter((asset) => asset.externalUrl !== '');
