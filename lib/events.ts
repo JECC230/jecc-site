@@ -144,7 +144,6 @@ export const PAST_EVENTS: PastEvent[] = [
     city: 'Chihuahua, MX',
     coverImage: '',
     flyerImage: '/assets/gigs/local-8-good-kid-louis-flyer.webp',
-    // Matched by date, see "Local 8 sets" in docs/mavelpoint-migration.md.
     setUrl: 'https://www.youtube.com/watch?v=6JzkoivjePk',
   },
   {
@@ -155,7 +154,6 @@ export const PAST_EVENTS: PastEvent[] = [
     city: 'Chihuahua, MX',
     coverImage: '',
     flyerImage: '/assets/gigs/local-8-you-are-the-music-flyer.webp',
-    // Matched by date, see "Local 8 sets" in docs/mavelpoint-migration.md.
     setUrl: 'https://www.youtube.com/watch?v=5PxfhA5dXy4',
   },
   {

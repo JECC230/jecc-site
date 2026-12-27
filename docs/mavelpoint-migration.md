@@ -42,10 +42,9 @@ y la línea de `public/llms.txt`.
 - [x] **Live Tech House Set @ Epic Centro** (`zzbE4R2hu3o`): es el set de Open Decks en Epicentro Foro, 2026-09-10. La miniatura es la misma foto de la galería, con el logo de Open Decks en pantalla.
 - [x] **Winter Lotus Fest en Mezcalería El Camino**: en `PAST_EVENTS`, 2026-12-26. El flyer dice sábado 26 de diciembre e incluye a JECC. Faltan fotos o clips de la noche.
 - [ ] **Bar San Juan**: en el archivo con fecha 2023-08-06 sin verificar, fuera del contador. Faltan comprobante de la fecha y más fotos (solo hay una). El flyer de Winter Lotus Fest ubica la "Camino Mezcalería (San Juan Bar)" en Calle Guadalupe Victoria 803, Chihuahua: confirmar si es el mismo lugar.
-- [x] **Local 8 sets**: enlazados por fecha, no por confirmación directa. Ninguna descripción de YouTube indica cuándo se grabaron, así que se usó la fecha de publicación (hora de Chihuahua) y el evento de Local 8 más cercano, anterior a la publicación y a 14 días o menos:
-  - `5PxfhA5dXy4` (publicado 2026-10-02 00:00) con You Are The Music, 2026-09-19: 13 días. Good Kid Louis fue esa misma noche a las 8 PM, después de publicarse el video.
-  - `6JzkoivjePk` (publicado 2026-10-15) con Good Kid Louis, 2026-10-02: 13 días.
-  - Si alguno es de otra noche, mover su `setUrl` en `lib/events.ts`.
+- [x] **Local 8 sets**: confirmados por JECC.
+  - `5PxfhA5dXy4` es de You Are The Music, 2026-09-19.
+  - `6JzkoivjePk` es de Good Kid Louis, 2026-10-02.
 
 ### Decidido
 
@@ -61,6 +60,7 @@ y la línea de `public/llms.txt`.
 - [ ] Retrato en alta resolución (el de MavelPoint mide 512 × 512).
 - [ ] Logo en vector (SVG o PDF).
 - [ ] Crédito de fotografía y permiso de uso en prensa.
+- [ ] Clips limpios (B-roll sin texto): subirlos a Drive o similar y agregar el enlace en `PRESS_ASSETS` (`lib/epk.ts`), con el ejemplo que está ahí. Mientras tanto, el kit ofrece pedirlos por correo.
 - [x] Catálogo completo (23 lanzamientos) con portada local y enlaces verificados.
 - [ ] Spotify de FAIRLADY, 80's Disco y SYNC: sin enlace verificado, el modal no muestra ese botón.
 - [ ] HyperFollow de Gold Song, Step It Up, Stand With You y Lucky Red: tienen Spotify y Apple Music.

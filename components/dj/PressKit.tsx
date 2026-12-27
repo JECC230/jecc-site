@@ -1,13 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { CalendarPlus, Download } from 'lucide-react';
-import { EPK, PRESS_ASSETS, type RiderSetupId } from '@/lib/epk';
+import { CalendarPlus } from 'lucide-react';
+import { EPK, type RiderSetupId } from '@/lib/epk';
 import { MAVELPOINT_ARCHIVE_URL } from '@/lib/links';
 import { useLanguage } from '@/app/providers';
 import { cn } from '@/lib/utils';
 import GlassCard from '../ui/GlassCard';
-import SmartImage from '../ui/SmartImage';
+import PressAssets from './PressAssets';
 import RiderSelector from './RiderSelector';
 import { BTN_PRIMARY, LABEL, MUTED } from './styles';
 
@@ -82,40 +82,7 @@ export default function PressKit({
         </button>
       </GlassCard>
 
-      <h4 className="mb-3 mt-10 font-semibold">{t.epk.assetsTitle}</h4>
-      <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-        {PRESS_ASSETS.map((asset) => {
-          const label = t.epk.assets[asset.id];
-          return (
-            <li key={asset.id}>
-              <a
-                href={asset.file}
-                download
-                aria-label={`${t.epk.download}: ${label} (${asset.spec})`}
-                className="glass-panel group block overflow-hidden rounded-2xl transition-transform hover:-translate-y-0.5"
-              >
-                <SmartImage
-                  src={asset.file}
-                  alt=""
-                  wrapperClassName={cn(
-                    'aspect-square w-full',
-                    asset.tile === 'light' && 'bg-white dark:bg-white dark:[&>div]:text-zinc-600',
-                    asset.tile === 'dark' && 'bg-zinc-950 dark:bg-zinc-950'
-                  )}
-                  className={cn('h-full w-full', asset.tile ? 'object-contain p-8' : 'object-cover object-top')}
-                />
-                <span className="flex items-start justify-between gap-2 p-3">
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold">{label}</span>
-                    <span className={cn('block text-xs tabular-nums', MUTED)}>{asset.spec}</span>
-                  </span>
-                  <Download className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-                </span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <PressAssets />
 
       <p className={cn('mt-6 text-sm', MUTED)}>
         <a href={MAVELPOINT_ARCHIVE_URL} target="_blank" rel="noreferrer noopener" className="underline underline-offset-4">
