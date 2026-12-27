@@ -12,6 +12,7 @@ import SectionHeading from './ui/SectionHeading';
 import Badge from './ui/Badge';
 import GlassCard from './ui/GlassCard';
 import SmartImage from './ui/SmartImage';
+import InstagramCard from './InstagramCard';
 import VideoGallery from './VideoGallery';
 import BookingModal from './dj/BookingModal';
 import Discography from './dj/Discography';
@@ -132,6 +133,18 @@ export default function MusicSection() {
           <VideoGallery videos={DJ_VIDEOS} filters={['all', 'video', 'live', 'studio', 'short']} />
         </section>
       )}
+
+      <InstagramCard
+        id="instagram"
+        handle="@jecc23"
+        href={SOCIAL_PROFILES.instagram}
+        description={t.instagram.dj}
+        photos={[
+          { src: '/assets/gigs/epicentro-foro-2026-09.webp', focus: '50% 30%' },
+          { src: '/assets/gigs/hard-rock-riviera-maya-2025-09.webp' },
+          { src: '/assets/gigs/epicentro-foro-2026-09-03.webp', focus: '50% 60%' },
+        ]}
+      />
 
       <GlassCard className="mb-16 grid grid-cols-1 gap-6 p-6 sm:p-8 md:grid-cols-2">
         <div>

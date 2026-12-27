@@ -36,10 +36,29 @@ const cleanTitle = (s) =>
   s
     .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{FE0F}\u{200D}\u{2060}]/gu, '')
     .replace(/(^|\s)#[\p{L}\p{N}_]+/gu, '$1')
+    .replace(/\s+([:,.|])/g, (_, mark) => (mark === '|' ? ' |' : mark))
+    .replace(/(\|\s*){2,}/g, '| ')
+    .replace(/\s*-+\s*\|/g, ' |')
     .replace(/\s{2,}/g, ' ')
+    .replace(/^[\s|]+/, '')
     // Separators left dangling at the end, as in "Pool party | JECC |".
-    .replace(/[\s|\\]+$/, '')
+    .replace(/[\s|\\-]+$/, '')
     .trim();
+
+// Car titles use hashtags as words ("los coilovers en mi #350z"). Keep those,
+// without the #, and leave the ones tacked on at the end for cleanTitle to drop.
+const LINKING_WORD = /^(a|al|con|de|del|el|en|la|las|lo|los|mi|mis|tu|tus|su|un|una|the|my|with|of)$/iu;
+const inlineHashtags = (s) => {
+  const words = s.split(/\s+/);
+  return words
+    .map((word, i) => {
+      if (!/^#[\p{L}\p{N}_]+\p{P}*$/u.test(word)) return word;
+      const inSentence = i === 0 || /\p{P}$/u.test(word) || LINKING_WORD.test(words[i - 1]) || /^\p{L}/u.test(words[i + 1] ?? '');
+      return inSentence ? word.slice(1).replace(/^(3[57]0)z\b/i, '$1Z') : word;
+    })
+    .join(' ');
+};
+const titleFor = (category, title) => cleanTitle(category === 'auto' ? inlineHashtags(title) : title);
 
 const tag = (xml, name) => {
   const m = xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`));
@@ -67,7 +86,7 @@ async function fetchChannel({ id: channelId, category, take }) {
       const url = attr(entry, 'link', 'href') || `https://www.youtube.com/watch?v=${id}`;
       return {
         id,
-        title: cleanTitle(tag(entry, 'title')),
+        title: titleFor(category, tag(entry, 'title')),
         url,
         category,
         kind: url.includes('/shorts/') ? 'short' : 'video',
@@ -96,9 +115,9 @@ async function fetchYouTube(previous = []) {
 }
 
 // Public YouTube playlists. The RSS feeds stop at 15 videos, so these read the
-// playlist's own page, which lists up to 100. That page has no dates: they come
-// from the previous run, then the RSS feed, then the video's own page.
-const PLAYLIST_PAGE_LIMIT = 100;
+// playlist's own page, 100 at a time. That page has no dates: they come from the
+// previous run, then the RSS feed, then the video's own page.
+const MAX_PLAYLIST_PAGES = 20;
 
 function* findAll(node, key) {
   if (!node || typeof node !== 'object') return;
@@ -148,27 +167,66 @@ async function fetchVideoDates(id) {
   return { publishedAt: new Date(published).toISOString(), ...(recordedAt && { recordedAt }) };
 }
 
+// The next 100 videos of a playlist, asked for the way the page itself does when
+// it is scrolled to the end.
+async function fetchNextPage(token, { key, clientVersion }) {
+  const res = await fetch(`https://www.youtube.com/youtubei/v1/browse?key=${key}&prettyPrint=false`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ context: { client: { clientName: 'WEB', clientVersion, hl: 'es' } }, continuation: token }),
+  });
+  if (!res.ok) throw new Error(`next page responded ${res.status}`);
+  return res.json();
+}
+
+const nextPageToken = (data) => {
+  for (const key of ['continuationItemRenderer', 'continuationItemViewModel']) {
+    for (const item of findAll(data, key)) {
+      for (const command of findAll(item, 'continuationCommand')) if (command.token) return command.token;
+    }
+  }
+  return null;
+};
+
 // Returns [{ id, title, publishedAt, recordedAt? }], newest first. The RSS feed
 // has no recording dates, so `recordings` reads each new video's page instead.
 // Known videos are not read again: to pick up a date added to a description
 // later, delete that video from latest-content.json and run this script.
-async function fetchPlaylist(playlistId, previous, { recordings = false } = {}) {
+async function fetchPlaylist(playlistId, previous, { channel = YOUTUBE_CHANNELS[0], recordings = false } = {}) {
   const res = await fetch(`https://www.youtube.com/playlist?list=${playlistId}&hl=es`);
   if (!res.ok) throw new Error(`playlist responded ${res.status}`);
-  const json = (await res.text()).match(/ytInitialData = (\{[\s\S]*?\});<\/script>/)?.[1];
+  const html = await res.text();
+  const json = html.match(/ytInitialData = (\{[\s\S]*?\});<\/script>/)?.[1];
   if (!json) throw new Error('playlist page has no data');
-  const data = JSON.parse(json);
 
   const listed = new Map();
   const add = (id, title) => {
-    const clean = cleanTitle(title ?? '');
+    const clean = titleFor(channel.category, title ?? '');
     if (id && clean) listed.set(id, clean);
   };
-  for (const short of findAll(data, 'shortsLockupViewModel')) {
-    add(short.onTap?.innertubeCommand?.reelWatchEndpoint?.videoId, short.overlayMetadata?.primaryText?.content);
-  }
-  for (const video of findAll(data, 'lockupViewModel')) {
-    if (video.contentType === 'LOCKUP_CONTENT_TYPE_VIDEO') add(video.contentId, video.metadata?.lockupMetadataViewModel?.title?.content);
+  const read = (data) => {
+    for (const short of findAll(data, 'shortsLockupViewModel')) {
+      add(short.onTap?.innertubeCommand?.reelWatchEndpoint?.videoId, short.overlayMetadata?.primaryText?.content);
+    }
+    for (const video of findAll(data, 'lockupViewModel')) {
+      if (video.contentType === 'LOCKUP_CONTENT_TYPE_VIDEO') add(video.contentId, video.metadata?.lockupMetadataViewModel?.title?.content);
+    }
+    return nextPageToken(data);
+  };
+
+  let token = read(JSON.parse(json));
+  const client = {
+    key: html.match(/"INNERTUBE_API_KEY":"([^"]+)"/)?.[1],
+    clientVersion: html.match(/"INNERTUBE_CLIENT_VERSION":"([^"]+)"/)?.[1],
+  };
+  try {
+    for (let page = 1; token && page < MAX_PLAYLIST_PAGES; page++) {
+      const size = listed.size;
+      token = read(await fetchNextPage(token, client));
+      if (listed.size === size) break;
+    }
+  } catch (err) {
+    console.warn(`[fetch-content] ${playlistId} stopped at ${listed.size} videos: ${err.message}`);
   }
   // An empty list means the page changed or was blocked, not that every video
   // was removed: throw so the caller keeps the last good data.
@@ -178,7 +236,7 @@ async function fetchPlaylist(playlistId, previous, { recordings = false } = {}) 
     previous.map(({ id, publishedAt, recordedAt }) => [id, { publishedAt, ...(recordedAt && { recordedAt }) }])
   );
   if (!recordings && [...listed.keys()].some((id) => !dates.has(id))) {
-    const recent = await fetchChannel({ ...YOUTUBE_CHANNELS[0], take: Infinity }).catch(() => []);
+    const recent = await fetchChannel({ ...channel, take: Infinity }).catch(() => []);
     for (const video of recent) if (!dates.has(video.id)) dates.set(video.id, { publishedAt: new Date(video.publishedAt).toISOString() });
   }
 
@@ -194,8 +252,8 @@ async function fetchPlaylist(playlistId, previous, { recordings = false } = {}) 
   }
 
   const videos = [...listed].filter(([id]) => dates.has(id)).map(([id, title]) => ({ id, title, ...dates.get(id) }));
-  // Past the page limit older videos fall off the list, so keep the known ones.
-  if (listed.size >= PLAYLIST_PAGE_LIMIT) videos.push(...previous.filter((video) => !listed.has(video.id)));
+  // A token left over means the list was cut short: keep the videos already known.
+  if (token) videos.push(...previous.filter((video) => !listed.has(video.id)));
   return videos.sort((a, b) => byNewest(a, b) || a.id.localeCompare(b.id));
 }
 
@@ -227,6 +285,25 @@ async function fetchDjSets(previous = []) {
   return perPlaylist.flat();
 }
 
+// Everything on the car channel: { id, title, publishedAt, kind }, newest first.
+// The Shorts playlist (UUSH) stops at 100, so read all the uploads (UU), which
+// page to the end, and use the long-videos playlist (UULF) to tell them apart.
+async function fetchAutoVideos(previous = []) {
+  const channel = YOUTUBE_CHANNELS[1];
+  const playlist = (prefix) => channel.id.replace(/^UC/, prefix);
+  const uploads = await fetchPlaylist(playlist('UU'), previous, { channel });
+
+  const kinds = new Map(previous.map((video) => [video.id, video.kind]));
+  try {
+    const long = new Set((await fetchPlaylist(playlist('UULF'), uploads, { channel })).map((video) => video.id));
+    for (const { id } of uploads) kinds.set(id, long.has(id) ? 'video' : 'short');
+  } catch (err) {
+    console.warn(`[fetch-content] autoVideos/long failed: ${err.message}`);
+  }
+  // A new upload whose format is still unknown waits for the next run.
+  return uploads.filter(({ id }) => kinds.has(id)).map((video) => ({ ...video, kind: kinds.get(video.id) }));
+}
+
 // Instagram and TikTok don't expose public feeds; both need an app token
 // (Instagram Graph API / TikTok Display API) stored as a repository secret.
 // Implement and add to SOURCES when the token exists.
@@ -242,6 +319,7 @@ const SOURCES = {
   youtube: fetchYouTube,
   djShorts: fetchDjShorts,
   djSets: fetchDjSets,
+  autoVideos: fetchAutoVideos,
   instagram: fetchInstagram,
   tiktok: fetchTikTok,
 };
@@ -279,7 +357,7 @@ async function main() {
 
   const output = { updatedAt: new Date().toISOString(), ...next };
   await fs.writeFile(OUTPUT, `${JSON.stringify(output, null, 2)}\n`);
-  console.log(`[fetch-content] Wrote ${path.relative(process.cwd(), OUTPUT)} (${next.youtube.length} videos, ${next.djShorts.length} DJ shorts, ${next.djSets.length} DJ sets).`);
+  console.log(`[fetch-content] Wrote ${path.relative(process.cwd(), OUTPUT)} (${next.youtube.length} videos, ${next.djShorts.length} DJ shorts, ${next.djSets.length} DJ sets, ${next.autoVideos.length} car videos).`);
 }
 
 main().catch((err) => {

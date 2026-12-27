@@ -12,7 +12,9 @@ export const MAVELPOINT_ARCHIVE_URL = 'https://www.mavelpoint.com/artist/jecc/ov
 // Instagram bio).
 export const SOCIAL_PROFILES = {
   instagram: 'https://www.instagram.com/jecc23',
+  instagramCars: 'https://www.instagram.com/___jecc___/',
   youtube: 'https://www.youtube.com/@jecc23',
+  youtubeCars: 'https://www.youtube.com/@JECC_23',
   tiktok: 'https://www.tiktok.com/@Jecc__23',
   spotify: 'https://open.spotify.com/artist/5gkSgYJ9D9ppVOBkoollNi',
   appleMusic: 'https://music.apple.com/us/artist/jecc/1389364965',

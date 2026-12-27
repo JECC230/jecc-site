@@ -31,7 +31,7 @@ function Tile({ href, title, teaser, className, index, children }: {
       transition={{ duration: 0.5, delay: (index % 2) * 0.08 }}
       className={className}
     >
-      <div className="glass-card group relative flex h-full flex-col p-6 motion-reduce:transform-none motion-reduce:transition-none sm:p-8">
+      <div className="glass-card group relative flex h-full flex-col p-6 active:scale-[0.985] max-md:border-black/10 max-md:bg-gradient-to-br max-md:from-white max-md:to-red-50 max-md:p-5 max-md:shadow-[0_20px_40px_-22px_rgba(220,38,38,0.45)] max-md:dark:border-white/10 max-md:dark:from-zinc-900 max-md:dark:to-red-950/40 motion-reduce:transform-none motion-reduce:transition-none sm:p-8">
         <h3 className="text-2xl">
           <Link href={href} className="inline-flex items-center gap-2 outline-none after:absolute after:inset-0 after:rounded-3xl focus-visible:after:ring-2 focus-visible:after:ring-red-600 dark:focus-visible:after:ring-red-400">
             {title}

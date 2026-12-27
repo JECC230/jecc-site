@@ -1,16 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 import { formatVideoDate, type Video } from '@/lib/videos';
 import { useLanguage } from '@/app/providers';
 import { cn } from '@/lib/utils';
 import { BTN_SECONDARY } from './dj/styles';
-import Modal from './ui/Modal';
-import YoutubeEmbed from './ui/YoutubeEmbed';
+import VideoModal from './VideoModal';
 
 const INITIAL = 6;
-const STEP = 12;
 
 export type VideoFilter = 'all' | Video['category'] | Video['kind'] | NonNullable<Video['set']>;
 
@@ -44,7 +42,19 @@ function Thumbnail({ id }: { id: string }) {
 
 // Thumbnail grid with light filters. No player loads with the page: the iframe
 // is only created when a video is opened.
-export default function VideoGallery({ videos, filters }: { videos: Video[]; filters: VideoFilter[] }) {
+export default function VideoGallery({
+  videos,
+  filters,
+  labels,
+  step = 12,
+}: {
+  videos: Video[];
+  filters: VideoFilter[];
+  // Replaces the default name of a filter.
+  labels?: Partial<Record<VideoFilter, string>>;
+  // How many more "Show more" adds.
+  step?: number;
+}) {
   const { t, lang } = useLanguage();
   const [filter, setFilter] = useState<VideoFilter>('all');
   const [active, setActive] = useState<Video | null>(null);
@@ -57,7 +67,7 @@ export default function VideoGallery({ videos, filters }: { videos: Video[]; fil
   const remaining = matching.length - limit;
 
   const toggleMore = () => {
-    if (remaining > 0) return setLimit(limit + STEP);
+    if (remaining > 0) return setLimit(limit + step);
     setLimit(INITIAL);
     // The list just got much shorter: bring its start back into view.
     topRef.current?.scrollIntoView({ block: 'start' });
@@ -83,7 +93,7 @@ export default function VideoGallery({ videos, filters }: { videos: Video[]; fil
                   : 'border-black/10 bg-white/70 text-zinc-700 hover:text-zinc-950 dark:border-white/15 dark:bg-white/10 dark:text-zinc-200 dark:hover:text-white'
               )}
             >
-              {t.latest.filters[key]}
+              {labels?.[key] ?? t.latest.filters[key]}
             </button>
           ))}
         </div>
@@ -127,47 +137,7 @@ export default function VideoGallery({ videos, filters }: { videos: Video[]; fil
         </button>
       )}
 
-      <Modal
-        open={active !== null}
-        onClose={() => setActive(null)}
-        title={active?.title ?? ''}
-        className={cn('bg-white/95 dark:bg-zinc-900/95', active?.kind === 'short' ? 'max-w-md' : 'max-w-4xl')}
-      >
-        {active && (
-          <>
-            {/* Shorts are 9:16: cap the width so the whole frame fits on screen. */}
-            <div className={cn('mt-5', active.kind === 'short' && 'mx-auto max-w-[calc(58vh*9/16)]')}>
-              <YoutubeEmbed videoId={active.id} title={active.title} vertical={active.kind === 'short'} autoplay />
-            </div>
-            {active.tracklist && active.tracklist.length > 0 && (
-              <>
-                <h3 className="mt-6 text-sm font-semibold">{t.music.tracklistLabel}</h3>
-                <ul className="mt-2 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
-                  {active.tracklist.map((entry) => (
-                    <li key={`${entry.time}-${entry.track}`} className="flex gap-3">
-                      <span className="w-12 shrink-0 font-mono tabular-nums text-red-700 dark:text-red-400">{entry.time}</span>
-                      <span>
-                        {entry.artist} — {entry.track}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-            {/* Keep a control after the player: it lets Tab leave the iframe
-                and land back inside the focus trap. */}
-            <a
-              href={active.url}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-red-700 underline-offset-4 hover:underline dark:text-red-400"
-            >
-              {t.latest.watch}
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </a>
-          </>
-        )}
-      </Modal>
+      <VideoModal video={active} onClose={() => setActive(null)} />
     </div>
   );
 }
