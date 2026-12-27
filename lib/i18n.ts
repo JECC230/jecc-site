@@ -204,6 +204,11 @@ const en = {
     galleryTitle: 'Gallery',
     channelTitle: 'The whole channel',
     channelCount: 'videos from',
+    videoCars: {
+      'vq35de-2003': '2003 350Z · Gray VQ35DE',
+      'vq35hr-2007': '2007 350Z · White VQ35HR',
+      other: 'Other / General',
+    },
     playVideo: 'Play video',
     viewPhoto: 'View photo',
     prevPhoto: 'Previous photo',
@@ -293,6 +298,8 @@ const en = {
     categories: { music: 'Music', auto: 'Cars' },
     watch: 'Watch on YouTube',
     longVideos: 'Long videos',
+    allCars: 'All',
+    carFilterLabel: 'Filter by car',
   },
   modal: { close: 'Close' },
   instagram: {
@@ -583,6 +590,11 @@ const es: typeof en = {
     galleryTitle: 'Galería',
     channelTitle: 'Todo el canal',
     channelCount: 'videos de',
+    videoCars: {
+      'vq35de-2003': '2003 350Z · VQ35DE gris',
+      'vq35hr-2007': '2007 350Z · VQ35HR blanco',
+      other: 'Otros / General',
+    },
     playVideo: 'Reproducir video',
     viewPhoto: 'Ver foto',
     prevPhoto: 'Foto anterior',
@@ -671,6 +683,8 @@ const es: typeof en = {
     categories: { music: 'Música', auto: 'Carros' },
     watch: 'Ver en YouTube',
     longVideos: 'Videos largos',
+    allCars: 'Todos',
+    carFilterLabel: 'Filtrar por auto',
   },
   modal: { close: 'Cerrar' },
   instagram: {

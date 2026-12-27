@@ -31,12 +31,18 @@ export default function PastEvents() {
   const photos = active ? photosOf(active, t.events.flyerAlt) : [];
 
   return (
-    <section ref={sectionRef} id="past-events" aria-labelledby="past-events-title" className="mb-16 scroll-mt-28">
+    <section ref={sectionRef} tabIndex={-1} id="past-events" aria-labelledby="past-events-title" className="mb-16 scroll-mt-28 outline-none">
       <div className="mb-4 flex min-h-10 items-center justify-between gap-4">
         <h3 id="past-events-title" className="text-lg font-semibold">
           {t.events.pastTitle}
         </h3>
-        {!expanded && <RailArrows edge={edge} slide={slide} previousLabel={t.events.previousEvents} nextLabel={t.events.nextEvents} />}
+        {expanded ? (
+          <button type="button" onClick={toggle} aria-expanded aria-controls="past-events-list" className={BTN_SECONDARY}>
+            {t.common.showLess}
+          </button>
+        ) : (
+          <RailArrows edge={edge} slide={slide} previousLabel={t.events.previousEvents} nextLabel={t.events.nextEvents} />
+        )}
       </div>
       <ul id="past-events-list" {...listProps} className={expanded ? 'grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3' : RAIL}>
         {events.map((event) => {

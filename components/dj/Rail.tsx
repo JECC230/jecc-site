@@ -31,7 +31,11 @@ export function useRail() {
   const toggle = () => {
     setExpanded(!expanded);
     setEdge('start');
-    if (expanded) sectionRef.current?.scrollIntoView({ block: 'start' });
+    if (!expanded) return;
+    // Back to the start of the section, focus included: the button that was
+    // pressed may be gone, or far below. The section needs tabIndex={-1}.
+    sectionRef.current?.focus({ preventScroll: true });
+    sectionRef.current?.scrollIntoView({ block: 'start' });
   };
 
   return {

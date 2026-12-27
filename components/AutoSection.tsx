@@ -192,7 +192,7 @@ export default function AutoSection({ videos }: { videos: Video[] }) {
               @JECC_23
             </a>
           </p>
-          <VideoGallery videos={videos} filters={['all', 'video', 'short']} labels={{ video: t.latest.longVideos }} step={24} />
+          <VideoGallery videos={videos} filters={['all', 'video', 'short']} labels={{ video: t.latest.longVideos }} cars={t.auto.videoCars} step={24} />
         </section>
       )}
 

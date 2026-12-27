@@ -28,7 +28,7 @@ export default function Discography() {
   ].filter((platform) => platform.href);
 
   return (
-    <section ref={sectionRef} id="discography" aria-labelledby="discography-title" className="mb-16 scroll-mt-28">
+    <section ref={sectionRef} tabIndex={-1} id="discography" aria-labelledby="discography-title" className="mb-16 scroll-mt-28 outline-none">
       <div className="mb-4 flex min-h-10 items-center justify-between gap-4">
         <h3 id="discography-title" className="text-lg font-semibold">
           {t.music.discographyTitle}

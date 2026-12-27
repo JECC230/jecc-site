@@ -5,6 +5,9 @@
 import latest from './latest-content.json';
 import { LIVE_SETS, type TracklistEntry } from './data';
 
+// The two builds (ids from CARS in lib/data.ts), or anything else.
+export type VideoCar = 'vq35de-2003' | 'vq35hr-2007' | 'other';
+
 export type Video = {
   id: string;
   title: string;
@@ -13,6 +16,8 @@ export type Video = {
   kind: 'video' | 'short';
   // Long DJ sets only: played for a crowd, or recorded in the studio.
   set?: 'live' | 'studio';
+  // Car channel only.
+  car?: VideoCar;
   publishedAt: string;
   tracklist?: TracklistEntry[];
 };
