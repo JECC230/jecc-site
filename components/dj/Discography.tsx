@@ -22,8 +22,10 @@ export default function Discography() {
   ].filter((platform) => platform.href);
 
   return (
-    <>
-      <h4 className="mb-3 mt-10 font-semibold">{t.music.discographyTitle}</h4>
+    <section id="discography" aria-labelledby="discography-title" className="mb-16 scroll-mt-28">
+      <h3 id="discography-title" className="mb-4 text-lg font-semibold">
+        {t.music.discographyTitle}
+      </h3>
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
         {DISCOGRAPHY.map((release) => (
           <li key={release.title}>
@@ -74,6 +76,6 @@ export default function Discography() {
           ))}
         </ul>
       </Modal>
-    </>
+    </section>
   );
 }

@@ -1,0 +1,65 @@
+// Videos for the hub and /dj/. lib/latest-content.json is rewritten by
+// scripts/fetch-content.js on a 12-hour GitHub Actions schedule, which then
+// redeploys the static export; LIVE_SETS (lib/data.ts) is curated by hand.
+
+import latest from './latest-content.json';
+import { LIVE_SETS, type TracklistEntry } from './data';
+
+export type Video = {
+  id: string;
+  title: string;
+  url: string;
+  category: 'music' | 'auto';
+  kind: 'video' | 'short';
+  publishedAt: string;
+  tracklist?: TracklistEntry[];
+};
+
+export const LATEST_VIDEOS: Video[] = latest.youtube.map(({ id, title, url, category, kind, publishedAt }) => ({
+  id,
+  title,
+  url,
+  category: category === 'auto' ? 'auto' : 'music',
+  kind: kind === 'short' ? 'short' : 'video',
+  publishedAt,
+}));
+
+const FEATURED_SETS: Video[] = LIVE_SETS.map((set) => ({
+  id: set.youtubeId,
+  title: set.title,
+  url: `https://www.youtube.com/watch?v=${set.youtubeId}`,
+  category: 'music',
+  kind: 'video',
+  // Midday, so the calendar day survives the time zone offset below.
+  publishedAt: `${set.date}T18:00:00Z`,
+  tracklist: set.tracklist,
+}));
+
+// Music only: featured sets plus the latest uploads, full recordings first and
+// newest first within each format. A set present in both lists shows once.
+export const DJ_VIDEOS: Video[] = [
+  ...FEATURED_SETS,
+  ...LATEST_VIDEOS.filter((video) => video.category === 'music' && !FEATURED_SETS.some((set) => set.id === video.id)),
+].sort((a, b) =>
+  a.kind === b.kind ? Date.parse(b.publishedAt) - Date.parse(a.publishedAt) : a.kind === 'video' ? -1 : 1
+);
+
+const MONTHS = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'],
+} as const;
+
+// Chihuahua has been fixed at UTC-6 with no DST since 2022.
+const SITE_UTC_OFFSET_HOURS = -6;
+
+// Deterministic on purpose: toLocaleDateString() uses the runtime's timezone
+// and ICU data, so the static HTML (built in UTC on GitHub Actions) and the
+// visitor's browser could print different days — React #418 on hydrate.
+// Pinning the offset and the month names makes server and client agree.
+export function formatVideoDate(iso: string, lang: 'en' | 'es') {
+  const d = new Date(new Date(iso).getTime() + SITE_UTC_OFFSET_HOURS * 3_600_000);
+  const day = d.getUTCDate();
+  const month = MONTHS[lang][d.getUTCMonth()];
+  const year = d.getUTCFullYear();
+  return lang === 'es' ? `${day} ${month} ${year}` : `${month} ${day}, ${year}`;
+}

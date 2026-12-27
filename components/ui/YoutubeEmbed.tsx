@@ -13,11 +13,14 @@ export default function YoutubeEmbed({
   videoId,
   title,
   vertical = false,
+  autoplay = false,
 }: {
   videoId: string;
   title: string;
   // Shorts are 9:16; a 16:9 frame would pillarbox them.
   vertical?: boolean;
+  // Only for players opened by a click; never on page load.
+  autoplay?: boolean;
 }) {
   const { t } = useLanguage();
   const [loaded, setLoaded] = useState(false);
@@ -41,7 +44,7 @@ export default function YoutubeEmbed({
       )}
       <iframe
         className={cn('h-full w-full transition-opacity duration-500', loaded ? 'opacity-100' : 'opacity-0')}
-        src={`https://www.youtube.com/embed/${videoId}`}
+        src={`https://www.youtube.com/embed/${videoId}${autoplay ? '?autoplay=1' : ''}`}
         title={title}
         loading="lazy"
         onLoad={() => setLoaded(true)}

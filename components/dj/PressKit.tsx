@@ -8,7 +8,6 @@ import { useLanguage } from '@/app/providers';
 import { cn } from '@/lib/utils';
 import GlassCard from '../ui/GlassCard';
 import SmartImage from '../ui/SmartImage';
-import Discography from './Discography';
 import RiderSelector from './RiderSelector';
 import { BTN_PRIMARY, LABEL, MUTED } from './styles';
 
@@ -32,7 +31,7 @@ export default function PressKit({
   ];
 
   return (
-    <section id="epk" aria-labelledby="epk-title" className="mb-16 scroll-mt-28">
+    <section id="epk" aria-labelledby="epk-title" tabIndex={-1} className="scroll-mt-28 outline-none">
       <h3 id="epk-title" className="mb-4 text-lg font-semibold">
         {t.epk.title}
       </h3>
@@ -117,8 +116,6 @@ export default function PressKit({
           );
         })}
       </ul>
-
-      <Discography />
 
       <p className={cn('mt-6 text-sm', MUTED)}>
         <a href={MAVELPOINT_ARCHIVE_URL} target="_blank" rel="noreferrer noopener" className="underline underline-offset-4">
