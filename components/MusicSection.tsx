@@ -129,7 +129,7 @@ export default function MusicSection() {
           <h3 id="videos-title" className="mb-4 text-lg font-semibold">
             {t.music.setsTitle}
           </h3>
-          <VideoGallery videos={DJ_VIDEOS} filters={['all', 'video', 'short']} />
+          <VideoGallery videos={DJ_VIDEOS} filters={['all', 'video', 'live', 'studio', 'short']} />
         </section>
       )}
 

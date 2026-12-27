@@ -46,7 +46,7 @@ lib/
   links.ts           # Enlaces oficiales y perfiles (MavelPoint solo como archivo)
   events.ts          # Próximos eventos y eventos pasados de /dj/
   epk.ts             # Rider y material de prensa descargable
-  videos.ts          # Videos del hub y de /dj/ (latest-content.json + LIVE_SETS)
+  videos.ts          # Videos del hub y de /dj/ (latest-content.json: subidas, Shorts y playlists Live/Studio Sets)
   discography.ts      # Catálogo de tracks (DistroKid HyperFollow)
   i18n.ts             # Diccionarios EN/ES
   utils.ts

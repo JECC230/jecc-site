@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T20:14:05.648Z",
+  "updatedAt": "2026-12-27T20:34:30.962Z",
   "youtube": [
     {
       "id": "GKfpkUTynGI",
@@ -311,6 +311,128 @@
       "id": "Yo1KjRCU5A4",
       "title": "Humble kendrick Remix | DJ SET | JECC",
       "publishedAt": "2025-04-22T18:48:43.000Z"
+    }
+  ],
+  "djSets": [
+    {
+      "id": "zzbE4R2hu3o",
+      "title": "Live Tech House Set @ Epic Centro | JECC",
+      "publishedAt": "2026-10-23T17:50:51.000Z",
+      "set": "live"
+    },
+    {
+      "id": "6JzkoivjePk",
+      "title": "Live at Local 8: Nu-Disco, House & Groove Set | JECC",
+      "publishedAt": "2026-10-15T18:00:07.000Z",
+      "set": "live"
+    },
+    {
+      "id": "5PxfhA5dXy4",
+      "title": "Funky, Nu Disco & Afro House Mix (Purple Disco Machine, Claptone, Zerb) | Live DJ Set JECC",
+      "publishedAt": "2026-10-02T06:00:10.000Z",
+      "set": "live"
+    },
+    {
+      "id": "qbcaDxMx5p0",
+      "title": "Heavy Tech House & UK Bass Mix (Skrillex, Fred again.., Travis Scott) | JECC",
+      "publishedAt": "2026-08-01T00:30:06.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "YwXKxheInNY",
+      "title": "90s & 2000s Club Classics (Tiësto, ATB, Zombie Nation) | Retro EDM Mix - JECC",
+      "publishedAt": "2026-07-17T06:00:06.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "XKuRGjP80b8",
+      "title": "128 to 170 BPM Drum & Bass Journey (Satisfaction, Turn On The Lights Edit) | JECC",
+      "publishedAt": "2025-04-11T06:00:25.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "GQXsEpI0zgY",
+      "title": "120 to 150 BPM Bass & Dubstep Journey (Skrillex, Fred again.., Flume) | DJ Mix - JECC",
+      "publishedAt": "2025-03-21T06:00:06.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "zbGB7Q_aMvY",
+      "title": "120 BPM Vocal & Melodic House Mix (Disclosure, Dom Dolla, Elderbrook, Kungs) | JECC",
+      "publishedAt": "2025-03-05T06:00:06.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "3629vjmk0g8",
+      "title": "Improvised Open Format DJ Set (David Guetta, Calvin Harris, PAWSA, Deorro) | JECC",
+      "publishedAt": "2023-11-17T06:00:10.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "DZCVHeHqJYc",
+      "title": "Melodic & Deep House Session (RÜFÜS DU SOL, ZHU, Bob Moses, Dom Dolla) | DJ Mix - JECC",
+      "publishedAt": "2022-01-15T07:00:26.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "f8ZMYoubjKk",
+      "title": "124 BPM Vocal House & Nu-Disco Mix (Purple Disco Machine, Calvin Harris, Alesso) | JECC",
+      "publishedAt": "2021-01-31T07:00:12.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "xYT23DnoFNA",
+      "title": "128 BPM Festival EDM & Party Mashup Mix (Jack Ü, Skrillex, Quintino) | JECC",
+      "publishedAt": "2020-12-14T15:25:23.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "uzh3OOh3sBk",
+      "title": "UK House & Vocal Club Mix (Ben Rainey, Dots Per Inch) | H&D Set - JECC",
+      "publishedAt": "2020-09-20T17:15:08.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "TWf7sq_MUrk",
+      "title": "Club Anthems & Tech House Mix (Featuring JECC - Step It Up) | DJ Set",
+      "publishedAt": "2020-07-17T06:00:11.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "4u0cGoxNHig",
+      "title": "Nu-Disco & House Music Classics (Purple Disco Machine, Daft Punk, Tchami) | DJ Mix - JECC",
+      "publishedAt": "2020-05-29T06:00:12.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "gNpcGNq-Spk",
+      "title": "Festival EDM & Bass House Mix (Steve Aoki, Tiësto, Avicii, Jauz) | TMIC Set | JECC",
+      "publishedAt": "2020-05-17T06:00:12.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "B4Ism-O6TrY",
+      "title": "Travis Scott Tribute Mix: \"I Went to YouTube and All I Got Was This Set\" | JECC",
+      "publishedAt": "2020-05-03T17:00:11.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "F22zfIDD8cE",
+      "title": "Oliver Heldens Tribute Set | Future House Classics - JECC",
+      "publishedAt": "2020-04-14T18:00:11.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "6YfZijyTnSI",
+      "title": "Followers Picked My Tracklist (Instagram Q&A Challenge) | JECC DJ Set",
+      "publishedAt": "2020-04-12T06:00:12.000Z",
+      "set": "studio"
+    },
+    {
+      "id": "fBbAT78Wczw",
+      "title": "\"From House\" | House Music Quarantine Mini Mix | JECC",
+      "publishedAt": "2020-03-24T08:02:23.000Z",
+      "set": "studio"
     }
   ],
   "instagram": [],

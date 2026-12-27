@@ -34,11 +34,13 @@ y la línea de `public/llms.txt`.
 ### Eventos
 
 - [ ] **Próximas fechas**: MavelPoint no publica ninguna (`/events` redirige a `overview`). Por cada una: nombre, fecha, venue, ciudad, lineup, gratis o costo, precio, link de boletos, link de Google Maps y flyer.
-- [ ] **Local 8, 2025-10-09**: nombre oficial. Publicado como "JECC at Local 8".
-- [ ] **All Hands On Decks w/ JECC & Montmun** y **You are the music** (Local 8): fuera de `PAST_EVENTS` para no duplicar la noche anterior. Volver a agregarlos cuando un flyer o grabación confirme fecha propia, o usar su nombre en la entrada del 2025-10-09 si es la misma.
-- [ ] **Live Tech House Set @ Epic Centro** (`zzbE4R2hu3o`): sin enlazar. Si es el set del 2026-09-10 en Epicentro Foro, va como `setUrl` de ese evento.
-- [ ] **Winter Fest en Mezcalería El Camino**: en el archivo, sin fecha ni imagen. Las agendas públicas muestran "Winter Lotus Fest" en ese venue el 14-dic-2024 y el 26-dic-2026, sin mencionar a JECC. Falta: nombre oficial, fecha, lineup y flyer o foto de `@jecc23` (`public/assets/gigs/el-camino-winter-fest-flyer.webp` o `el-camino-winter-fest.webp`). Con la fecha, moverlo a `PAST_EVENTS`.
-- [ ] **Bar San Juan**: ciudad, fecha real y más fotos (solo hay una).
+- [x] **Local 8, 2025-10-09**: es "After Classes" (flyer: jueves 9, Montmun / JECC).
+- [ ] **All Hands On Decks** (Local 8, JECC / Montmun): en el archivo con flyer. Dice "Sat 18th", sin mes ni año. Coinciden, entre otros, 18-oct-2025, 18-abr-2026 y 18-jul-2026. Falta la fecha.
+- [ ] **Good Kid Louis Release Party** (Local 8, warm up: JECC): en el archivo con flyer. Dice "Friday 02nd", sin mes ni año. Coinciden, entre otros, 2-ene-2026 y 2-oct-2026 (la fecha que MavelPoint da a los sets de Local 8). Falta la fecha.
+- [ ] **You Are The Music** (Local 8, JECC 8 PM / Montmun 10 PM): en el archivo con flyer. El flyer no trae fecha y su texto es "Wanna dance??? Join us"; el nombre viene del archivo. Falta la fecha.
+- [x] **Live Tech House Set @ Epic Centro** (`zzbE4R2hu3o`): es el set de Open Decks en Epicentro Foro, 2026-09-10. La miniatura es la misma foto de la galería, con el logo de Open Decks en pantalla.
+- [x] **Winter Lotus Fest en Mezcalería El Camino**: en `PAST_EVENTS`, 2026-12-26. El flyer dice sábado 26 de diciembre e incluye a JECC. Faltan fotos o clips de la noche.
+- [ ] **Bar San Juan**: fecha real y más fotos (solo hay una). El flyer de Winter Lotus Fest ubica la "Camino Mezcalería (San Juan Bar)" en Calle Guadalupe Victoria 803, Chihuahua: confirmar si es el mismo lugar.
 - [ ] **Sets en Local 8** (`5PxfhA5dXy4`, `6JzkoivjePk`): fecha en que se tocaron. MavelPoint pone 2026-10-02, cercana a su publicación.
 
 ### Decidido
@@ -50,11 +52,7 @@ y la línea de `public/llms.txt`.
 ### EPK
 
 - [x] Opciones de cabina: 3 CDJ + mixer (preferida); XDJ-AZ, XDJ-XZ, XDJ-RX3 y XDJ-RX2 (aceptadas).
-- [ ] **Flyers de los 4 eventos pasados**. Revisado el 27 de diciembre de 2026: las 10 colecciones públicas de MavelPoint solo contienen fotos y clips de cabina, y la búsqueda por nombre de archivo en la Mac no encontró ninguno. Mientras tanto se muestra `coverImage`. Al conseguirlos, guardarlos sin metadatos y asignar `flyerImage` en `lib/events.ts`:
-  - `public/assets/gigs/panorama-azotea-2026-11-flyer.webp`
-  - `public/assets/gigs/epicentro-foro-2026-09-flyer.webp`
-  - `public/assets/gigs/local-8-2025-10-flyer.webp`
-  - `public/assets/gigs/hard-rock-riviera-maya-2025-09-flyer.webp`
+- [x] **Flyers**: los 8 de la carpeta local `Flyers/` (ignorada por git) están optimizados y sin metadatos en `public/assets/gigs/*-flyer.webp`, y enlazados en `lib/events.ts`.
 - [ ] Rider completo: modelos de CDJ y mixer, monitoreo, hospitality y viáticos.
 - [ ] Retrato en alta resolución (el de MavelPoint mide 512 × 512).
 - [ ] Logo en vector (SVG o PDF).

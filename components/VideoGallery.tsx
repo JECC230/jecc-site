@@ -12,10 +12,10 @@ import YoutubeEmbed from './ui/YoutubeEmbed';
 const INITIAL = 6;
 const STEP = 12;
 
-export type VideoFilter = 'all' | Video['category'] | Video['kind'];
+export type VideoFilter = 'all' | Video['category'] | Video['kind'] | NonNullable<Video['set']>;
 
 const matches = (video: Video, filter: VideoFilter) =>
-  filter === 'all' || video.category === filter || video.kind === filter;
+  filter === 'all' || video.category === filter || video.kind === filter || video.set === filter;
 
 // 1280x720 when YouTube has it. For older uploads it answers with a tiny grey
 // placeholder instead, so fall back to the 480x360 frame every video has.
@@ -100,6 +100,11 @@ export default function VideoGallery({ videos, filters }: { videos: Video[]; fil
             >
               <span className="relative block aspect-video w-full overflow-hidden bg-zinc-200 dark:bg-zinc-900">
                 <Thumbnail id={video.id} />
+                {video.set && (
+                  <span aria-hidden className="absolute left-3 top-3 rounded-full bg-black/80 px-2.5 py-1 text-xs font-semibold text-white">
+                    {t.latest.sets[video.set]}
+                  </span>
+                )}
                 <span className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-full bg-red-600 text-white">
                   <Play className="h-4 w-4 translate-x-px" fill="currentColor" aria-hidden />
                 </span>
@@ -107,7 +112,7 @@ export default function VideoGallery({ videos, filters }: { videos: Video[]; fil
               <span className="flex w-full flex-1 flex-col p-5">
                 <span className="line-clamp-2 text-base font-semibold leading-snug tracking-tight">{video.title}</span>
                 <span className="mt-auto pt-3 text-xs text-zinc-600 dark:text-zinc-300">
-                  {t.latest.categories[video.category]} · {t.latest.kinds[video.kind]} ·{' '}
+                  {t.latest.categories[video.category]} · {video.set ? t.latest.sets[video.set] : t.latest.kinds[video.kind]} ·{' '}
                   <time dateTime={video.publishedAt}>{formatVideoDate(video.publishedAt, lang)}</time>
                 </span>
               </span>

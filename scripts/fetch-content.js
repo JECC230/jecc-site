@@ -95,12 +95,9 @@ async function fetchYouTube(previous = []) {
   return perChannel.flat().sort(byNewest);
 }
 
-// Every Short on the DJ channel, for the /dj/ gallery. The RSS feed stops at 15,
-// so the list comes from the public page of the channel's Shorts playlist (same
-// id as the channel, with UUSH instead of UC), which lists up to 100.
-// That page has no dates: they come from the previous run, then the RSS feed,
-// then the video's own page. Items: { id, title, publishedAt }.
-const DJ_SHORTS_PLAYLIST = YOUTUBE_CHANNELS[0].id.replace(/^UC/, 'UUSH');
+// Public YouTube playlists. The RSS feeds stop at 15 videos, so these read the
+// playlist's own page, which lists up to 100. That page has no dates: they come
+// from the previous run, then the RSS feed, then the video's own page.
 const PLAYLIST_PAGE_LIMIT = 100;
 
 function* findAll(node, key) {
@@ -117,23 +114,30 @@ async function fetchPublishDate(id) {
   return date && !Number.isNaN(Date.parse(date)) ? new Date(date).toISOString() : null;
 }
 
-async function fetchDjShorts(previous = []) {
-  const res = await fetch(`https://www.youtube.com/playlist?list=${DJ_SHORTS_PLAYLIST}&hl=es`);
-  if (!res.ok) throw new Error(`Shorts playlist responded ${res.status}`);
+// Returns [{ id, title, publishedAt }], newest first.
+async function fetchPlaylist(playlistId, previous) {
+  const res = await fetch(`https://www.youtube.com/playlist?list=${playlistId}&hl=es`);
+  if (!res.ok) throw new Error(`playlist responded ${res.status}`);
   const json = (await res.text()).match(/ytInitialData = (\{[\s\S]*?\});<\/script>/)?.[1];
-  if (!json) throw new Error('Shorts playlist page has no data');
+  if (!json) throw new Error('playlist page has no data');
+  const data = JSON.parse(json);
 
   const listed = new Map();
-  for (const short of findAll(JSON.parse(json), 'shortsLockupViewModel')) {
-    const id = short.onTap?.innertubeCommand?.reelWatchEndpoint?.videoId;
-    const title = cleanTitle(short.overlayMetadata?.primaryText?.content ?? '');
-    if (id && title) listed.set(id, title);
+  const add = (id, title) => {
+    const clean = cleanTitle(title ?? '');
+    if (id && clean) listed.set(id, clean);
+  };
+  for (const short of findAll(data, 'shortsLockupViewModel')) {
+    add(short.onTap?.innertubeCommand?.reelWatchEndpoint?.videoId, short.overlayMetadata?.primaryText?.content);
   }
-  // An empty list means the page changed or was blocked, not that every Short
-  // was deleted: throw so main() keeps the last good data.
-  if (listed.size === 0) throw new Error('Shorts playlist came back empty');
+  for (const video of findAll(data, 'lockupViewModel')) {
+    if (video.contentType === 'LOCKUP_CONTENT_TYPE_VIDEO') add(video.contentId, video.metadata?.lockupMetadataViewModel?.title?.content);
+  }
+  // An empty list means the page changed or was blocked, not that every video
+  // was removed: throw so the caller keeps the last good data.
+  if (listed.size === 0) throw new Error('playlist came back empty');
 
-  const dates = new Map(previous.map((short) => [short.id, short.publishedAt]));
+  const dates = new Map(previous.map((video) => [video.id, video.publishedAt]));
   if ([...listed.keys()].some((id) => !dates.has(id))) {
     const recent = await fetchChannel({ ...YOUTUBE_CHANNELS[0], take: Infinity }).catch(() => []);
     for (const video of recent) if (!dates.has(video.id)) dates.set(video.id, new Date(video.publishedAt).toISOString());
@@ -145,15 +149,43 @@ async function fetchDjShorts(previous = []) {
       missing.slice(i, i + 5).map(async (id) => {
         const date = await fetchPublishDate(id).catch(() => null);
         if (date) dates.set(id, date);
-        else console.warn(`[fetch-content] no date for short ${id}; retrying next run`);
+        else console.warn(`[fetch-content] no date for ${id}; retrying next run`);
       })
     );
   }
 
-  const shorts = [...listed].filter(([id]) => dates.has(id)).map(([id, title]) => ({ id, title, publishedAt: dates.get(id) }));
-  // Past the page limit older Shorts fall off the list, so keep the known ones.
-  if (listed.size >= PLAYLIST_PAGE_LIMIT) shorts.push(...previous.filter((short) => !listed.has(short.id)));
-  return shorts.sort((a, b) => byNewest(a, b) || a.id.localeCompare(b.id));
+  const videos = [...listed].filter(([id]) => dates.has(id)).map(([id, title]) => ({ id, title, publishedAt: dates.get(id) }));
+  // Past the page limit older videos fall off the list, so keep the known ones.
+  if (listed.size >= PLAYLIST_PAGE_LIMIT) videos.push(...previous.filter((video) => !listed.has(video.id)));
+  return videos.sort((a, b) => byNewest(a, b) || a.id.localeCompare(b.id));
+}
+
+// Every Short on the DJ channel: YouTube keeps them in a playlist with the
+// channel's id, with UUSH instead of UC.
+const fetchDjShorts = (previous = []) => fetchPlaylist(YOUTUBE_CHANNELS[0].id.replace(/^UC/, 'UUSH'), previous);
+
+// Long sets, tagged by the playlist they sit in. To move a set between "Live
+// Set" and "Studio Set" on the site, move it between the playlists on YouTube.
+const DJ_SET_PLAYLISTS = [
+  { set: 'live', id: 'PLL-HMWsphupI' },
+  { set: 'studio', id: 'PLfsTG5lMC8HsIx5xBJ9Pjd5O-EHscekAk' },
+];
+
+// Items: { id, title, publishedAt, set }. A playlist that fails keeps its last
+// good videos without holding back the other one.
+async function fetchDjSets(previous = []) {
+  const perPlaylist = await Promise.all(
+    DJ_SET_PLAYLISTS.map(async ({ set, id }) => {
+      const known = previous.filter((video) => video.set === set);
+      try {
+        return (await fetchPlaylist(id, known)).map((video) => ({ ...video, set }));
+      } catch (err) {
+        console.warn(`[fetch-content] djSets/${set} failed: ${err.message}`);
+        return known;
+      }
+    })
+  );
+  return perPlaylist.flat();
 }
 
 // Instagram and TikTok don't expose public feeds; both need an app token
@@ -170,6 +202,7 @@ async function fetchTikTok() {
 const SOURCES = {
   youtube: fetchYouTube,
   djShorts: fetchDjShorts,
+  djSets: fetchDjSets,
   instagram: fetchInstagram,
   tiktok: fetchTikTok,
 };
@@ -207,7 +240,7 @@ async function main() {
 
   const output = { updatedAt: new Date().toISOString(), ...next };
   await fs.writeFile(OUTPUT, `${JSON.stringify(output, null, 2)}\n`);
-  console.log(`[fetch-content] Wrote ${path.relative(process.cwd(), OUTPUT)} (${next.youtube.length} videos, ${next.djShorts.length} DJ shorts).`);
+  console.log(`[fetch-content] Wrote ${path.relative(process.cwd(), OUTPUT)} (${next.youtube.length} videos, ${next.djShorts.length} DJ shorts, ${next.djSets.length} DJ sets).`);
 }
 
 main().catch((err) => {

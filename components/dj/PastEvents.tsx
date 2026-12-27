@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowUpRight, ChevronDown, Images } from 'lucide-react';
-import { ARCHIVE_SESSIONS, formatEventDate, sortedPastEvents, type PastEvent } from '@/lib/events';
+import { ARCHIVE_SESSIONS, formatEventDate, sortedPastEvents, type ArchiveSession, type PastEvent } from '@/lib/events';
 import { useLanguage } from '@/app/providers';
 import { cn } from '@/lib/utils';
 import Badge from '../ui/Badge';
@@ -12,9 +12,19 @@ import SmartImage from '../ui/SmartImage';
 import EventCover from './EventCover';
 import { BTN_SECONDARY, MUTED } from './styles';
 
+type Night = PastEvent | ArchiveSession;
+
+// The flyer opens the set: on the card it is too small to read.
+const photosOf = (night: Night, flyerAlt: string) => [
+  ...(night.flyerImage ? [{ src: night.flyerImage, alt: `${flyerAlt}: ${night.title}` }] : []),
+  ...(('gallery' in night && night.gallery) || []),
+];
+
 export default function PastEvents() {
   const { t, lang } = useLanguage();
-  const [active, setActive] = useState<PastEvent | null>(null);
+  const [active, setActive] = useState<Night | null>(null);
+
+  const photos = active ? photosOf(active, t.events.flyerAlt) : [];
 
   return (
     <section id="past-events" aria-labelledby="past-events-title" className="mb-16 scroll-mt-28">
@@ -23,7 +33,8 @@ export default function PastEvents() {
       </h3>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {sortedPastEvents().map((event) => {
-          const gallery = event.gallery ?? [];
+          const photos = photosOf(event, t.events.flyerAlt);
+          const openLabel = event.gallery?.length ? t.events.viewGallery : t.events.viewFlyer;
           const links = [
             { href: event.setUrl, label: t.events.watchSet },
             { href: event.recapUrl, label: t.events.watchRecap },
@@ -35,7 +46,8 @@ export default function PastEvents() {
                 src={event.flyerImage || event.coverImage}
                 contain={Boolean(event.flyerImage)}
                 alt={`${event.title}, ${event.venue}`}
-                className="aspect-[4/3] w-full" />
+                className="aspect-[4/5] w-full bg-zinc-950"
+              />
               <div className="flex flex-1 flex-col p-5">
                 <h4 className="font-semibold">{event.title}</h4>
                 <p className={cn('mt-1 text-sm', MUTED)}>
@@ -53,20 +65,21 @@ export default function PastEvents() {
                     ))}
                   </ul>
                 )}
-                {(links.length > 0 || gallery.length > 0) && (
+                {(links.length > 0 || photos.length > 0) && (
                   <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-4">
-                    {gallery.length > 0 && (
+                    {photos.length > 0 && (
                       // The ::after stretches the hit area over the whole card. A hover
                       // transform would shrink it back to the button, hence transform-none.
                       <button
                         type="button"
                         onClick={() => setActive(event)}
                         aria-haspopup="dialog"
-                        aria-label={`${t.events.viewGallery}: ${event.title}`}
+                        aria-label={`${openLabel}: ${event.title}`}
                         className={cn(BTN_SECONDARY, "hover:transform-none after:absolute after:inset-0 after:rounded-3xl after:content-['']")}
                       >
                         <Images className="h-4 w-4" aria-hidden />
-                        {t.events.viewGallery} ({gallery.length})
+                        {openLabel}
+                        {photos.length > 1 && ` (${photos.length})`}
                       </button>
                     )}
                     {links.map((link) => (
@@ -104,18 +117,24 @@ export default function PastEvents() {
               const place = [session.venue, session.city].filter(Boolean).join(' · ');
               return (
                 <li key={session.id} className="flex items-center gap-4">
-                  <EventCover
-                    src={session.flyerImage || session.coverImage}
-                    contain={Boolean(session.flyerImage)}
-                    alt={session.title}
-                    className="h-24 w-24 shrink-0 rounded-2xl"
-                  />
+                  <EventCover src={session.flyerImage || session.coverImage} alt="" className="h-24 w-24 shrink-0 rounded-2xl" />
                   <div className="min-w-0">
                     <p className="text-sm font-semibold">{session.title}</p>
                     {place && <p className={cn('text-xs', MUTED)}>{place}</p>}
                     <p className="mt-2 inline-block rounded-full bg-zinc-200 px-2.5 py-0.5 text-xs font-semibold text-zinc-800 dark:bg-white/10 dark:text-zinc-200">
                       {t.events.unverifiedDate}
                     </p>
+                    {session.flyerImage && (
+                      <button
+                        type="button"
+                        onClick={() => setActive(session)}
+                        aria-haspopup="dialog"
+                        aria-label={`${t.events.viewFlyer}: ${session.title}`}
+                        className="ml-3 py-1 text-sm font-semibold text-red-700 underline-offset-4 hover:underline dark:text-red-400"
+                      >
+                        {t.events.viewFlyer}
+                      </button>
+                    )}
                   </div>
                 </li>
               );
@@ -128,11 +147,15 @@ export default function PastEvents() {
         open={active !== null}
         onClose={() => setActive(null)}
         title={active?.title ?? ''}
-        description={active ? `${active.venue} · ${active.city} · ${formatEventDate(active.date, lang)}` : undefined}
-        className="max-w-4xl bg-white/95 dark:bg-zinc-900/95"
+        description={
+          active
+            ? [active.venue, active.city, 'date' in active ? formatEventDate(active.date, lang) : t.events.unverifiedDate].filter(Boolean).join(' · ')
+            : undefined
+        }
+        className={cn('bg-white/95 dark:bg-zinc-900/95', photos.length > 1 ? 'max-w-4xl' : 'max-w-lg')}
       >
-        <ul className="mt-6 grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
-          {active?.gallery?.map((photo) => (
+        <ul className={cn('mt-6 grid grid-cols-1 items-start gap-4', photos.length > 1 && 'sm:grid-cols-2')}>
+          {photos.map((photo) => (
             <li key={photo.src}>
               <SmartImage
                 src={photo.src}

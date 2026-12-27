@@ -93,12 +93,22 @@ export const UPCOMING_EVENTS: UpcomingEvent[] = [];
 // ---------------------------------------------------------------------------
 export const PAST_EVENTS: PastEvent[] = [
   {
+    id: 'el-camino-2026-12-26',
+    title: 'Winter Lotus Fest',
+    date: '2026-12-26',
+    venue: 'Mezcalería El Camino',
+    city: 'Chihuahua, MX',
+    coverImage: '',
+    flyerImage: '/assets/gigs/el-camino-2026-12-flyer.webp',
+  },
+  {
     id: 'panorama-azotea-2026-11-15',
     title: 'Le Prof B2B JECC',
     date: '2026-11-15',
     venue: 'Panorama Azotea',
     city: 'Chihuahua, MX',
     coverImage: '/assets/gigs/panorama-azotea-2026-11.webp',
+    flyerImage: '/assets/gigs/panorama-azotea-2026-11-flyer.webp',
     gallery: [
       { src: '/assets/gigs/panorama-azotea-2026-11.webp', alt: 'Le Prof and JECC mixing B2B under red lights' },
       { src: '/assets/gigs/panorama-azotea-2026-11-02.webp', alt: 'Le Prof and JECC in the rooftop booth at dusk' },
@@ -114,22 +124,24 @@ export const PAST_EVENTS: PastEvent[] = [
     venue: 'Epicentro Foro',
     city: 'Chihuahua, MX',
     coverImage: '/assets/gigs/epicentro-foro-2026-09.webp',
+    flyerImage: '/assets/gigs/epicentro-foro-2026-09-flyer.webp',
     gallery: [
       { src: '/assets/gigs/epicentro-foro-2026-09.webp', alt: 'JECC behind the decks at Open Decks' },
       { src: '/assets/gigs/epicentro-foro-2026-09-02.webp', alt: 'JECC mixing, side view of the booth' },
       { src: '/assets/gigs/epicentro-foro-2026-09-03.webp', alt: 'Close-up of a hand on the mixer in the booth' },
     ],
     recapUrl: 'https://www.youtube.com/shorts/wzY-Nf4brDg',
+    setUrl: 'https://www.youtube.com/watch?v=zzbE4R2hu3o',
     genres: ['Tech House', 'Bass House'],
   },
   {
     id: 'local-8-2025-10-09',
-    // TODO(JECC): official name of the night (MavelPoint only names the venue).
-    title: 'JECC at Local 8',
+    title: 'After Classes',
     date: '2025-10-09',
     venue: 'Local 8 Speakeasy',
     city: 'Chihuahua, MX',
     coverImage: '/assets/gigs/local-8-2025-10.webp',
+    flyerImage: '/assets/gigs/local-8-2025-10-flyer.webp',
     gallery: [
       { src: '/assets/gigs/local-8-2025-10.webp', alt: 'JECC mixing at the bar, surrounded by candles' },
       { src: '/assets/gigs/local-8-2025-10-02.webp', alt: 'JECC in the booth above rows of candles' },
@@ -143,6 +155,7 @@ export const PAST_EVENTS: PastEvent[] = [
     venue: 'Hard Rock Hotel Riviera Maya',
     city: 'Riviera Maya, MX',
     coverImage: '/assets/gigs/hard-rock-riviera-maya-2025-09.webp',
+    flyerImage: '/assets/gigs/hard-rock-riviera-maya-2025-09-flyer.webp',
     gallery: [
       { src: '/assets/gigs/hard-rock-riviera-maya-2025-09.webp', alt: 'JECC mixing next to the pool' },
       { src: '/assets/gigs/hard-rock-riviera-maya-2025-09-02.webp', alt: 'JECC in the booth, facing the pool' },
@@ -150,13 +163,8 @@ export const PAST_EVENTS: PastEvent[] = [
     recapUrl: 'https://www.youtube.com/shorts/MBd23usq8M8',
     genres: ['House'],
   },
-  // Only shows with a verifiable date belong here. Left out on purpose until a
-  // flyer or recording confirms them (see docs/mavelpoint-migration.md):
-  //   - "All Hands On Decks w/ JECC & Montmun" and "You are the music", both at
-  //     Local 8: either could be the 2025-10-09 night above.
-  //   - "Live Tech House Set @ Epic Centro" (YouTube zzbE4R2hu3o): possibly the
-  //     2026-09-10 set at Epicentro Foro.
-  //   - Bar San Juan and Winter Fest: see ARCHIVE_SESSIONS below.
+  // Only shows with a verifiable date belong here. For the others,
+  // see ARCHIVE_SESSIONS below.
 ];
 
 // Shown on the home page. Archive sessions never count.
@@ -173,15 +181,31 @@ export type ArchiveSession = Pick<PastEvent, 'id' | 'title' | 'coverImage' | 'fl
 
 export const ARCHIVE_SESSIONS: ArchiveSession[] = [
   {
-    id: 'el-camino-winter-fest',
-    // TODO(JECC): confirm the date and drop the flyer or a photo from @jecc23 in
-    // public/assets/gigs/, then set one of these:
-    //   flyerImage: '/assets/gigs/el-camino-winter-fest-flyer.webp',
-    //   coverImage: '/assets/gigs/el-camino-winter-fest.webp',
-    title: 'Winter Fest',
-    venue: 'Mezcalería El Camino',
+    id: 'local-8-all-hands-on-decks',
+    // TODO(JECC): the flyer says "Sat 18th", without month or year.
+    title: 'All Hands On Decks',
+    venue: 'Local 8 Speakeasy',
     city: 'Chihuahua, MX',
     coverImage: '',
+    flyerImage: '/assets/gigs/local-8-all-hands-on-decks-flyer.webp',
+  },
+  {
+    id: 'local-8-good-kid-louis',
+    // TODO(JECC): the flyer says "Friday 02nd", without month or year.
+    title: 'Good Kid Louis Release Party',
+    venue: 'Local 8 Speakeasy',
+    city: 'Chihuahua, MX',
+    coverImage: '',
+    flyerImage: '/assets/gigs/local-8-good-kid-louis-flyer.webp',
+  },
+  {
+    id: 'local-8-you-are-the-music',
+    // TODO(JECC): the flyer has no date at all.
+    title: 'You Are The Music',
+    venue: 'Local 8 Speakeasy',
+    city: 'Chihuahua, MX',
+    coverImage: '',
+    flyerImage: '/assets/gigs/local-8-you-are-the-music-flyer.webp',
   },
   {
     id: 'bar-san-juan',

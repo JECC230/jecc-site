@@ -11,6 +11,8 @@ export type Video = {
   url: string;
   category: 'music' | 'auto';
   kind: 'video' | 'short';
+  // Long DJ sets only: played for a crowd, or recorded in the studio.
+  set?: 'live' | 'studio';
   publishedAt: string;
   tracklist?: TracklistEntry[];
 };
@@ -42,14 +44,27 @@ const DJ_SHORTS: Video[] = latest.djShorts.map((short) => ({
   kind: 'short',
 }));
 
-// Music only: featured sets, the latest uploads and every Short on the DJ
-// channel. Full recordings first, newest first within each format; a video
-// present in several lists shows once.
-export const DJ_VIDEOS: Video[] = [
-  ...new Map(
-    [...LATEST_VIDEOS.filter((video) => video.category === 'music'), ...DJ_SHORTS, ...FEATURED_SETS].map((video) => [video.id, video])
-  ).values(),
-].sort((a, b) =>
+// Long sets from the Live and Studio playlists on YouTube.
+const DJ_SETS: Video[] = latest.djSets.map(({ id, title, publishedAt, set }) => ({
+  id,
+  title,
+  publishedAt,
+  url: `https://www.youtube.com/watch?v=${id}`,
+  category: 'music',
+  kind: 'video',
+  set: set === 'live' ? 'live' : 'studio',
+}));
+
+// Music only: every long set, the latest uploads and every Short on the DJ
+// channel. Full recordings first, newest first within each format. A video in
+// several lists shows once, keeping details only one of them has (tracklist,
+// live or studio).
+const merged = new Map<string, Video>();
+for (const video of [...FEATURED_SETS, ...LATEST_VIDEOS.filter((v) => v.category === 'music'), ...DJ_SHORTS, ...DJ_SETS]) {
+  merged.set(video.id, { ...merged.get(video.id), ...video });
+}
+
+export const DJ_VIDEOS: Video[] = [...merged.values()].sort((a, b) =>
   a.kind === b.kind ? Date.parse(b.publishedAt) - Date.parse(a.publishedAt) : a.kind === 'video' ? -1 : 1
 );
 
