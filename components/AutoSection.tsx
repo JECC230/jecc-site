@@ -10,6 +10,7 @@ import { useLanguage } from '@/app/providers';
 import SectionHeading from './ui/SectionHeading';
 import GlassCard from './ui/GlassCard';
 import Badge from './ui/Badge';
+import { RAIL } from './dj/Rail';
 import AutoGallery from './AutoGallery';
 import InstagramCard from './InstagramCard';
 import VideoGallery from './VideoGallery';
@@ -29,13 +30,16 @@ function ColorSwatch({ hex, className }: { hex: string; className?: string }) {
 }
 
 export default function AutoSection({ videos }: { videos: Video[] }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [carId, setCarId] = useState(CARS[0].id);
   const [openCategory, setOpenCategory] = useState<string | null>(CARS[0].modCategories[0]?.id ?? null);
 
   const [playing, setPlaying] = useState<{ id: string; title: string } | null>(null);
 
   const car = CARS.find((c) => c.id === carId) ?? CARS[0];
+  // Two independent columns, so opening a group only pushes its own column.
+  const half = Math.ceil(car.modCategories.length / 2);
+  const modColumns = [car.modCategories.slice(0, half), car.modCategories.slice(half)];
 
   return (
     <section id="auto" className="section-shell">
@@ -89,95 +93,106 @@ export default function AutoSection({ videos }: { videos: Video[] }) {
         </div>
       </GlassCard>
 
-      <div className="mb-16 grid grid-cols-1 gap-10 lg:grid-cols-2">
-        <div>
-          <h3 className="mb-4 text-lg font-semibold">{t.auto.buildSheetTitle}</h3>
-          <div className="space-y-3">
-            <AnimatePresence mode="popLayout" initial={false}>
-              {car.modCategories.map((group) => {
-                const isOpen = openCategory === group.id;
-                return (
-                  <motion.div
-                    key={`${car.id}-${group.id}`}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <GlassCard className="overflow-hidden rounded-2xl">
-                      <button
-                        type="button"
-                        onClick={() => setOpenCategory(isOpen ? null : group.id)}
-                        className="flex w-full items-center justify-between px-5 py-4 text-left"
-                      >
-                        <span className="font-medium">{t.auto.modCategories[group.id]}</span>
-                        <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-                      </button>
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.ul
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.3 }}
-                            className="overflow-hidden px-5 pb-4 pt-1 text-sm "
-                          >
-                            {group.modIds.map((modId) => (
-                              <li key={modId} className="flex items-start gap-2 py-1 text-zinc-600 dark:text-zinc-400">
-                                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-glow" />
-                                {t.auto.mods[modId]}
-                              </li>
-                            ))}
-                          </motion.ul>
-                        )}
-                      </AnimatePresence>
-                    </GlassCard>
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
-          </div>
-        </div>
-
-        <div>
-          <h3 className="mb-4 text-lg font-semibold">{t.auto.mediaTitle}</h3>
-          {/* Keyed by car so switching tabs cross-fades the whole set. */}
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={car.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="grid grid-cols-2 gap-4"
-            >
-              {car.videos.map((video) => (
-                <button
-                  key={video.id}
-                  type="button"
-                  onClick={() => setPlaying(video)}
-                  aria-haspopup="dialog"
-                  aria-label={`${t.auto.playVideo}: ${video.title}`}
-                  className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-zinc-200 outline-none focus-visible:ring-2 focus-visible:ring-red-600 dark:bg-zinc-900 dark:focus-visible:ring-red-400"
-                >
-                  {/* The Short's own vertical frame; the player loads on click. Keep the
-                      crop at the bottom: one frame has a house number near the top. */}
-                  <img
-                    src={`https://i.ytimg.com/vi/${video.id}/oar2.jpg`}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full origin-bottom object-cover object-bottom transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  />
-                  <span className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-full bg-red-600 text-white">
-                    <Play className="h-4 w-4 translate-x-px" fill="currentColor" aria-hidden />
-                  </span>
-                </button>
-              ))}
-            </motion.div>
-          </AnimatePresence>
+      <div className="mb-12">
+        <h3 className="mb-4 text-lg font-semibold">{t.auto.buildSheetTitle}</h3>
+        <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
+          {modColumns.map((groups, column) => (
+            <div key={column} className="space-y-3">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {groups.map((group) => {
+                  const isOpen = openCategory === group.id;
+                  return (
+                    <motion.div
+                      key={`${car.id}-${group.id}`}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <GlassCard className="overflow-hidden rounded-2xl">
+                        <button
+                          type="button"
+                          onClick={() => setOpenCategory(isOpen ? null : group.id)}
+                          className="flex w-full items-center justify-between px-5 py-4 text-left"
+                        >
+                          <span className="font-medium">{t.auto.modCategories[group.id]}</span>
+                          <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                        </button>
+                        <AnimatePresence initial={false}>
+                          {isOpen && (
+                            <motion.ul
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.3 }}
+                              className="overflow-hidden px-5 pb-4 pt-1 text-sm "
+                            >
+                              {group.modIds.map((modId) => (
+                                <li key={modId} className="flex items-start gap-2 py-1 text-zinc-600 dark:text-zinc-400">
+                                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-glow" />
+                                  {t.auto.mods[modId]}
+                                </li>
+                              ))}
+                            </motion.ul>
+                          )}
+                        </AnimatePresence>
+                      </GlassCard>
+                    </motion.div>
+                  );
+                })}
+              </AnimatePresence>
+            </div>
+          ))}
         </div>
       </div>
+
+      <section aria-labelledby="build-videos-title" className="mb-16">
+        <h3 id="build-videos-title" className="mb-4 text-lg font-semibold">
+          {t.auto.mediaTitle}
+        </h3>
+        {/* Keyed by car so switching tabs cross-fades the whole set. */}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.ul
+            key={car.id}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className={cn(RAIL, 'sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:gap-6')}
+          >
+            {car.videos.map((video) => (
+              <li key={video.id} className="w-60 shrink-0 snap-start sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => setPlaying({ id: video.id, title: video.title[lang] })}
+                  aria-haspopup="dialog"
+                  className="group relative block w-full rounded-2xl text-left outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-50 dark:focus-visible:ring-red-400 dark:focus-visible:ring-offset-zinc-950"
+                >
+                  <span className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-zinc-200 dark:bg-zinc-900">
+                    {/* The Short's own vertical frame; the player loads on click. */}
+                    <img
+                      src={`https://i.ytimg.com/vi/${video.id}/oar2.jpg`}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
+                    {/* Darkens the button's corner, so the red reads on any photo. */}
+                    <span aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(0,0,0,0.75),transparent_55%)]" />
+                    <span className="absolute bottom-4 left-4 flex h-11 w-11 items-center justify-center rounded-full bg-red-600 text-white transition-colors group-hover:bg-red-700">
+                      <Play className="h-4 w-4 translate-x-px" fill="currentColor" aria-hidden />
+                    </span>
+                  </span>
+                  <span className="mt-3 line-clamp-2 text-base font-semibold leading-snug group-hover:text-red-700 dark:group-hover:text-red-400">
+                    <span className="sr-only">{t.auto.playVideo}: </span>
+                    {video.title[lang]}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </motion.ul>
+        </AnimatePresence>
+      </section>
 
       <AutoGallery />
 

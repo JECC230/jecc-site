@@ -171,11 +171,15 @@ export const DJ_GEAR = [
 
 // Real Shorts from the car channel (@jecc_23), titles as published (minus
 // emoji and hashtags). All vertical, so AutoSection embeds them at 9:16.
+// Short titles for the build cards. Each video belongs to one car only: the
+// ones with both live in the channel gallery, under general.
 const VIDEO = {
-  hrExhaust: { id: 'LHThPHnSgj8', title: 'VQ35HR con headers stock, test pipe de acero inoxidable y catback Tomei de titanio' },
-  battery: { id: 'qB1S6Q72GVo', title: '¿Sirve el cargador de Mercado Libre? Reviviendo una batería muerta' },
-  interior: { id: 'jZDonhRkDOo', title: 'Interiores JDM: volante de carbono y palanca de Katana' },
-  duo: { id: 'OdXTaxhOcdQ', title: 'El dúo perfecto de la calle: Blanco vs Gris' },
+  battery: { id: 'qB1S6Q72GVo', title: { en: 'Bringing a dead battery back', es: 'Reviviendo una batería muerta' } },
+  interior: { id: 'jZDonhRkDOo', title: { en: 'Carbon steering wheel and katana shifter', es: 'Volante de carbono y palanca de katana' } },
+  injectors: { id: 'FLtZIrSPAr8', title: { en: 'Swapping the injectors', es: 'Cambiando los inyectores' } },
+  hrExhaust: { id: 'LHThPHnSgj8', title: { en: 'Titanium Tomei cat-back on the VQ35HR', es: 'Catback Tomei de titanio en el VQ35HR' } },
+  hrIntakes: { id: 'SoTjYcVhhOs', title: { en: 'Fitting 2.5-inch long-tube intakes', es: 'Poniendo intakes largos de 2.5 pulgadas' } },
+  hrDetails: { id: 'dbfLd2N6Az0', title: { en: 'Beluga in detail: Cosmis wheels', es: 'Los detalles de Beluga: rines Cosmis' } },
 };
 
 export type TracklistEntry = { time: string; artist: string; track: string };
@@ -225,8 +229,9 @@ export type CarBuild = {
   color: { id: string; hex: string };
   // 4:3 photo of this car, whole and centred, in public/assets/auto/. No plates.
   cover: AssetPath;
-  // Build / maintenance videos for this car, shown when its tab is selected.
-  videos: { id: string; title: string }[];
+  // Build videos of this car alone, shown when its tab is selected. The row is
+  // made for three.
+  videos: { id: string; title: { en: string; es: string } }[];
   modCategories: ModCategory[];
 };
 
@@ -242,7 +247,7 @@ export const CARS: CarBuild[] = [
     badges: ['launch-control'],
     color: { id: 'silverstone', hex: '#8e9196' },
     cover: '/assets/auto/350z-2003.webp',
-    videos: [VIDEO.battery, VIDEO.interior, VIDEO.duo],
+    videos: [VIDEO.injectors, VIDEO.interior, VIDEO.battery],
     modCategories: [
       { id: 'intake', modIds: ['plenum-spacer-z1', 'throttle-body-spacer', 'long-intake'] },
       { id: 'engine-management', modIds: ['aem-bypass', 'stage2-tune', 'launch-control'] },
@@ -262,7 +267,7 @@ export const CARS: CarBuild[] = [
     badges: [],
     color: { id: 'pearl-white', hex: '#f5f4ef' },
     cover: '/assets/auto/350z-2007.webp',
-    videos: [VIDEO.hrExhaust, VIDEO.duo],
+    videos: [VIDEO.hrExhaust, VIDEO.hrIntakes, VIDEO.hrDetails],
     modCategories: [
       { id: 'intake', modIds: ['stillen-intake'] },
       { id: 'exhaust', modIds: ['tomei-catback', 'ss-test-pipe'] },
