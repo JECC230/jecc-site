@@ -38,11 +38,14 @@ y la línea de `public/llms.txt`.
 - [x] **All Hands On Decks** (Local 8, JECC / Montmun): 2026-07-18, confirmado por JECC.
 - [x] **Good Kid Louis Release Party** (Local 8, warm up: JECC): 2026-10-02, confirmado por JECC.
 - [x] **You Are The Music** (Local 8, JECC 8 PM / Montmun 10 PM): 2026-09-19, confirmado por JECC.
-- [ ] **Heaven Pool Party** (Hard Rock): publicado el 2025-09-12, confirmado por JECC. El flyer que se muestra en la tarjeta dice "Sábado 13 septiembre 2025" (el 12 fue viernes): corregir el arte o la fecha.
+- [x] **Heaven Pool Party** (Hard Rock): 2025-09-13, igual que el flyer.
 - [x] **Live Tech House Set @ Epic Centro** (`zzbE4R2hu3o`): es el set de Open Decks en Epicentro Foro, 2026-09-10. La miniatura es la misma foto de la galería, con el logo de Open Decks en pantalla.
 - [x] **Winter Lotus Fest en Mezcalería El Camino**: en `PAST_EVENTS`, 2026-12-26. El flyer dice sábado 26 de diciembre e incluye a JECC. Faltan fotos o clips de la noche.
 - [ ] **Bar San Juan**: en el archivo con fecha 2023-08-06 sin verificar, fuera del contador. Faltan comprobante de la fecha y más fotos (solo hay una). El flyer de Winter Lotus Fest ubica la "Camino Mezcalería (San Juan Bar)" en Calle Guadalupe Victoria 803, Chihuahua: confirmar si es el mismo lugar.
-- [ ] **Sets en Local 8** (`5PxfhA5dXy4`, `6JzkoivjePk`): fecha en que se tocaron. MavelPoint pone 2026-10-02, cercana a su publicación.
+- [x] **Local 8 sets**: enlazados por fecha, no por confirmación directa. Ninguna descripción de YouTube indica cuándo se grabaron, así que se usó la fecha de publicación (hora de Chihuahua) y el evento de Local 8 más cercano, anterior a la publicación y a 14 días o menos:
+  - `5PxfhA5dXy4` (publicado 2026-10-02 00:00) con You Are The Music, 2026-09-19: 13 días. Good Kid Louis fue esa misma noche a las 8 PM, después de publicarse el video.
+  - `6JzkoivjePk` (publicado 2026-10-15) con Good Kid Louis, 2026-10-02: 13 días.
+  - Si alguno es de otra noche, mover su `setUrl` en `lib/events.ts`.
 
 ### Decidido
 

@@ -108,14 +108,51 @@ function* findAll(node, key) {
   }
 }
 
-async function fetchPublishDate(id) {
-  const res = await fetch(`https://www.youtube.com/watch?v=${id}`);
-  const date = (await res.text()).match(/"publishDate":"([^"]+)"/)?.[1];
-  return date && !Number.isNaN(Date.parse(date)) ? new Date(date).toISOString() : null;
+const MONTHS = {
+  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
+  enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, octubre: 10, noviembre: 11, diciembre: 12,
+};
+
+// The recording date a description states, as 'YYYY-MM-DD', or null. Only reads
+// lines that talk about a recording or a date, such as "Recorded: 2026-10-02",
+// "Recorded on October 2, 2026" or "Grabado el 2 de octubre de 2026". Slashed
+// dates are skipped: 02/10 could be either month.
+function parseRecordingDate(description) {
+  for (const line of description.toLowerCase().split('\n')) {
+    if (!/\b(recorded|recording|grabad[oa]|grabación|fecha|date)\b/u.test(line)) continue;
+    const iso = line.match(/\b(20\d\d)-(\d\d)-(\d\d)\b/);
+    const es = line.match(/\b(\d{1,2}) de (\p{L}+) (?:de |del )?(20\d\d)\b/u);
+    const en = line.match(/\b(\p{L}+) (\d{1,2})(?:st|nd|rd|th)?,? (20\d\d)\b/u);
+    const [year, month, day] = iso
+      ? [iso[1], iso[2], iso[3]]
+      : es && MONTHS[es[2]]
+        ? [es[3], MONTHS[es[2]], es[1]]
+        : en && MONTHS[en[1]]
+          ? [en[3], MONTHS[en[1]], en[2]]
+          : [];
+    if (!year) continue;
+    const date = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const parsed = new Date(`${date}T00:00:00Z`);
+    if (!Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(date)) return date;
+  }
+  return null;
 }
 
-// Returns [{ id, title, publishedAt }], newest first.
-async function fetchPlaylist(playlistId, previous) {
+// { publishedAt, recordedAt? } from the video's own page, or null.
+async function fetchVideoDates(id) {
+  const html = await (await fetch(`https://www.youtube.com/watch?v=${id}`)).text();
+  const published = html.match(/"publishDate":"([^"]+)"/)?.[1];
+  if (!published || Number.isNaN(Date.parse(published))) return null;
+  const description = html.match(/"shortDescription":("(?:[^"\\]|\\.)*")/)?.[1];
+  const recordedAt = description ? parseRecordingDate(JSON.parse(description)) : null;
+  return { publishedAt: new Date(published).toISOString(), ...(recordedAt && { recordedAt }) };
+}
+
+// Returns [{ id, title, publishedAt, recordedAt? }], newest first. The RSS feed
+// has no recording dates, so `recordings` reads each new video's page instead.
+// Known videos are not read again: to pick up a date added to a description
+// later, delete that video from latest-content.json and run this script.
+async function fetchPlaylist(playlistId, previous, { recordings = false } = {}) {
   const res = await fetch(`https://www.youtube.com/playlist?list=${playlistId}&hl=es`);
   if (!res.ok) throw new Error(`playlist responded ${res.status}`);
   const json = (await res.text()).match(/ytInitialData = (\{[\s\S]*?\});<\/script>/)?.[1];
@@ -137,24 +174,26 @@ async function fetchPlaylist(playlistId, previous) {
   // was removed: throw so the caller keeps the last good data.
   if (listed.size === 0) throw new Error('playlist came back empty');
 
-  const dates = new Map(previous.map((video) => [video.id, video.publishedAt]));
-  if ([...listed.keys()].some((id) => !dates.has(id))) {
+  const dates = new Map(
+    previous.map(({ id, publishedAt, recordedAt }) => [id, { publishedAt, ...(recordedAt && { recordedAt }) }])
+  );
+  if (!recordings && [...listed.keys()].some((id) => !dates.has(id))) {
     const recent = await fetchChannel({ ...YOUTUBE_CHANNELS[0], take: Infinity }).catch(() => []);
-    for (const video of recent) if (!dates.has(video.id)) dates.set(video.id, new Date(video.publishedAt).toISOString());
+    for (const video of recent) if (!dates.has(video.id)) dates.set(video.id, { publishedAt: new Date(video.publishedAt).toISOString() });
   }
 
   const missing = [...listed.keys()].filter((id) => !dates.has(id));
   for (let i = 0; i < missing.length; i += 5) {
     await Promise.all(
       missing.slice(i, i + 5).map(async (id) => {
-        const date = await fetchPublishDate(id).catch(() => null);
-        if (date) dates.set(id, date);
+        const found = await fetchVideoDates(id).catch(() => null);
+        if (found) dates.set(id, found);
         else console.warn(`[fetch-content] no date for ${id}; retrying next run`);
       })
     );
   }
 
-  const videos = [...listed].filter(([id]) => dates.has(id)).map(([id, title]) => ({ id, title, publishedAt: dates.get(id) }));
+  const videos = [...listed].filter(([id]) => dates.has(id)).map(([id, title]) => ({ id, title, ...dates.get(id) }));
   // Past the page limit older videos fall off the list, so keep the known ones.
   if (listed.size >= PLAYLIST_PAGE_LIMIT) videos.push(...previous.filter((video) => !listed.has(video.id)));
   return videos.sort((a, b) => byNewest(a, b) || a.id.localeCompare(b.id));
@@ -171,14 +210,14 @@ const DJ_SET_PLAYLISTS = [
   { set: 'studio', id: 'PLfsTG5lMC8HsIx5xBJ9Pjd5O-EHscekAk' },
 ];
 
-// Items: { id, title, publishedAt, set }. A playlist that fails keeps its last
+// Items: { id, title, publishedAt, recordedAt?, set }. A playlist that fails keeps its last
 // good videos without holding back the other one.
 async function fetchDjSets(previous = []) {
   const perPlaylist = await Promise.all(
     DJ_SET_PLAYLISTS.map(async ({ set, id }) => {
       const known = previous.filter((video) => video.set === set);
       try {
-        return (await fetchPlaylist(id, known)).map((video) => ({ ...video, set }));
+        return (await fetchPlaylist(id, known, { recordings: true })).map((video) => ({ ...video, set }));
       } catch (err) {
         console.warn(`[fetch-content] djSets/${set} failed: ${err.message}`);
         return known;

@@ -45,10 +45,15 @@ const DJ_SHORTS: Video[] = latest.djShorts.map((short) => ({
 }));
 
 // Long sets from the Live and Studio playlists on YouTube.
-const DJ_SETS: Video[] = latest.djSets.map(({ id, title, publishedAt, set }) => ({
+// The date shown is the night it was recorded when the description says so, and
+// the upload date otherwise.
+type DjSet = { id: string; title: string; publishedAt: string; recordedAt?: string; set: string };
+
+const DJ_SETS: Video[] = (latest.djSets as DjSet[]).map(({ id, title, publishedAt, recordedAt, set }) => ({
   id,
   title,
-  publishedAt,
+  // Midday, so the calendar day survives the time zone offset below.
+  publishedAt: recordedAt ? `${recordedAt}T18:00:00Z` : publishedAt,
   url: `https://www.youtube.com/watch?v=${id}`,
   category: 'music',
   kind: 'video',

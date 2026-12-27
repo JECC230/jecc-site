@@ -17,7 +17,7 @@
 //   No confirmed date yet? Keep it out of the list until there is one.
 //
 // HOW TO ADD AN UPCOMING EVENT
-//   Copy the template above UPCOMING_EVENTS. A date stops being listed on its
+//   Copy the snippet above UPCOMING_EVENTS. A date stops being listed on its
 //   own the day after it happens; move it to PAST_EVENTS when you have a cover.
 
 import type { HttpsUrl, ImageSrc } from './data';
@@ -63,26 +63,45 @@ export type UpcomingEvent = {
 };
 
 // ---------------------------------------------------------------------------
-// Upcoming — MavelPoint publishes no upcoming dates, so this starts empty and
-// the page shows a "no public dates" state with a booking button.
+// Upcoming — while the list is empty, the page shows a "no public dates" state
+// with a booking button.
 //
-// TEMPLATE (copy into the array and replace every value):
+// Each date hides itself: the browser compares it with today's date in
+// Chihuahua, so an event shows through its own day and is gone at midnight.
+// It is not moved to PAST_EVENTS: add it there once you have a photo or flyer.
 //
+// SNIPPET: replace the empty array below with this, keep the entry you need
+// and change every value. Required: id, title, date, venue, city, lineup,
+// access, mapsUrl. The rest is optional.
+//
+// export const UPCOMING_EVENTS: UpcomingEvent[] = [
 //   {
 //     id: 'venue-2027-01-30',
-//     title: 'Event name',
+//     title: 'Paid event name',
 //     date: '2027-01-30',
 //     venue: 'Venue name',
 //     city: 'Chihuahua, MX',
 //     lineup: ['JECC', 'Another artist'],
-//     access: 'paid',                          // 'free' | 'paid'
-//     priceLabel: '$150 MXN',                  // optional
-//     ticketUrl: 'https://...',                // optional, only used when 'paid'
-//     // Google Maps > Share > Copy link, or a search URL like this one:
+//     access: 'paid',
+//     priceLabel: '$150 MXN',
+//     // Only for paid events. Without it there is no "Buy tickets" button.
+//     ticketUrl: 'https://example.com/tickets',
+//     // Google Maps > Share > Copy link, or a search URL like this one.
 //     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Venue+name+Chihuahua',
-//     coverImage: '/assets/gigs/flyer.webp',   // optional
-//     notes: { en: 'Doors 9 PM', es: 'Puertas 9 PM' }, // optional
+//     coverImage: '/assets/gigs/venue-2027-01-flyer.webp',
+//     notes: { en: 'Doors 9 PM', es: 'Puertas 9 PM' },
 //   },
+//   {
+//     id: 'venue-2027-01-31',
+//     title: 'Free event name',
+//     date: '2027-01-31',
+//     venue: 'Venue name',
+//     city: 'Chihuahua, MX',
+//     lineup: ['JECC'],
+//     access: 'free',
+//     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Venue+name+Chihuahua',
+//   },
+// ];
 // ---------------------------------------------------------------------------
 export const UPCOMING_EVENTS: UpcomingEvent[] = [];
 
@@ -125,6 +144,8 @@ export const PAST_EVENTS: PastEvent[] = [
     city: 'Chihuahua, MX',
     coverImage: '',
     flyerImage: '/assets/gigs/local-8-good-kid-louis-flyer.webp',
+    // Matched by date, see "Local 8 sets" in docs/mavelpoint-migration.md.
+    setUrl: 'https://www.youtube.com/watch?v=6JzkoivjePk',
   },
   {
     id: 'local-8-2026-09-19',
@@ -134,6 +155,8 @@ export const PAST_EVENTS: PastEvent[] = [
     city: 'Chihuahua, MX',
     coverImage: '',
     flyerImage: '/assets/gigs/local-8-you-are-the-music-flyer.webp',
+    // Matched by date, see "Local 8 sets" in docs/mavelpoint-migration.md.
+    setUrl: 'https://www.youtube.com/watch?v=5PxfhA5dXy4',
   },
   {
     id: 'epicentro-foro-2026-09-10',
@@ -176,10 +199,9 @@ export const PAST_EVENTS: PastEvent[] = [
     recapUrl: 'https://www.youtube.com/shorts/ivw6zWdqI8s',
   },
   {
-    id: 'hard-rock-riviera-maya-2025-09-12',
+    id: 'hard-rock-riviera-maya-2025-09-13',
     title: 'Heaven Pool Party',
-    // Confirmed by JECC. The flyer artwork reads Saturday 13.
-    date: '2025-09-12',
+    date: '2025-09-13',
     venue: 'Hard Rock Hotel Riviera Maya',
     city: 'Riviera Maya, MX',
     coverImage: '/assets/gigs/hard-rock-riviera-maya-2025-09.webp',
