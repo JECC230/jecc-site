@@ -121,6 +121,11 @@ export default function PastEvents() {
                   <div className="min-w-0">
                     <p className="text-sm font-semibold">{session.title}</p>
                     {place && <p className={cn('text-xs', MUTED)}>{place}</p>}
+                    {session.reportedDate && (
+                      <p className={cn('text-xs', MUTED)}>
+                        <time dateTime={session.reportedDate}>{formatEventDate(session.reportedDate, lang)}</time>
+                      </p>
+                    )}
                     <p className="mt-2 inline-block rounded-full bg-zinc-200 px-2.5 py-0.5 text-xs font-semibold text-zinc-800 dark:bg-white/10 dark:text-zinc-200">
                       {t.events.unverifiedDate}
                     </p>

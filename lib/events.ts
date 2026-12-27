@@ -118,6 +118,24 @@ export const PAST_EVENTS: PastEvent[] = [
     genres: ['House'],
   },
   {
+    id: 'local-8-2026-10-02',
+    title: 'Good Kid Louis Release Party',
+    date: '2026-10-02',
+    venue: 'Local 8 Speakeasy',
+    city: 'Chihuahua, MX',
+    coverImage: '',
+    flyerImage: '/assets/gigs/local-8-good-kid-louis-flyer.webp',
+  },
+  {
+    id: 'local-8-2026-09-19',
+    title: 'You Are The Music',
+    date: '2026-09-19',
+    venue: 'Local 8 Speakeasy',
+    city: 'Chihuahua, MX',
+    coverImage: '',
+    flyerImage: '/assets/gigs/local-8-you-are-the-music-flyer.webp',
+  },
+  {
     id: 'epicentro-foro-2026-09-10',
     title: 'Open Decks',
     date: '2026-09-10',
@@ -135,6 +153,15 @@ export const PAST_EVENTS: PastEvent[] = [
     genres: ['Tech House', 'Bass House'],
   },
   {
+    id: 'local-8-2026-07-18',
+    title: 'All Hands On Decks',
+    date: '2026-07-18',
+    venue: 'Local 8 Speakeasy',
+    city: 'Chihuahua, MX',
+    coverImage: '',
+    flyerImage: '/assets/gigs/local-8-all-hands-on-decks-flyer.webp',
+  },
+  {
     id: 'local-8-2025-10-09',
     title: 'After Classes',
     date: '2025-10-09',
@@ -149,9 +176,10 @@ export const PAST_EVENTS: PastEvent[] = [
     recapUrl: 'https://www.youtube.com/shorts/ivw6zWdqI8s',
   },
   {
-    id: 'hard-rock-riviera-maya-2025-09-13',
+    id: 'hard-rock-riviera-maya-2025-09-12',
     title: 'Heaven Pool Party',
-    date: '2025-09-13',
+    // Confirmed by JECC. The flyer artwork reads Saturday 13.
+    date: '2025-09-12',
     venue: 'Hard Rock Hotel Riviera Maya',
     city: 'Riviera Maya, MX',
     coverImage: '/assets/gigs/hard-rock-riviera-maya-2025-09.webp',
@@ -177,39 +205,15 @@ export const CONFIRMED_GIG_COUNT = PAST_EVENTS.length;
 export type ArchiveSession = Pick<PastEvent, 'id' | 'title' | 'coverImage' | 'flyerImage'> & {
   venue?: string;
   city?: string;
+  // Best known date, shown next to the "unverified" label.
+  reportedDate?: IsoDate;
 };
 
 export const ARCHIVE_SESSIONS: ArchiveSession[] = [
   {
-    id: 'local-8-all-hands-on-decks',
-    // TODO(JECC): the flyer says "Sat 18th", without month or year.
-    title: 'All Hands On Decks',
-    venue: 'Local 8 Speakeasy',
-    city: 'Chihuahua, MX',
-    coverImage: '',
-    flyerImage: '/assets/gigs/local-8-all-hands-on-decks-flyer.webp',
-  },
-  {
-    id: 'local-8-good-kid-louis',
-    // TODO(JECC): the flyer says "Friday 02nd", without month or year.
-    title: 'Good Kid Louis Release Party',
-    venue: 'Local 8 Speakeasy',
-    city: 'Chihuahua, MX',
-    coverImage: '',
-    flyerImage: '/assets/gigs/local-8-good-kid-louis-flyer.webp',
-  },
-  {
-    id: 'local-8-you-are-the-music',
-    // TODO(JECC): the flyer has no date at all.
-    title: 'You Are The Music',
-    venue: 'Local 8 Speakeasy',
-    city: 'Chihuahua, MX',
-    coverImage: '',
-    flyerImage: '/assets/gigs/local-8-you-are-the-music-flyer.webp',
-  },
-  {
     id: 'bar-san-juan',
     title: 'Bar San Juan',
+    reportedDate: '2023-08-06',
     coverImage: '/assets/gigs/bar-san-juan.webp',
   },
 ];

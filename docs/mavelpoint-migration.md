@@ -35,12 +35,13 @@ y la línea de `public/llms.txt`.
 
 - [ ] **Próximas fechas**: MavelPoint no publica ninguna (`/events` redirige a `overview`). Por cada una: nombre, fecha, venue, ciudad, lineup, gratis o costo, precio, link de boletos, link de Google Maps y flyer.
 - [x] **Local 8, 2025-10-09**: es "After Classes" (flyer: jueves 9, Montmun / JECC).
-- [ ] **All Hands On Decks** (Local 8, JECC / Montmun): en el archivo con flyer. Dice "Sat 18th", sin mes ni año. Coinciden, entre otros, 18-oct-2025, 18-abr-2026 y 18-jul-2026. Falta la fecha.
-- [ ] **Good Kid Louis Release Party** (Local 8, warm up: JECC): en el archivo con flyer. Dice "Friday 02nd", sin mes ni año. Coinciden, entre otros, 2-ene-2026 y 2-oct-2026 (la fecha que MavelPoint da a los sets de Local 8). Falta la fecha.
-- [ ] **You Are The Music** (Local 8, JECC 8 PM / Montmun 10 PM): en el archivo con flyer. El flyer no trae fecha y su texto es "Wanna dance??? Join us"; el nombre viene del archivo. Falta la fecha.
+- [x] **All Hands On Decks** (Local 8, JECC / Montmun): 2026-07-18, confirmado por JECC.
+- [x] **Good Kid Louis Release Party** (Local 8, warm up: JECC): 2026-10-02, confirmado por JECC.
+- [x] **You Are The Music** (Local 8, JECC 8 PM / Montmun 10 PM): 2026-09-19, confirmado por JECC.
+- [ ] **Heaven Pool Party** (Hard Rock): publicado el 2025-09-12, confirmado por JECC. El flyer que se muestra en la tarjeta dice "Sábado 13 septiembre 2025" (el 12 fue viernes): corregir el arte o la fecha.
 - [x] **Live Tech House Set @ Epic Centro** (`zzbE4R2hu3o`): es el set de Open Decks en Epicentro Foro, 2026-09-10. La miniatura es la misma foto de la galería, con el logo de Open Decks en pantalla.
 - [x] **Winter Lotus Fest en Mezcalería El Camino**: en `PAST_EVENTS`, 2026-12-26. El flyer dice sábado 26 de diciembre e incluye a JECC. Faltan fotos o clips de la noche.
-- [ ] **Bar San Juan**: fecha real y más fotos (solo hay una). El flyer de Winter Lotus Fest ubica la "Camino Mezcalería (San Juan Bar)" en Calle Guadalupe Victoria 803, Chihuahua: confirmar si es el mismo lugar.
+- [ ] **Bar San Juan**: en el archivo con fecha 2023-08-06 sin verificar, fuera del contador. Faltan comprobante de la fecha y más fotos (solo hay una). El flyer de Winter Lotus Fest ubica la "Camino Mezcalería (San Juan Bar)" en Calle Guadalupe Victoria 803, Chihuahua: confirmar si es el mismo lugar.
 - [ ] **Sets en Local 8** (`5PxfhA5dXy4`, `6JzkoivjePk`): fecha en que se tocaron. MavelPoint pone 2026-10-02, cercana a su publicación.
 
 ### Decidido
