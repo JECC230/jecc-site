@@ -8,7 +8,7 @@ JECC builds clean systems by day — web apps, Android apps, data pipelines and 
 
 - [Hub](https://info.jecc.mx/): Overview of all three profiles, latest videos and featured work
 - [Code](https://info.jecc.mx/tech/): Software engineering profile, tech stack and featured projects
-- [Sound](https://info.jecc.mx/dj/): DJ & producer profile, genres, gear, live sets, discography and gigs
+- [Sound](https://info.jecc.mx/dj/): Official DJ & producer press kit — upcoming and past events, biography, press photos, technical rider, booking, live sets and discography
 - [Garage](https://info.jecc.mx/car/): Nissan 350Z builds (2003 VQ35DE manual, 2007 VQ35HR automatic) and their mod lists
 - [Media](https://info.jecc.mx/media/): Video and photo gallery across music and cars
 - [Contact](https://info.jecc.mx/contact/): Booking and project inquiries — contacto@jecc.mx
@@ -25,8 +25,8 @@ Tech stack: Java, Python, TypeScript, JavaScript, SQL, Kotlin, React, Next.js, J
 
 ## Music
 
-- [Electronic Press Kit (MavelPoint)](https://www.mavelpoint.com/artist/jecc/overview): Official EPK and booking availability
-- [Live events](https://www.mavelpoint.com/es/artist/jecc/events): Upcoming and past gigs
+- [Electronic Press Kit](https://info.jecc.mx/dj/#epk): Official EPK — biography, press photos, logos, discography and booking
+- [Live events](https://info.jecc.mx/dj/#events): Upcoming and past gigs
 - [Spotify](https://open.spotify.com/artist/5gkSgYJ9D9ppVOBkoollNi)
 - [Apple Music](https://music.apple.com/us/artist/jecc/1389364965)
 - [SoundCloud](https://soundcloud.com/user-249930961)
@@ -44,3 +44,4 @@ Tech stack: Java, Python, TypeScript, JavaScript, SQL, Kotlin, React, Next.js, J
 
 - [Privacy](https://info.jecc.mx/privacy/): Privacy policy
 - [Sitemap](https://info.jecc.mx/sitemap.xml)
+- [MavelPoint profile](https://www.mavelpoint.com/artist/jecc/overview): Archived former press kit; the current one is at https://info.jecc.mx/dj/

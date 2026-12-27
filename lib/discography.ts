@@ -15,4 +15,11 @@ export const DISCOGRAPHY: Track[] = [
   { title: 'Sin tu amor', url: 'https://distrokid.com/hyperfollow/jecc/sin-tu-amor' },
   { title: 'Moving Higher', url: 'https://distrokid.com/hyperfollow/jecc/moving-higher' },
   { title: 'SYNC', url: 'https://distrokid.com/hyperfollow/jecc/sync' },
+  { title: 'Imagination', url: 'https://distrokid.com/hyperfollow/jecc/imagination' },
+  { title: 'Redfields', url: 'https://distrokid.com/hyperfollow/jecc/redfields' },
+  { title: 'Galaxy', url: 'https://distrokid.com/hyperfollow/jecc/galaxy' },
+  { title: 'Angelic', url: 'https://distrokid.com/hyperfollow/jecc/angelic' },
+  { title: 'Like U', url: 'https://distrokid.com/hyperfollow/jecc/like-u' },
+  { title: 'TMIC', url: 'https://distrokid.com/hyperfollow/jecc/tmic' },
+  { title: 'you', url: 'https://distrokid.com/hyperfollow/jecc/you' },
 ];

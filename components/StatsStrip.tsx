@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { PROJECTS } from '@/lib/data';
 import { DISCOGRAPHY } from '@/lib/discography';
-import { GIGS } from '@/lib/links';
+import { PAST_EVENTS } from '@/lib/events';
 import { useLanguage } from '@/app/providers';
 import CountUp from './ui/CountUp';
 
@@ -13,7 +13,7 @@ export default function StatsStrip() {
   const stats = [
     { value: PROJECTS.length, label: t.home.statsProjects },
     { value: DISCOGRAPHY.length, label: t.home.statsTracks },
-    { value: GIGS.length, label: t.home.statsGigs },
+    { value: PAST_EVENTS.length, label: t.home.statsGigs },
   ];
 
   return (

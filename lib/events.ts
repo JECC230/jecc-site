@@ -1,0 +1,155 @@
+// Live dates — the single source of truth for /dj/ (upcoming cards, past grid)
+// and the "live performances" counter on the home page.
+//
+// Everything here is baked in at build time (`output: 'export'`), so publishing
+// a date means: edit this file, commit, push. Malformed data fails the build
+// instead of shipping: see the types below.
+//
+// HOW TO ADD A PAST EVENT
+//   1. Drop the cover in public/assets/gigs/ (~900px wide, .webp or .jpg).
+//   2. Copy an entry of PAST_EVENTS and edit it. Order doesn't matter: the page
+//      sorts by date.
+//   No cover yet? Use coverImage: '' and the card shows a branded fallback.
+//   No confirmed date yet? Keep it out of the list until there is one.
+//
+// HOW TO ADD AN UPCOMING EVENT
+//   Copy the template above UPCOMING_EVENTS. A date stops being listed on its
+//   own the day after it happens; move it to PAST_EVENTS when you have a cover.
+
+import type { HttpsUrl, ImageSrc } from './data';
+
+// 'YYYY-MM-DD', the local calendar day of the show in Chihuahua.
+export type IsoDate = `${number}-${number}-${number}`;
+
+export type PastEvent = {
+  id: string;
+  title: string;
+  date: IsoDate;
+  venue: string;
+  city: string;
+  coverImage: ImageSrc | '';
+  // Short clip, aftermovie or photo post from the night.
+  recapUrl?: HttpsUrl;
+  // Full recording of the set.
+  setUrl?: HttpsUrl;
+  genres?: string[];
+};
+
+export type UpcomingEvent = {
+  id: string;
+  title: string;
+  date: IsoDate;
+  venue: string;
+  city: string;
+  lineup: string[];
+  access: 'free' | 'paid';
+  // Free text, e.g. '$150 MXN' or '$150 presale / $200 door'.
+  priceLabel?: string;
+  // The "Buy tickets" button only renders when access is 'paid' AND this is set.
+  ticketUrl?: HttpsUrl;
+  mapsUrl: HttpsUrl;
+  coverImage?: ImageSrc;
+  // One string per language, shown under the lineup.
+  notes?: { en: string; es: string };
+};
+
+// ---------------------------------------------------------------------------
+// Upcoming — MavelPoint publishes no upcoming dates, so this starts empty and
+// the page shows a "no public dates" state with a booking button.
+//
+// TEMPLATE (copy into the array and replace every value):
+//
+//   {
+//     id: 'venue-2027-01-30',
+//     title: 'Event name',
+//     date: '2027-01-30',
+//     venue: 'Venue name',
+//     city: 'Chihuahua, MX',
+//     lineup: ['JECC', 'Another artist'],
+//     access: 'paid',                          // 'free' | 'paid'
+//     priceLabel: '$150 MXN',                  // optional
+//     ticketUrl: 'https://...',                // optional, only used when 'paid'
+//     // Google Maps > Share > Copy link, or a search URL like this one:
+//     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Venue+name+Chihuahua',
+//     coverImage: '/assets/gigs/flyer.webp',   // optional
+//     notes: { en: 'Doors 9 PM', es: 'Puertas 9 PM' }, // optional
+//   },
+// ---------------------------------------------------------------------------
+export const UPCOMING_EVENTS: UpcomingEvent[] = [];
+
+// ---------------------------------------------------------------------------
+// Past — recovered from the public MavelPoint gallery (dates, venues, photos)
+// and the video descriptions on @jecc23. Open questions for each entry are
+// tracked in docs/mavelpoint-migration.md.
+// ---------------------------------------------------------------------------
+export const PAST_EVENTS: PastEvent[] = [
+  {
+    id: 'panorama-azotea-2026-11-15',
+    title: 'Le Prof B2B JECC',
+    date: '2026-11-15',
+    venue: 'Panorama Azotea',
+    city: 'Chihuahua, MX',
+    coverImage: '/assets/gigs/panorama-azotea-2026-11.webp',
+    recapUrl: 'https://www.youtube.com/shorts/6i_buNnrZAM',
+    genres: ['House'],
+  },
+  {
+    id: 'epicentro-foro-2026-09-10',
+    title: 'Open Decks',
+    date: '2026-09-10',
+    venue: 'Epicentro Foro',
+    city: 'Chihuahua, MX',
+    coverImage: '/assets/gigs/epicentro-foro-2026-09.webp',
+    recapUrl: 'https://www.youtube.com/shorts/wzY-Nf4brDg',
+    genres: ['Tech House', 'Bass House'],
+  },
+  {
+    id: 'local-8-2025-10-09',
+    // TODO(JECC): official name of the night (MavelPoint only names the venue).
+    title: 'JECC at Local 8',
+    date: '2025-10-09',
+    venue: 'Local 8 Speakeasy',
+    city: 'Chihuahua, MX',
+    coverImage: '/assets/gigs/local-8-2025-10.webp',
+    recapUrl: 'https://www.youtube.com/shorts/ivw6zWdqI8s',
+  },
+  {
+    id: 'hard-rock-riviera-maya-2025-09-13',
+    title: 'Heaven Pool Party',
+    date: '2025-09-13',
+    venue: 'Hard Rock Hotel Riviera Maya',
+    city: 'Riviera Maya, MX',
+    coverImage: '/assets/gigs/hard-rock-riviera-maya-2025-09.webp',
+    recapUrl: 'https://www.youtube.com/shorts/MBd23usq8M8',
+    genres: ['House'],
+  },
+  // Only shows with a verifiable date belong here. Left out on purpose until a
+  // flyer or recording confirms them (see docs/mavelpoint-migration.md):
+  //   - "All Hands On Decks w/ JECC & Montmun" and "You are the music", both at
+  //     Local 8: either could be the 2025-10-09 night above.
+  //   - "Live Tech House Set @ Epic Centro" (YouTube zzbE4R2hu3o): possibly the
+  //     2026-09-10 set at Epicentro Foro.
+  //   - Bar San Juan: unverifiable date, no city.
+];
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+// Newest first.
+export const sortedPastEvents = () =>
+  [...PAST_EVENTS].sort((a, b) => b.date.localeCompare(a.date));
+
+// Soonest first. `today` drops dates that already happened; omit it at build
+// time, when the visitor's "today" is unknown.
+export const sortedUpcomingEvents = (today?: string) =>
+  UPCOMING_EVENTS.filter((event) => !today || event.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+
+// Today in Chihuahua as 'YYYY-MM-DD' (the en-CA locale formats dates that way).
+export const todayInChihuahua = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chihuahua' }).format(new Date());
+
+// Pinned to UTC so a plain calendar date never shifts a day by time zone.
+export const formatEventDate = (date: IsoDate, lang: 'en' | 'es') =>
+  new Intl.DateTimeFormat(lang === 'es' ? 'es-MX' : 'en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(
+    new Date(`${date}T00:00:00Z`)
+  );

@@ -7,7 +7,10 @@ export default function PageTransition({ children }: { children: React.ReactNode
   const pathname = usePathname();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    // Keep deep links such as /dj/#epk on their section instead of the top.
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
+    else window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [pathname]);
 
   // Deliberately NOT AnimatePresence. Coordinating an exit animation means

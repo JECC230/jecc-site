@@ -35,14 +35,17 @@ components/
   LanguageToggle.tsx
   Hero.tsx
   TechSection.tsx
-  MusicSection.tsx
+  MusicSection.tsx    # /dj/ — compone los módulos de dj/
+  dj/                 # Próximos eventos, eventos pasados, press kit y modal de booking
   AutoSection.tsx
   MediaGallery.tsx
   ContactSection.tsx  # Incluye footer
   ui/                 # Primitivos: GlassCard, SpotlightCard, SectionHeading, Badge, CursorGlow, YoutubeEmbed
 lib/
   data.ts            # Contenido general (stack, proyectos, mods, galería, etc.)
-  links.ts           # Enlaces oficiales (EPK MavelPoint, Events, Linktree) + assets remotos + gigs
+  links.ts           # Enlaces oficiales y perfiles (MavelPoint solo como archivo)
+  events.ts          # Próximos eventos y eventos pasados de /dj/
+  epk.ts             # Rider y material de prensa descargable
   discography.ts      # Catálogo de tracks (DistroKid HyperFollow)
   i18n.ts             # Diccionarios EN/ES
   utils.ts
@@ -59,5 +62,7 @@ public/
   - `PROJECTS[].repoUrl` / `demoUrl` — enlaces reales a tus repos/demos.
   - `PROJECTS[].image`, `AUTO_GALLERY`, `MEDIA_GALLERY` — coloca las imágenes en `public/assets/...` con esos mismos nombres, o cambia las rutas.
   - `SITE.contactEmail` — tu correo real de contacto.
-- `lib/links.ts` — ya contiene tus enlaces oficiales reales (MavelPoint EPK/Events, Linktree, assets de artista, gigs). Actualiza `GIGS` según nuevas presentaciones.
+- `lib/events.ts` — próximas fechas y eventos pasados (plantillas en los comentarios). Pendientes en `docs/mavelpoint-migration.md`.
+- `lib/epk.ts` — rider técnico y fotos/logos de prensa.
+- `lib/links.ts` — enlaces oficiales y perfiles.
 - `lib/discography.ts` — agrega nuevos lanzamientos aquí conforme salgan.

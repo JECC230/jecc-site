@@ -1,19 +1,15 @@
-// Official artist links and media — sourced from MavelPoint / Linktree.
+// Official artist links and media. The press kit lives on this site (/dj/#epk);
+// MavelPoint is only kept as an archive (see docs/mavelpoint-migration.md).
 
 export const OFFICIAL_LINKS = {
-  epk: 'https://www.mavelpoint.com/artist/jecc/overview',
-  events: 'https://www.mavelpoint.com/es/artist/jecc/events',
+  epk: '/dj/#epk',
   linktree: 'https://linktr.ee/JECC_23',
 };
 
-export const ARTIST_LINKS = [
-  { label: 'MavelPoint EPK', href: OFFICIAL_LINKS.epk },
-  { label: 'Live Events', href: OFFICIAL_LINKS.events },
-  { label: 'Linktree', href: OFFICIAL_LINKS.linktree },
-];
+export const MAVELPOINT_ARCHIVE_URL = 'https://www.mavelpoint.com/artist/jecc/overview';
 
-// Verified real profiles (cross-checked against the MavelPoint EPK, Linktree,
-// and the live Instagram bio — @jecc23's highlights match the GIGS venues below).
+// Verified real profiles (cross-checked against Linktree and the live
+// Instagram bio).
 export const SOCIAL_PROFILES = {
   instagram: 'https://www.instagram.com/jecc23',
   youtube: 'https://www.youtube.com/@jecc23',
@@ -31,20 +27,8 @@ export const VERIFIED_VIDEOS = {
   gearReview: 'NokN6st3jWA',
 };
 
-// Remote CDN assets — direct URLs, no local files needed.
+// Local copies, so the page doesn't depend on MavelPoint's CDN.
 export const ARTIST_MEDIA = {
-  cover:
-    'https://samavelpointappprodwe.blob.core.windows.net/app-images/artist/4d48e704-3242-4910-b09e-14190f8e9158/cover/thumbnail/img-0806-thumb-1752274049785-ab0b397d-0bfb-4b89-b534-8243c2cc949f.png',
-  avatar:
-    'https://samavelpointappprodwe.blob.core.windows.net/app-images/artist/4d48e704-3242-4910-b09e-14190f8e9158/profile/profileimage-1785101832950-9af9928e-0f93-4ee2-934b-c61f8db2770c.webp',
-  avatarAlt:
-    'https://ugc.production.linktr.ee/2eb67093-1d98-4f46-9140-9f5ed4dd1d2d_CPO-mxfcaxFsccn1ktcK-X-2aOjK76TyTbjLCS0y4iP-lLonRzBZVFUVITqIwC3zHpwxtq4z9Q-s800-c-k-c0x00ffffff-no-r.jpeg',
+  cover: '/assets/press/jecc-cover.webp',
+  avatar: '/assets/press/jecc-portrait.jpg',
 };
-
-export type Gig = { event: string; venue: string; location: string };
-
-export const GIGS: Gig[] = [
-  { event: 'You are the music', venue: 'Local 8', location: 'Chihuahua, MX' },
-  { event: 'Open Decks', venue: 'Epicentro Foro', location: 'Chihuahua, MX' },
-  { event: 'All Hands On Decks w/ JECC & Montmun', venue: 'Local 8 Speakeasy', location: 'Chihuahua, MX' },
-];

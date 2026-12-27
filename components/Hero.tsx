@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLenis } from 'lenis/react';
-import { ArrowDown, ArrowRight, ExternalLink, Mail } from 'lucide-react';
+import { ArrowDown, ArrowRight, FileText, Mail } from 'lucide-react';
 import { SITE } from '@/lib/data';
 import { useLanguage } from '@/app/providers';
 import Badge from './ui/Badge';
@@ -92,15 +92,13 @@ export default function Hero() {
             <Mail className="h-4 w-4" />
             {t.hero.ctaContact}
           </Link>
-          <a
+          <Link
             href={SITE.epkUrl}
-            target="_blank"
-            rel="noreferrer noopener"
             className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100"
           >
-            <ExternalLink className="h-4 w-4" />
+            <FileText className="h-4 w-4" />
             {t.hero.ctaEpk}
-          </a>
+          </Link>
         </motion.div>
       </div>
 

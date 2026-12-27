@@ -2,16 +2,20 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, ChevronDown, Disc3, ExternalLink, MapPin, Music4, Youtube } from 'lucide-react';
+import { CalendarPlus, ChevronDown, Disc3, FileText, Youtube } from 'lucide-react';
 import { DJ_GEAR, LIVE_SETS, MUSIC_GENRES } from '@/lib/data';
-import { ARTIST_LINKS, ARTIST_MEDIA, GIGS, OFFICIAL_LINKS, SOCIAL_PROFILES } from '@/lib/links';
-import { DISCOGRAPHY } from '@/lib/discography';
+import { ARTIST_MEDIA, OFFICIAL_LINKS, SOCIAL_PROFILES } from '@/lib/links';
 import { useLanguage } from '@/app/providers';
 import SectionHeading from './ui/SectionHeading';
 import Badge from './ui/Badge';
 import GlassCard from './ui/GlassCard';
 import YoutubeEmbed from './ui/YoutubeEmbed';
 import SmartImage from './ui/SmartImage';
+import BookingModal from './dj/BookingModal';
+import PastEvents from './dj/PastEvents';
+import PressKit from './dj/PressKit';
+import UpcomingEvents from './dj/UpcomingEvents';
+import { BTN_PRIMARY, BTN_SECONDARY } from './dj/styles';
 import { AppleMusicIcon, SoundCloudIcon, SpotifyIcon } from './ui/icons';
 
 const STREAMING_LINKS = [
@@ -24,6 +28,8 @@ const STREAMING_LINKS = [
 export default function MusicSection() {
   const { t } = useLanguage();
   const [openSet, setOpenSet] = useState<string | null>(LIVE_SETS[0]?.id ?? null);
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const openBooking = () => setBookingOpen(true);
 
   return (
     <section id="music" className="section-shell">
@@ -49,23 +55,24 @@ export default function MusicSection() {
             />
             <div className="pb-1">
               <p className="text-lg font-semibold">JECC</p>
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">DJ & Music Producer</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300">DJ & Music Producer</p>
             </div>
           </div>
-          <a
-            href={OFFICIAL_LINKS.epk}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition-transform hover:-translate-y-0.5 dark:bg-white dark:text-black"
-          >
-            <ExternalLink className="h-4 w-4" />
-            {t.music.epkCta}
-          </a>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={openBooking} className={BTN_PRIMARY}>
+              <CalendarPlus className="h-4 w-4" aria-hidden />
+              {t.epk.bookingCta}
+            </button>
+            <a href="#epk" className={BTN_SECONDARY}>
+              <FileText className="h-4 w-4" aria-hidden />
+              {t.music.epkCta}
+            </a>
+          </div>
         </div>
       </GlassCard>
 
       <div className="mb-10 flex flex-wrap items-center gap-3">
-        <span className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">{t.music.streamingTitle}</span>
+        <span className="text-xs font-semibold uppercase tracking-wide text-zinc-600 dark:text-zinc-300">{t.music.streamingTitle}</span>
         {STREAMING_LINKS.map((link) => {
           const Icon = link.icon;
           return (
@@ -92,10 +99,14 @@ export default function MusicSection() {
         ))}
       </div>
 
-      <div className="mb-16 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <UpcomingEvents onBook={openBooking} />
+      <PastEvents />
+      <PressKit onBook={openBooking} />
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <GlassCard className="p-6 lg:col-span-1">
           <h3 className="mb-2 text-lg font-semibold">{t.music.gearTitle}</h3>
-          <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400">{t.music.gearIntro}</p>
+          <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-300">{t.music.gearIntro}</p>
           <ul className="space-y-2 text-sm">
             {DJ_GEAR.map((gear) => (
               <li key={gear} className="flex items-start gap-2">
@@ -105,21 +116,18 @@ export default function MusicSection() {
             ))}
           </ul>
 
-          <h4 className="mb-2 mt-6 text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h4 className="mb-2 mt-6 text-sm font-semibold uppercase tracking-wide text-zinc-600 dark:text-zinc-300">
             {t.music.artistLinksTitle}
           </h4>
           <div className="flex flex-col gap-1.5">
-            {ARTIST_LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="text-sm font-medium text-zinc-700 hover:text-cyan-600 dark:text-zinc-300 dark:hover:text-cyan-glow"
-              >
-                {link.label} →
-              </a>
-            ))}
+            <a
+              href={OFFICIAL_LINKS.linktree}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-sm font-medium text-zinc-700 hover:text-cyan-700 dark:text-zinc-300 dark:hover:text-cyan-glow"
+            >
+              Linktree →
+            </a>
           </div>
         </GlassCard>
 
@@ -135,7 +143,7 @@ export default function MusicSection() {
                     <div className="flex items-center justify-between gap-4">
                       <div>
                         <h4 className="font-semibold">{set.title}</h4>
-                        <p className="text-xs text-zinc-500 dark:text-zinc-400">{set.date}</p>
+                        <p className="text-xs text-zinc-600 dark:text-zinc-300">{set.date}</p>
                       </div>
                       {set.tracklist.length > 0 && (
                         <button
@@ -158,12 +166,12 @@ export default function MusicSection() {
                           className="mt-4 space-y-1.5 overflow-hidden pt-2 text-sm"
                         >
                           {set.tracklist.map((entry, idx) => (
-                            <li key={idx} className="flex gap-3 text-zinc-600 dark:text-zinc-400">
-                              <span className="w-12 shrink-0 font-mono tabular-nums text-cyan-600 dark:text-cyan-glow">
+                            <li key={idx} className="flex gap-3 text-zinc-600 dark:text-zinc-300">
+                              <span className="w-12 shrink-0 font-mono tabular-nums text-cyan-700 dark:text-cyan-glow">
                                 {entry.time}
                               </span>
                               <span>
-                                {entry.artist} — <span className="text-zinc-500 dark:text-zinc-400">{entry.track}</span>
+                                {entry.artist} — <span className="text-zinc-600 dark:text-zinc-300">{entry.track}</span>
                               </span>
                             </li>
                           ))}
@@ -178,45 +186,7 @@ export default function MusicSection() {
         </div>
       </div>
 
-      <div className="mb-16">
-        <h3 className="mb-4 text-lg font-semibold">{t.music.discographyTitle}</h3>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {DISCOGRAPHY.map((track) => (
-            <a
-              key={track.title}
-              href={track.url}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="glass-panel group flex items-center justify-between gap-2 rounded-2xl px-4 py-3 text-sm font-medium transition-transform hover:-translate-y-0.5"
-            >
-              <span className="flex min-w-0 items-center gap-2">
-                <Music4 className="h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-glow" />
-                <span className="truncate">{track.title}</span>
-              </span>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 dark:text-zinc-400" />
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <h3 className="mb-4 text-lg font-semibold">{t.music.gigsTitle}</h3>
-        <div className="space-y-3">
-          {GIGS.map((gig) => (
-            <GlassCard key={gig.event} className="flex items-center gap-4 rounded-2xl p-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-glow/15 text-amber-600 dark:text-amber-glow">
-                <MapPin className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="font-medium">{gig.event}</p>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  {gig.venue} · {gig.location}
-                </p>
-              </div>
-            </GlassCard>
-          ))}
-        </div>
-      </div>
+      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
     </section>
   );
 }
