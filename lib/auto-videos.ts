@@ -15,15 +15,18 @@ export const MANUAL_AUTO_OVERRIDES: Record<string, VideoCar> = {
   eMWBhS441VI: 'vq35hr-2007', // Un video en la lluvia
   '3i_D2AVUWb0': 'vq35hr-2007', // 350Z Navideño
   GKfpkUTynGI: 'vq35hr-2007', // Nissan 350Z Navideño
+  qmugef2J55c: 'other', // Scale models
+  BbDv1XUoYJs: 'other', // 350z and more: other cars
+  hApwcP72EhA: 'other', // 350z: next to a blue one
 };
 
-// Rules read the title in lower case and without accents.
+// Rules read the title and its hashtags, in lower case and without accents.
 
 // Both cars, a group of them, or someone else's: never filed under one 350Z.
 const SHARED =
   /\b(duo|dual|dos 350z|mis 350z|los 350z|350z[’']?s|lineup|squad|legado|genealogico|comparativas?|diferencias?|reunion|reu|meet|amigo|panas|nightblue|impostor)\b/;
 const OTHER_CARS =
-  /\b(silvia|zilvia|\d*sx\w*|s1[345]|s-chassis|acura\w*|datsun\w*|2[46]0z|370z|gtr\w*|r3[2345]|skyline\w*|supra\w*|2jz|rx-?[78]\w*|subaru\w*|porsche\w*|gt4rs|mustang\w*|camaro|corvettes?|challenger\w*|dodge|ford\w*|mclaren|audi|bmw|mercedes|abarth\w*|mini\w*|nash|mitsubishi\w*|eclipses?|astonmartin|nuevo z)\b/;
+  /\b(silvia\w*|zilvia|\d*sx\w*|s1[345]|s-chassis|acura\w*|datsun\w*|2[46]0z|370z|gtr\w*|r3[2345]|skyline\w*|supra\w*|2jz|rx-?[78]\w*|subaru\w*|porsche\w*|gt4rs|mustang\w*|camaro|corvettes?|challenger\w*|dodge|ford\w*|mclaren|audi|bmw|mercedes|abarth\w*|mini\w*|nash|mitsubishi\w*|eclipses?|astonmartin|nuevo z)\b/;
 
 const SIGNALS: Record<Exclude<VideoCar, 'other'>, RegExp> = {
   // Grey, manual, with the wing and the katana shifter.
@@ -32,14 +35,16 @@ const SIGNALS: Record<Exclude<VideoCar, 'other'>, RegExp> = {
   'vq35hr-2007': /\b(vq35hr|hr|2007|beluga|blanco|white|perla|pearl)\b/,
 };
 
-// The Tomei exhaust is on the 2007 today, but the 2023 and 2024 uploads show it
-// on the 2003. The white car first appears on the channel in October 2025.
+// The white car first appears on the channel in October 2025. Before that, a
+// plain "350Z" is the grey one, and so is the Tomei exhaust, now on the 2007.
 const WHITE_CAR_SINCE = '2025-10-01';
 
-function carOf({ id, title, publishedAt }: { id: string; title: string; publishedAt: string }): VideoCar {
+type Upload = { id: string; title: string; tags?: string[]; publishedAt: string; kind: string };
+
+function carOf({ id, title, tags = [], publishedAt }: Upload): VideoCar {
   if (MANUAL_AUTO_OVERRIDES[id]) return MANUAL_AUTO_OVERRIDES[id];
 
-  const text = title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const text = [title, ...tags].join(' ').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   if (SHARED.test(text) || OTHER_CARS.test(text)) return 'other';
 
   const is2003 = SIGNALS['vq35de-2003'].test(text);
@@ -47,12 +52,12 @@ function carOf({ id, title, publishedAt }: { id: string; title: string; publishe
   if (is2003 && is2007) return 'other';
   if (is2003) return 'vq35de-2003';
   if (is2007) return 'vq35hr-2007';
-  if (/\btomei\b/.test(text)) return publishedAt < WHITE_CAR_SINCE ? 'vq35de-2003' : 'vq35hr-2007';
-  // A plain "350Z" could be either one.
-  return 'other';
+  if (publishedAt < WHITE_CAR_SINCE) return /\b(350z|tomei)\b/.test(text) ? 'vq35de-2003' : 'other';
+  // Since then a plain "350Z" could be either one.
+  return /\btomei\b/.test(text) ? 'vq35hr-2007' : 'other';
 }
 
-export const AUTO_VIDEOS: Video[] = latest.autoVideos.map((video) => ({
+export const AUTO_VIDEOS: Video[] = (latest.autoVideos as Upload[]).map((video) => ({
   id: video.id,
   title: video.title,
   publishedAt: video.publishedAt,

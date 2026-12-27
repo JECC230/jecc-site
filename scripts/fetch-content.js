@@ -58,6 +58,7 @@ const inlineHashtags = (s) => {
     })
     .join(' ');
 };
+const hashtagsOf = (title) => [...new Set((title.match(/#[\p{L}\p{N}_]+/gu) ?? []).map((word) => word.slice(1).toLowerCase()))];
 const titleFor = (category, title) => cleanTitle(category === 'auto' ? inlineHashtags(title) : title);
 
 const tag = (xml, name) => {
@@ -202,7 +203,11 @@ async function fetchPlaylist(playlistId, previous, { channel = YOUTUBE_CHANNELS[
   const listed = new Map();
   const add = (id, title) => {
     const clean = titleFor(channel.category, title ?? '');
-    if (id && clean) listed.set(id, clean);
+    if (!id || !clean) return;
+    // The car page sorts videos by what they are about, and the hashtags that
+    // cleanTitle drops often say it.
+    const tags = channel.category === 'auto' ? hashtagsOf(title) : [];
+    listed.set(id, { title: clean, ...(tags.length > 0 && { tags }) });
   };
   const read = (data) => {
     for (const short of findAll(data, 'shortsLockupViewModel')) {
@@ -251,7 +256,7 @@ async function fetchPlaylist(playlistId, previous, { channel = YOUTUBE_CHANNELS[
     );
   }
 
-  const videos = [...listed].filter(([id]) => dates.has(id)).map(([id, title]) => ({ id, title, ...dates.get(id) }));
+  const videos = [...listed].filter(([id]) => dates.has(id)).map(([id, video]) => ({ id, ...video, ...dates.get(id) }));
   // A token left over means the list was cut short: keep the videos already known.
   if (token) videos.push(...previous.filter((video) => !listed.has(video.id)));
   return videos.sort((a, b) => byNewest(a, b) || a.id.localeCompare(b.id));
@@ -285,7 +290,7 @@ async function fetchDjSets(previous = []) {
   return perPlaylist.flat();
 }
 
-// Everything on the car channel: { id, title, publishedAt, kind }, newest first.
+// Everything on the car channel: { id, title, tags?, publishedAt, kind }, newest first.
 // The Shorts playlist (UUSH) stops at 100, so read all the uploads (UU), which
 // page to the end, and use the long-videos playlist (UULF) to tell them apart.
 async function fetchAutoVideos(previous = []) {

@@ -89,6 +89,20 @@ ffmpeg -i "entrada.MOV" -map 0:v:0 -map 0:a:0 -c copy -map_metadata -1 "salida.m
 
 Los enlaces viven en `PRESS_ASSETS` (`lib/epk.ts`) y salen de la [carpeta pública de Drive](https://drive.google.com/drive/folders/1MRnDPZjBivEAkWVyXbTy3dY2lpbwAyQB). Si un archivo se borra y se vuelve a subir, su enlace cambia y hay que actualizarlo ahí.
 
+### Canal de autos en `/car/`
+
+Conteo al 27 de diciembre de 2026 (cambia con cada video nuevo):
+
+| Filtro | Videos |
+|---|---|
+| Todos | 561 |
+| 2003 350Z (VQ35DE gris) | 381 |
+| 2007 350Z (VQ35HR blanco) | 20 |
+| Otros / General | 160 |
+
+- Las reglas están en `lib/auto-videos.ts` y leen el título y los hashtags. Un video anterior al 1 de octubre de 2025 que solo dice "350Z" va al 2003, porque el blanco aparece en el canal desde ese mes. Los de ambos autos o de terceros van a General. Las correcciones por video van en `MANUAL_AUTO_OVERRIDES`.
+- **Privacidad:** el Short `OdXTaxhOcdQ` ("El dúo perfecto de la calle") se revisó y se queda tal cual, público y sin recorte adicional: ya se publicó en redes y no compromete la dirección actual (decisión del 27 de diciembre de 2026).
+
 ### Fuera del repo
 
 - [ ] Cambiar el enlace del EPK en Linktree e Instagram a `https://info.jecc.mx/dj/`.
