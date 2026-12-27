@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T20:16:30.897Z",
+  "updatedAt": "2026-12-27T20:14:05.648Z",
   "youtube": [
     {
       "id": "GKfpkUTynGI",
@@ -54,6 +54,263 @@
       "kind": "video",
       "thumbnail": "https://i3.ytimg.com/vi/zzbE4R2hu3o/hqdefault.jpg",
       "publishedAt": "2026-10-23T17:50:51+00:00"
+    }
+  ],
+  "djShorts": [
+    {
+      "id": "y_B0-dPzSSw",
+      "title": "Build-Up y Drop en Azotea | Le Prof B2B JECC (House)",
+      "publishedAt": "2026-11-20T04:11:23.000Z"
+    },
+    {
+      "id": "6i_buNnrZAM",
+      "title": "Así arranca un B2B de House en azotea | Le Prof B2B JECC",
+      "publishedAt": "2026-11-19T00:18:59.000Z"
+    },
+    {
+      "id": "f72glEwIv1M",
+      "title": "Abriendo cabina en azotea | House Warm-Up Set JECC",
+      "publishedAt": "2026-11-18T04:50:29.000Z"
+    },
+    {
+      "id": "6yN4dhICkPI",
+      "title": "Mezclando Axé Bahía con Tiësto | JECC",
+      "publishedAt": "2026-10-23T14:48:43.000Z"
+    },
+    {
+      "id": "LkVPP3MVVE4",
+      "title": "POV: Mezclando ATB \"9 PM\" con \"Saturday Night\" | JECC",
+      "publishedAt": "2026-10-22T16:55:28.000Z"
+    },
+    {
+      "id": "ynYqd0x4Lps",
+      "title": "Afro House (Drake - Get It Together) | JECC",
+      "publishedAt": "2026-10-16T16:48:27.000Z"
+    },
+    {
+      "id": "OS8N0ft31nk",
+      "title": "Mezclando Underwater de RÜFÜS DU SOL | JECC",
+      "publishedAt": "2026-10-15T14:12:14.000Z"
+    },
+    {
+      "id": "Xo3bI-9uohU",
+      "title": "Mezclando Give Life Back to Music de Daft Punk | JECC",
+      "publishedAt": "2026-10-14T16:42:50.000Z"
+    },
+    {
+      "id": "3qZjEnMU0M0",
+      "title": "De esos tracks que te hacen mover la cabeza sin darte cuenta. | JECC",
+      "publishedAt": "2026-10-13T20:17:33.000Z"
+    },
+    {
+      "id": "r6YC0FXgqi4",
+      "title": "Mixing Smooth Operator Live (Speakeasy Club) | JECC",
+      "publishedAt": "2026-10-11T15:46:03.000Z"
+    },
+    {
+      "id": "lcJUNA0M5LU",
+      "title": "Crea Tracklists automáticos para tus DJ Sets (DeckCue) | JECC",
+      "publishedAt": "2026-10-11T15:32:37.000Z"
+    },
+    {
+      "id": "qKi858ElkBk",
+      "title": "Cómo configurar STEMS en Pioneer DDJ-1000 y DDJ-800 (Rekordbox Tutorial) | JECC",
+      "publishedAt": "2026-10-08T22:50:33.000Z"
+    },
+    {
+      "id": "DR6ZqHmTRp0",
+      "title": "Cerrando la noche con puro Vocal House | JECC",
+      "publishedAt": "2026-10-06T20:02:02.000Z"
+    },
+    {
+      "id": "_zXMiSrE9PI",
+      "title": "Cuando pones Daft Punk en el club y la vibra es perfecta | JECC",
+      "publishedAt": "2026-10-06T17:00:53.000Z"
+    },
+    {
+      "id": "JrSFFiVM3aI",
+      "title": "POV: Te toca abrir la noche (El arte del Warm-Up DJ) | JECC",
+      "publishedAt": "2026-10-04T16:08:28.000Z"
+    },
+    {
+      "id": "sr2dpmVm7QA",
+      "title": "El Soulful House nunca falla para abrir la noche | JECC",
+      "publishedAt": "2026-10-04T16:06:58.000Z"
+    },
+    {
+      "id": "2OO-PfKPGtE",
+      "title": "Control total en la DJM-V10 | Live DJ POV Set | JECC",
+      "publishedAt": "2026-09-18T13:53:44.000Z"
+    },
+    {
+      "id": "wsjPaWwlmxQ",
+      "title": "POV: Mezclando Daft Punk en la DJM-V10 | Live DJ POV | JECC",
+      "publishedAt": "2026-09-17T14:05:50.000Z"
+    },
+    {
+      "id": "M_dUVvCwXFM",
+      "title": "Luces fuera y entra el groove | Live Club Set | JECC",
+      "publishedAt": "2026-09-16T16:39:02.000Z"
+    },
+    {
+      "id": "jUicL-A1pwc",
+      "title": "El soundtrack de \"Música, Amigos y Fiesta\" en cabina | 128 BPM | JECC",
+      "publishedAt": "2026-09-15T20:28:26.000Z"
+    },
+    {
+      "id": "2-ayq6W4A0U",
+      "title": "Calabria en cabina nunca falla | Live DJ Set | JECC",
+      "publishedAt": "2026-09-14T18:45:34.000Z"
+    },
+    {
+      "id": "wzY-Nf4brDg",
+      "title": "Cuando la pista responde al groove | Live Club Set | JECC",
+      "publishedAt": "2026-09-13T16:14:00.000Z"
+    },
+    {
+      "id": "W1A3sIoClvQ",
+      "title": "POV: Te toca mezclar en una DJM-V10 por primera vez | JECC",
+      "publishedAt": "2026-09-12T18:11:00.000Z"
+    },
+    {
+      "id": "Mtz3k1H5Dsg",
+      "title": "Cuando el Tech House se junta con el Hip Hop | Live Club Set | JECC",
+      "publishedAt": "2026-09-12T15:25:07.000Z"
+    },
+    {
+      "id": "M_EXyoq96Tc",
+      "title": "Fred again.. - Delilah x Billie (Live DJ Mix) | JECC",
+      "publishedAt": "2026-08-06T19:52:58.000Z"
+    },
+    {
+      "id": "rvgNK_l0u4c",
+      "title": "Magalenha x London Square (Tech House Live Mix) | JECC",
+      "publishedAt": "2026-08-05T19:30:09.000Z"
+    },
+    {
+      "id": "NIQAtPv_1IQ",
+      "title": "Fade x Calabria (Tech House & Bass Mix) | JECC",
+      "publishedAt": "2026-08-04T23:44:23.000Z"
+    },
+    {
+      "id": "eldZVwNLeek",
+      "title": "FEIN x La Noche Entera (Tech House & Bass Live Mix) | JECC",
+      "publishedAt": "2026-08-04T01:00:45.000Z"
+    },
+    {
+      "id": "_UbBrHrCc7A",
+      "title": "Still D.R.E | JECC",
+      "publishedAt": "2025-10-18T14:59:22.000Z"
+    },
+    {
+      "id": "wOB8Mb0bXk4",
+      "title": "Morenita mix | JECC",
+      "publishedAt": "2025-10-16T13:14:33.000Z"
+    },
+    {
+      "id": "uheOEHJHAAg",
+      "title": "Too long | JECC",
+      "publishedAt": "2025-10-15T13:25:26.000Z"
+    },
+    {
+      "id": "ivw6zWdqI8s",
+      "title": "Melodic transition | JECC",
+      "publishedAt": "2025-10-14T13:30:50.000Z"
+    },
+    {
+      "id": "ZybNoN-8gCw",
+      "title": "Lotus 72 | JECC",
+      "publishedAt": "2025-10-13T13:27:35.000Z"
+    },
+    {
+      "id": "1A-t0jFNpjE",
+      "title": "Daft punk in a | JECC",
+      "publishedAt": "2025-10-12T20:25:54.000Z"
+    },
+    {
+      "id": "bAGLzDpgBrQ",
+      "title": "Beats in a speakeasy | JECC",
+      "publishedAt": "2025-10-11T20:21:54.000Z"
+    },
+    {
+      "id": "d-uGWU2-h9E",
+      "title": "Afro house | JECC",
+      "publishedAt": "2025-09-26T22:00:33.000Z"
+    },
+    {
+      "id": "DwMKRlnFE1s",
+      "title": "Pool party | JECC",
+      "publishedAt": "2025-09-25T14:19:05.000Z"
+    },
+    {
+      "id": "Z2pufgB7JqM",
+      "title": "POV: You’re the dj at a pool party | JECC",
+      "publishedAt": "2025-09-24T17:25:51.000Z"
+    },
+    {
+      "id": "MBd23usq8M8",
+      "title": "Smooth transition in pool party set | JECC",
+      "publishedAt": "2025-09-23T13:25:32.000Z"
+    },
+    {
+      "id": "riYlkHXUqjg",
+      "title": "Pool party | JECC",
+      "publishedAt": "2025-09-22T14:43:17.000Z"
+    },
+    {
+      "id": "esv2ee2Fj3Q",
+      "title": "Pool party Set in Hard Rock Hotel | JECC | e",
+      "publishedAt": "2025-09-21T16:41:38.000Z"
+    },
+    {
+      "id": "IrA52qXJjyY",
+      "title": "Dirty vibe | DJ SET | JECC",
+      "publishedAt": "2025-04-30T13:08:31.000Z"
+    },
+    {
+      "id": "PBEajRlgyBM",
+      "title": "FADE | DJ SET | JECC",
+      "publishedAt": "2025-04-29T13:12:35.000Z"
+    },
+    {
+      "id": "Dd_4oiEIz9A",
+      "title": "The killers in dj set | DJ SET | JECC",
+      "publishedAt": "2025-04-27T14:40:04.000Z"
+    },
+    {
+      "id": "VEzlqdyfOtU",
+      "title": "Clip DJ SET | JECC",
+      "publishedAt": "2025-04-25T12:47:38.000Z"
+    },
+    {
+      "id": "eJg0a_LFeOo",
+      "title": "Fred again | DJ SET | JECC",
+      "publishedAt": "2025-04-24T13:06:23.000Z"
+    },
+    {
+      "id": "KYX7HLpDwNE",
+      "title": "Expresso Sabrina | DJ SET | JECC",
+      "publishedAt": "2025-04-23T13:29:01.000Z"
+    },
+    {
+      "id": "vmo78-3kN3U",
+      "title": "Volviendo al 2012 con este set | DJ SET | JECC",
+      "publishedAt": "2025-04-22T18:52:35.000Z"
+    },
+    {
+      "id": "ehqsu3CEAZ8",
+      "title": "House Set | DJ SET | JECC",
+      "publishedAt": "2025-04-22T18:51:17.000Z"
+    },
+    {
+      "id": "N8VGmH1S9ks",
+      "title": "I love it Kanye Lil Pump Remix | DJ SET | JECC",
+      "publishedAt": "2025-04-22T18:50:03.000Z"
+    },
+    {
+      "id": "Yo1KjRCU5A4",
+      "title": "Humble kendrick Remix | DJ SET | JECC",
+      "publishedAt": "2025-04-22T18:48:43.000Z"
     }
   ],
   "instagram": [],

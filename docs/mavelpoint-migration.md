@@ -37,12 +37,14 @@ y la línea de `public/llms.txt`.
 - [ ] **Local 8, 2025-10-09**: nombre oficial. Publicado como "JECC at Local 8".
 - [ ] **All Hands On Decks w/ JECC & Montmun** y **You are the music** (Local 8): fuera de `PAST_EVENTS` para no duplicar la noche anterior. Volver a agregarlos cuando un flyer o grabación confirme fecha propia, o usar su nombre en la entrada del 2025-10-09 si es la misma.
 - [ ] **Live Tech House Set @ Epic Centro** (`zzbE4R2hu3o`): sin enlazar. Si es el set del 2026-09-10 en Epicentro Foro, va como `setUrl` de ese evento.
+- [ ] **Winter Fest en Mezcalería El Camino**: en el archivo, sin fecha ni imagen. Las agendas públicas muestran "Winter Lotus Fest" en ese venue el 14-dic-2024 y el 26-dic-2026, sin mencionar a JECC. Falta: nombre oficial, fecha, lineup y flyer o foto de `@jecc23` (`public/assets/gigs/el-camino-winter-fest-flyer.webp` o `el-camino-winter-fest.webp`). Con la fecha, moverlo a `PAST_EVENTS`.
+- [ ] **Bar San Juan**: ciudad, fecha real y más fotos (solo hay una).
 - [ ] **Sets en Local 8** (`5PxfhA5dXy4`, `6JzkoivjePk`): fecha en que se tocaron. MavelPoint pone 2026-10-02, cercana a su publicación.
 
 ### Decidido
 
 - [x] **Hard Rock Hotel Riviera Maya, septiembre de 2025**: el nombre oficial es "Heaven Pool Party".
-- [x] **Bar San Juan**: fuera del sitio y del contador (fecha no verificable y sin ciudad).
+- [x] **Bar San Juan**: solo en el archivo colapsable, marcado sin fecha verificada; no cuenta en el contador.
 - [x] **Próximos eventos**: `UPCOMING_EVENTS` sigue vacío hasta tener una fecha confirmada con `mapsUrl` (y `ticketUrl` solo si es de costo).
 
 ### EPK

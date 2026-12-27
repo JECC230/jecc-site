@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUpRight, Images } from 'lucide-react';
-import { formatEventDate, sortedPastEvents, type PastEvent } from '@/lib/events';
+import { ArrowUpRight, ChevronDown, Images } from 'lucide-react';
+import { ARCHIVE_SESSIONS, formatEventDate, sortedPastEvents, type PastEvent } from '@/lib/events';
 import { useLanguage } from '@/app/providers';
 import { cn } from '@/lib/utils';
 import Badge from '../ui/Badge';
@@ -89,6 +89,40 @@ export default function PastEvents() {
           );
         })}
       </div>
+
+      {ARCHIVE_SESSIONS.length > 0 && (
+        <details className="group glass-panel mt-6 rounded-3xl">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl px-5 py-4 [&::-webkit-details-marker]:hidden">
+            <span>
+              <span className="block text-sm font-semibold">{t.events.archiveTitle}</span>
+              <span className={cn('block text-xs', MUTED)}>{t.events.archiveNote}</span>
+            </span>
+            <ChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+          </summary>
+          <ul className="grid grid-cols-1 gap-4 px-5 pb-5 pt-1 sm:grid-cols-2">
+            {ARCHIVE_SESSIONS.map((session) => {
+              const place = [session.venue, session.city].filter(Boolean).join(' · ');
+              return (
+                <li key={session.id} className="flex items-center gap-4">
+                  <EventCover
+                    src={session.flyerImage || session.coverImage}
+                    contain={Boolean(session.flyerImage)}
+                    alt={session.title}
+                    className="h-24 w-24 shrink-0 rounded-2xl"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold">{session.title}</p>
+                    {place && <p className={cn('text-xs', MUTED)}>{place}</p>}
+                    <p className="mt-2 inline-block rounded-full bg-zinc-200 px-2.5 py-0.5 text-xs font-semibold text-zinc-800 dark:bg-white/10 dark:text-zinc-200">
+                      {t.events.unverifiedDate}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      )}
 
       <Modal
         open={active !== null}

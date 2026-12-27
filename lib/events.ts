@@ -156,7 +156,38 @@ export const PAST_EVENTS: PastEvent[] = [
   //     Local 8: either could be the 2025-10-09 night above.
   //   - "Live Tech House Set @ Epic Centro" (YouTube zzbE4R2hu3o): possibly the
   //     2026-09-10 set at Epicentro Foro.
-  //   - Bar San Juan: unverifiable date, no city.
+  //   - Bar San Juan and Winter Fest: see ARCHIVE_SESSIONS below.
+];
+
+// Shown on the home page. Archive sessions never count.
+export const CONFIRMED_GIG_COUNT = PAST_EVENTS.length;
+
+// ---------------------------------------------------------------------------
+// Archive — nights without a verified date, listed in a collapsed block under
+// the past events. Once the date is confirmed, move the entry to PAST_EVENTS.
+// ---------------------------------------------------------------------------
+export type ArchiveSession = Pick<PastEvent, 'id' | 'title' | 'coverImage' | 'flyerImage'> & {
+  venue?: string;
+  city?: string;
+};
+
+export const ARCHIVE_SESSIONS: ArchiveSession[] = [
+  {
+    id: 'el-camino-winter-fest',
+    // TODO(JECC): confirm the date and drop the flyer or a photo from @jecc23 in
+    // public/assets/gigs/, then set one of these:
+    //   flyerImage: '/assets/gigs/el-camino-winter-fest-flyer.webp',
+    //   coverImage: '/assets/gigs/el-camino-winter-fest.webp',
+    title: 'Winter Fest',
+    venue: 'Mezcalería El Camino',
+    city: 'Chihuahua, MX',
+    coverImage: '',
+  },
+  {
+    id: 'bar-san-juan',
+    title: 'Bar San Juan',
+    coverImage: '/assets/gigs/bar-san-juan.webp',
+  },
 ];
 
 // ---------------------------------------------------------------------------

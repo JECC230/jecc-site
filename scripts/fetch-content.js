@@ -34,9 +34,11 @@ const decodeEntities = (s) =>
 // #hashtags YouTube titles carry — from titles.
 const cleanTitle = (s) =>
   s
-    .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{FE0F}\u{200D}]/gu, '')
+    .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{FE0F}\u{200D}\u{2060}]/gu, '')
     .replace(/(^|\s)#[\p{L}\p{N}_]+/gu, '$1')
     .replace(/\s{2,}/g, ' ')
+    // Separators left dangling at the end, as in "Pool party | JECC |".
+    .replace(/[\s|\\]+$/, '')
     .trim();
 
 const tag = (xml, name) => {
@@ -93,6 +95,67 @@ async function fetchYouTube(previous = []) {
   return perChannel.flat().sort(byNewest);
 }
 
+// Every Short on the DJ channel, for the /dj/ gallery. The RSS feed stops at 15,
+// so the list comes from the public page of the channel's Shorts playlist (same
+// id as the channel, with UUSH instead of UC), which lists up to 100.
+// That page has no dates: they come from the previous run, then the RSS feed,
+// then the video's own page. Items: { id, title, publishedAt }.
+const DJ_SHORTS_PLAYLIST = YOUTUBE_CHANNELS[0].id.replace(/^UC/, 'UUSH');
+const PLAYLIST_PAGE_LIMIT = 100;
+
+function* findAll(node, key) {
+  if (!node || typeof node !== 'object') return;
+  for (const [k, value] of Object.entries(node)) {
+    if (k === key) yield value;
+    yield* findAll(value, key);
+  }
+}
+
+async function fetchPublishDate(id) {
+  const res = await fetch(`https://www.youtube.com/watch?v=${id}`);
+  const date = (await res.text()).match(/"publishDate":"([^"]+)"/)?.[1];
+  return date && !Number.isNaN(Date.parse(date)) ? new Date(date).toISOString() : null;
+}
+
+async function fetchDjShorts(previous = []) {
+  const res = await fetch(`https://www.youtube.com/playlist?list=${DJ_SHORTS_PLAYLIST}&hl=es`);
+  if (!res.ok) throw new Error(`Shorts playlist responded ${res.status}`);
+  const json = (await res.text()).match(/ytInitialData = (\{[\s\S]*?\});<\/script>/)?.[1];
+  if (!json) throw new Error('Shorts playlist page has no data');
+
+  const listed = new Map();
+  for (const short of findAll(JSON.parse(json), 'shortsLockupViewModel')) {
+    const id = short.onTap?.innertubeCommand?.reelWatchEndpoint?.videoId;
+    const title = cleanTitle(short.overlayMetadata?.primaryText?.content ?? '');
+    if (id && title) listed.set(id, title);
+  }
+  // An empty list means the page changed or was blocked, not that every Short
+  // was deleted: throw so main() keeps the last good data.
+  if (listed.size === 0) throw new Error('Shorts playlist came back empty');
+
+  const dates = new Map(previous.map((short) => [short.id, short.publishedAt]));
+  if ([...listed.keys()].some((id) => !dates.has(id))) {
+    const recent = await fetchChannel({ ...YOUTUBE_CHANNELS[0], take: Infinity }).catch(() => []);
+    for (const video of recent) if (!dates.has(video.id)) dates.set(video.id, new Date(video.publishedAt).toISOString());
+  }
+
+  const missing = [...listed.keys()].filter((id) => !dates.has(id));
+  for (let i = 0; i < missing.length; i += 5) {
+    await Promise.all(
+      missing.slice(i, i + 5).map(async (id) => {
+        const date = await fetchPublishDate(id).catch(() => null);
+        if (date) dates.set(id, date);
+        else console.warn(`[fetch-content] no date for short ${id}; retrying next run`);
+      })
+    );
+  }
+
+  const shorts = [...listed].filter(([id]) => dates.has(id)).map(([id, title]) => ({ id, title, publishedAt: dates.get(id) }));
+  // Past the page limit older Shorts fall off the list, so keep the known ones.
+  if (listed.size >= PLAYLIST_PAGE_LIMIT) shorts.push(...previous.filter((short) => !listed.has(short.id)));
+  return shorts.sort((a, b) => byNewest(a, b) || a.id.localeCompare(b.id));
+}
+
 // Instagram and TikTok don't expose public feeds; both need an app token
 // (Instagram Graph API / TikTok Display API) stored as a repository secret.
 // Implement and add to SOURCES when the token exists.
@@ -106,6 +169,7 @@ async function fetchTikTok() {
 
 const SOURCES = {
   youtube: fetchYouTube,
+  djShorts: fetchDjShorts,
   instagram: fetchInstagram,
   tiktok: fetchTikTok,
 };
@@ -143,7 +207,7 @@ async function main() {
 
   const output = { updatedAt: new Date().toISOString(), ...next };
   await fs.writeFile(OUTPUT, `${JSON.stringify(output, null, 2)}\n`);
-  console.log(`[fetch-content] Wrote ${path.relative(process.cwd(), OUTPUT)} (${next.youtube.length} videos).`);
+  console.log(`[fetch-content] Wrote ${path.relative(process.cwd(), OUTPUT)} (${next.youtube.length} videos, ${next.djShorts.length} DJ shorts).`);
 }
 
 main().catch((err) => {

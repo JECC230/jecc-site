@@ -35,11 +35,20 @@ const FEATURED_SETS: Video[] = LIVE_SETS.map((set) => ({
   tracklist: set.tracklist,
 }));
 
-// Music only: featured sets plus the latest uploads, full recordings first and
-// newest first within each format. A set present in both lists shows once.
+const DJ_SHORTS: Video[] = latest.djShorts.map((short) => ({
+  ...short,
+  url: `https://www.youtube.com/shorts/${short.id}`,
+  category: 'music',
+  kind: 'short',
+}));
+
+// Music only: featured sets, the latest uploads and every Short on the DJ
+// channel. Full recordings first, newest first within each format; a video
+// present in several lists shows once.
 export const DJ_VIDEOS: Video[] = [
-  ...FEATURED_SETS,
-  ...LATEST_VIDEOS.filter((video) => video.category === 'music' && !FEATURED_SETS.some((set) => set.id === video.id)),
+  ...new Map(
+    [...LATEST_VIDEOS.filter((video) => video.category === 'music'), ...DJ_SHORTS, ...FEATURED_SETS].map((video) => [video.id, video])
+  ).values(),
 ].sort((a, b) =>
   a.kind === b.kind ? Date.parse(b.publishedAt) - Date.parse(a.publishedAt) : a.kind === 'video' ? -1 : 1
 );

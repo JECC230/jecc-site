@@ -5,8 +5,12 @@ import { ArrowUpRight, Play } from 'lucide-react';
 import { formatVideoDate, type Video } from '@/lib/videos';
 import { useLanguage } from '@/app/providers';
 import { cn } from '@/lib/utils';
+import { BTN_SECONDARY } from './dj/styles';
 import Modal from './ui/Modal';
 import YoutubeEmbed from './ui/YoutubeEmbed';
+
+const INITIAL = 6;
+const STEP = 12;
 
 export type VideoFilter = 'all' | Video['category'] | Video['kind'];
 
@@ -44,13 +48,23 @@ export default function VideoGallery({ videos, filters }: { videos: Video[]; fil
   const { t, lang } = useLanguage();
   const [filter, setFilter] = useState<VideoFilter>('all');
   const [active, setActive] = useState<Video | null>(null);
+  const [limit, setLimit] = useState(INITIAL);
+  const topRef = useRef<HTMLDivElement>(null);
 
   // The feed changes on its own, so never offer a filter with nothing behind it.
   const available = filters.filter((key) => videos.some((video) => matches(video, key)));
-  const visible = videos.filter((video) => matches(video, filter));
+  const matching = videos.filter((video) => matches(video, filter));
+  const remaining = matching.length - limit;
+
+  const toggleMore = () => {
+    if (remaining > 0) return setLimit(limit + STEP);
+    setLimit(INITIAL);
+    // The list just got much shorter: bring its start back into view.
+    topRef.current?.scrollIntoView({ block: 'start' });
+  };
 
   return (
-    <>
+    <div ref={topRef} className="scroll-mt-28">
       {available.length > 2 && (
         <div role="group" aria-label={t.latest.filterLabel} className="mb-6 flex flex-wrap gap-2">
           {available.map((key) => (
@@ -58,7 +72,10 @@ export default function VideoGallery({ videos, filters }: { videos: Video[]; fil
               key={key}
               type="button"
               aria-pressed={filter === key}
-              onClick={() => setFilter(key)}
+              onClick={() => {
+                setFilter(key);
+                setLimit(INITIAL);
+              }}
               className={cn(
                 'rounded-full border px-4 py-1.5 text-sm font-medium transition-colors',
                 filter === key
@@ -73,7 +90,7 @@ export default function VideoGallery({ videos, filters }: { videos: Video[]; fil
       )}
 
       <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((video) => (
+        {matching.slice(0, limit).map((video) => (
           <li key={video.id}>
             <button
               type="button"
@@ -98,6 +115,12 @@ export default function VideoGallery({ videos, filters }: { videos: Video[]; fil
           </li>
         ))}
       </ul>
+
+      {matching.length > INITIAL && (
+        <button type="button" onClick={toggleMore} className={cn(BTN_SECONDARY, 'mt-6')}>
+          {remaining > 0 ? `${t.common.showMore} (${remaining})` : t.common.showLess}
+        </button>
+      )}
 
       <Modal
         open={active !== null}
@@ -140,6 +163,6 @@ export default function VideoGallery({ videos, filters }: { videos: Video[]; fil
           </>
         )}
       </Modal>
-    </>
+    </div>
   );
 }
