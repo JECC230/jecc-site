@@ -30,7 +30,7 @@ export default function ProModal({
       title={t.pro.title}
       description={t.pro.body}
       icon={
-        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-glow via-violet-glow to-cyan-glow bg-[length:200%_auto] text-white shadow-accent animate-gradient-x">
+        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-r from-red-700 via-red-600 to-rose-600 bg-[length:200%_auto] text-white shadow-accent animate-gradient-x">
           <Sparkles className="h-5 w-5" />
         </div>
       }

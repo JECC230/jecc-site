@@ -48,12 +48,18 @@ y la línea de `public/llms.txt`.
 ### EPK
 
 - [x] Opciones de cabina: 3 CDJ + mixer (preferida); XDJ-AZ, XDJ-XZ, XDJ-RX3 y XDJ-RX2 (aceptadas).
-- [ ] Flyers de los 4 eventos pasados (`flyerImage`): `public/assets/gigs/<venue>-<año>-<mes>-flyer.webp`.
+- [ ] **Flyers de los 4 eventos pasados**. Revisado el 27 de diciembre de 2026: las 10 colecciones públicas de MavelPoint solo contienen fotos y clips de cabina, y la búsqueda por nombre de archivo en la Mac no encontró ninguno. Mientras tanto se muestra `coverImage`. Al conseguirlos, guardarlos sin metadatos y asignar `flyerImage` en `lib/events.ts`:
+  - `public/assets/gigs/panorama-azotea-2026-11-flyer.webp`
+  - `public/assets/gigs/epicentro-foro-2026-09-flyer.webp`
+  - `public/assets/gigs/local-8-2025-10-flyer.webp`
+  - `public/assets/gigs/hard-rock-riviera-maya-2025-09-flyer.webp`
 - [ ] Rider completo: modelos de CDJ y mixer, monitoreo, hospitality y viáticos.
 - [ ] Retrato en alta resolución (el de MavelPoint mide 512 × 512).
 - [ ] Logo en vector (SVG o PDF).
 - [ ] Crédito de fotografía y permiso de uso en prensa.
-- [ ] HyperFollow de Gold Song, Step It Up, Stand With You y Lucky Red (no se pudo verificar la URL).
+- [x] Catálogo completo (23 lanzamientos) con portada local y enlaces verificados.
+- [ ] Spotify de FAIRLADY, 80's Disco y SYNC: sin enlace verificado, el modal no muestra ese botón.
+- [ ] HyperFollow de Gold Song, Step It Up, Stand With You y Lucky Red: tienen Spotify y Apple Music.
 - [ ] SoundCloud: MavelPoint enlaza `soundcloud.com/z9CCVRamh0C5YiuzIG` y el sitio `soundcloud.com/user-249930961`. ¿Cuál es el oficial?
 
 ### Fuera del repo

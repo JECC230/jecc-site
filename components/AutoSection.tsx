@@ -75,7 +75,7 @@ export default function AutoSection() {
           {car.badges.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {car.badges.map((badgeId) => (
-                <Badge key={badgeId} className="text-amber-600 dark:text-amber-glow">
+                <Badge key={badgeId} className="text-amber-700 dark:text-amber-glow">
                   {t.auto.badges[badgeId]}
                 </Badge>
               ))}
@@ -172,7 +172,7 @@ export default function AutoSection() {
               ))}
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-black/10 bg-black/[0.03] p-8 text-center text-zinc-500  dark:bg-white/[0.02] dark:text-zinc-400">
+            <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-black/10 bg-black/[0.03] p-8 text-center text-zinc-600 dark:bg-white/[0.02] dark:text-zinc-400">
               <ImageOff className="h-5 w-5" />
               <p className="text-sm font-medium">{t.auto.galleryComingSoonTitle}</p>
               <p className="text-xs">{t.auto.galleryComingSoonText}</p>

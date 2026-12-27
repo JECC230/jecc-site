@@ -30,7 +30,7 @@ export default function ContactSection() {
   const counter = (field: Field) => (
     <span
       aria-live="polite"
-      className={`text-[11px] tabular-nums ${LIMITS[field] - lengths[field] <= 10 ? 'text-amber-500' : 'text-zinc-500 dark:text-zinc-400'}`}
+      className={`text-[11px] tabular-nums ${LIMITS[field] - lengths[field] <= 10 ? 'text-amber-700 dark:text-amber-400' : 'text-zinc-500 dark:text-zinc-400'}`}
     >
       {LIMITS[field] - lengths[field]} {t.contact.charsLeft}
     </span>
@@ -81,7 +81,7 @@ export default function ContactSection() {
                 type="text"
                 required
                 placeholder={t.contact.namePlaceholder}
-                className="w-full rounded-xl border border-black/5 bg-white/60 px-4 py-2.5 text-sm outline-none ring-cyan-glow/40 backdrop-blur-md transition-shadow placeholder:text-zinc-500 focus:ring-2 dark:border-white/10 dark:bg-white/5 dark:placeholder:text-zinc-500"
+                className="w-full rounded-xl border border-black/5 bg-white/60 px-4 py-2.5 text-sm outline-none ring-red-glow/40 backdrop-blur-md transition-shadow placeholder:text-zinc-500 focus:ring-2 dark:border-white/10 dark:bg-white/5 dark:placeholder:text-zinc-500"
               />
             </div>
             <div>
@@ -99,7 +99,7 @@ export default function ContactSection() {
                 type="email"
                 required
                 placeholder={t.contact.emailPlaceholder}
-                className="w-full rounded-xl border border-black/5 bg-white/60 px-4 py-2.5 text-sm outline-none ring-cyan-glow/40 backdrop-blur-md transition-shadow placeholder:text-zinc-500 focus:ring-2 dark:border-white/10 dark:bg-white/5 dark:placeholder:text-zinc-500"
+                className="w-full rounded-xl border border-black/5 bg-white/60 px-4 py-2.5 text-sm outline-none ring-red-glow/40 backdrop-blur-md transition-shadow placeholder:text-zinc-500 focus:ring-2 dark:border-white/10 dark:bg-white/5 dark:placeholder:text-zinc-500"
               />
             </div>
             <div>
@@ -117,7 +117,7 @@ export default function ContactSection() {
                 required
                 rows={5}
                 placeholder={t.contact.messagePlaceholder}
-                className="w-full resize-none rounded-xl border border-black/5 bg-white/60 px-4 py-2.5 text-sm outline-none ring-cyan-glow/40 backdrop-blur-md transition-shadow placeholder:text-zinc-500 focus:ring-2 dark:border-white/10 dark:bg-white/5 dark:placeholder:text-zinc-500"
+                className="w-full resize-none rounded-xl border border-black/5 bg-white/60 px-4 py-2.5 text-sm outline-none ring-red-glow/40 backdrop-blur-md transition-shadow placeholder:text-zinc-500 focus:ring-2 dark:border-white/10 dark:bg-white/5 dark:placeholder:text-zinc-500"
               />
             </div>
             <button
@@ -131,7 +131,7 @@ export default function ContactSection() {
               <motion.p
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-sm font-medium text-cyan-600 dark:text-cyan-glow"
+                className="text-sm font-medium text-red-700 dark:text-red-400"
               >
                 {t.contact.sent}
               </motion.p>
@@ -150,7 +150,7 @@ export default function ContactSection() {
                   href={social.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="flex items-center gap-3 rounded-xl px-2 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-black/5 hover:text-cyan-600 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-cyan-glow"
+                  className="flex items-center gap-3 rounded-xl px-2 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-black/5 hover:text-red-700 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-red-400"
                 >
                   <Icon className="h-4 w-4" />
                   {social.label}

@@ -86,13 +86,13 @@ export default function Navbar() {
                 aria-current={item.isActive ? 'page' : undefined}
                 className={cn(
                   'relative rounded-full px-4 py-2 text-sm font-medium transition-colors',
-                  item.isActive ? 'text-zinc-950 dark:text-zinc-50' : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-zinc-50'
+                  item.isActive ? 'text-red-700 dark:text-red-400' : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-zinc-50'
                 )}
               >
                 {item.isActive && (
                   <motion.span
                     layoutId="nav-pill-desktop"
-                    className="absolute inset-0 rounded-full bg-black/5 dark:bg-white/10"
+                    className="absolute inset-0 rounded-full bg-red-600/10 dark:bg-red-500/10"
                     transition={PILL_SPRING}
                   />
                 )}
@@ -136,13 +136,13 @@ export default function Navbar() {
                   aria-current={item.isActive ? 'page' : undefined}
                   className={cn(
                     'relative flex flex-col items-center gap-1 rounded-[1.25rem] py-2 text-[10px] font-semibold transition-colors',
-                    item.isActive ? 'text-zinc-950 dark:text-zinc-50' : 'text-zinc-500 dark:text-zinc-400'
+                    item.isActive ? 'text-red-700 dark:text-red-400' : 'text-zinc-600 dark:text-zinc-300'
                   )}
                 >
                   {item.isActive && (
                     <motion.span
                       layoutId="nav-pill-mobile"
-                      className="absolute inset-0 rounded-[1.25rem] bg-black/5 dark:bg-white/10"
+                      className="absolute inset-0 rounded-[1.25rem] bg-red-600/10 dark:bg-red-500/10"
                       transition={PILL_SPRING}
                     />
                   )}

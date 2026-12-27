@@ -37,7 +37,7 @@ export default function ExploreGrid() {
             >
               <Link href={card.href} className="block h-full">
                 <div className="glass-card flex h-full items-start gap-4 p-6">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-black/5 bg-black/5 text-zinc-800 dark:border-white/10 dark:bg-white/5 dark:text-zinc-100">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-red-600/15 bg-red-600/10 text-red-700 dark:border-red-400/20 dark:bg-red-500/10 dark:text-red-400">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div>

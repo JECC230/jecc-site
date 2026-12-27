@@ -68,13 +68,13 @@ export default function MediaGallery() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <GlassCard className="p-6">
           <div className="mb-3 flex items-center gap-2">
-            <Cpu className="h-4 w-4 text-cyan-600 dark:text-cyan-glow" />
+            <Cpu className="h-4 w-4 text-red-700 dark:text-red-400" />
             <h3 className="text-lg font-semibold">{t.media.setupTitle}</h3>
           </div>
           <ul className="mb-5 space-y-2 text-sm">
             {SETUP_GEAR.map((gear) => (
               <li key={gear} className="flex items-start gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-glow" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-red-glow" />
                 <span className="font-mono text-[13px] text-zinc-700 dark:text-zinc-300">{gear}</span>
               </li>
             ))}
@@ -85,7 +85,7 @@ export default function MediaGallery() {
 
         <GlassCard className="p-6">
           <div className="mb-3 flex items-center gap-2">
-            <Shirt className="h-4 w-4 text-amber-600 dark:text-amber-glow" />
+            <Shirt className="h-4 w-4 text-amber-700 dark:text-amber-glow" />
             <h3 className="text-lg font-semibold">{t.media.styleTitle}</h3>
           </div>
           <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{t.media.styleText}</p>

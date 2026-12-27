@@ -58,7 +58,7 @@ export default function SocialDock() {
                   transition={{ delay: i * 0.04 }}
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.9 }}
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-600 transition-colors hover:text-cyan-600 dark:text-zinc-300 dark:hover:text-cyan-glow"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-600 transition-colors hover:text-red-700 dark:text-zinc-300 dark:hover:text-red-400"
                 >
                   <Icon className="h-4 w-4" />
                 </motion.a>

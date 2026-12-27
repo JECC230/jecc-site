@@ -76,7 +76,7 @@ export default function PastEvents() {
                         target="_blank"
                         rel="noreferrer noopener"
                         aria-label={`${link.label}: ${event.title}`}
-                        className="relative z-10 inline-flex items-center gap-1 py-1 text-sm font-semibold text-cyan-800 underline-offset-4 hover:underline dark:text-cyan-glow"
+                        className="relative z-10 inline-flex items-center gap-1 py-1 text-sm font-semibold text-red-700 underline-offset-4 hover:underline dark:text-red-400"
                       >
                         {link.label}
                         <ArrowUpRight className="h-4 w-4" aria-hidden />

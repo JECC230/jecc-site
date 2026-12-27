@@ -14,7 +14,7 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={isDark ? t.themeToggle.light : t.themeToggle.dark}
       title={isDark ? t.themeToggle.light : t.themeToggle.dark}
-      className="flex h-9 w-9 items-center justify-center rounded-full border border-black/5 bg-white/70 text-zinc-700 transition-colors hover:text-cyan-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-zinc-300 dark:hover:text-cyan-glow"
+      className="flex h-9 w-9 items-center justify-center rounded-full border border-black/5 bg-white/70 text-zinc-700 transition-colors hover:text-red-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-zinc-300 dark:hover:text-red-400"
     >
       {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>

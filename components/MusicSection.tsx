@@ -113,7 +113,7 @@ export default function MusicSection() {
           <ul className="space-y-2 text-sm">
             {DJ_GEAR.map((gear) => (
               <li key={gear} className="flex items-start gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-glow" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-red-glow" />
                 <span className="font-mono text-[13px] text-zinc-700 dark:text-zinc-300">{gear}</span>
               </li>
             ))}
@@ -127,7 +127,7 @@ export default function MusicSection() {
               href={OFFICIAL_LINKS.linktree}
               target="_blank"
               rel="noreferrer noopener"
-              className="text-sm font-medium text-zinc-700 hover:text-cyan-700 dark:text-zinc-300 dark:hover:text-cyan-glow"
+              className="text-sm font-medium text-zinc-700 hover:text-red-700 dark:text-zinc-300 dark:hover:text-red-400"
             >
               Linktree →
             </a>
@@ -170,7 +170,7 @@ export default function MusicSection() {
                         >
                           {set.tracklist.map((entry, idx) => (
                             <li key={idx} className="flex gap-3 text-zinc-600 dark:text-zinc-300">
-                              <span className="w-12 shrink-0 font-mono tabular-nums text-cyan-700 dark:text-cyan-glow">
+                              <span className="w-12 shrink-0 font-mono tabular-nums text-red-700 dark:text-red-400">
                                 {entry.time}
                               </span>
                               <span>

@@ -10,11 +10,10 @@ const config: Config = {
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       colors: {
-        cyan: {
-          glow: '#22d3ee',
-        },
-        violet: {
-          glow: '#8b5cf6',
+        // Accent. `glow` is for light, shadows and decoration only: as text use
+        // red-700 on light and red-400 on dark, which clear WCAG AA.
+        red: {
+          glow: '#ef4444',
         },
         amber: {
           glow: '#f59e0b',
@@ -26,9 +25,8 @@ const config: Config = {
       boxShadow: {
         glass: '0 8px 32px 0 rgba(0, 0, 0, 0.24)',
         'glass-light': '0 8px 32px 0 rgba(0, 0, 0, 0.08)',
-        glow: '0 0 40px -8px rgba(34, 211, 238, 0.35)',
-        accent: '0 18px 48px -16px rgba(34, 211, 238, 0.45)',
-        'accent-violet': '0 18px 48px -16px rgba(139, 92, 246, 0.45)',
+        glow: '0 0 40px -8px rgba(239, 68, 68, 0.35)',
+        accent: '0 18px 48px -16px rgba(239, 68, 68, 0.45)',
       },
       animation: {
         'fade-up': 'fade-up 0.6s ease-out forwards',

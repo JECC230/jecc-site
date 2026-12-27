@@ -1,14 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUpRight, CalendarPlus, Download, Music4 } from 'lucide-react';
-import { DISCOGRAPHY } from '@/lib/discography';
+import { CalendarPlus, Download } from 'lucide-react';
 import { EPK, PRESS_ASSETS, type RiderSetupId } from '@/lib/epk';
 import { MAVELPOINT_ARCHIVE_URL } from '@/lib/links';
 import { useLanguage } from '@/app/providers';
 import { cn } from '@/lib/utils';
 import GlassCard from '../ui/GlassCard';
 import SmartImage from '../ui/SmartImage';
+import Discography from './Discography';
 import RiderSelector from './RiderSelector';
 import { BTN_PRIMARY, LABEL, MUTED } from './styles';
 
@@ -118,24 +118,7 @@ export default function PressKit({
         })}
       </ul>
 
-      <h4 className="mb-3 mt-10 font-semibold">{t.music.discographyTitle}</h4>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {DISCOGRAPHY.map((track) => (
-          <a
-            key={track.title}
-            href={track.url}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="glass-panel group flex items-center justify-between gap-2 rounded-2xl px-4 py-3 text-sm font-medium transition-transform hover:-translate-y-0.5"
-          >
-            <span className="flex min-w-0 items-center gap-2">
-              <Music4 className="h-4 w-4 shrink-0 text-cyan-700 dark:text-cyan-glow" aria-hidden />
-              <span className="truncate">{track.title}</span>
-            </span>
-            <ArrowUpRight className={cn('h-4 w-4 shrink-0', MUTED)} aria-hidden />
-          </a>
-        ))}
-      </div>
+      <Discography />
 
       <p className={cn('mt-6 text-sm', MUTED)}>
         <a href={MAVELPOINT_ARCHIVE_URL} target="_blank" rel="noreferrer noopener" className="underline underline-offset-4">

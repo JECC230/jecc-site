@@ -32,10 +32,10 @@ export default function RiderSelector({
             <label
               key={setup.id}
               className={cn(
-                'relative flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-cyan-600 dark:has-[:focus-visible]:ring-cyan-glow',
+                'relative flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-red-600 dark:has-[:focus-visible]:ring-red-400',
                 setup.preferred && 'sm:col-span-2',
                 selected
-                  ? 'border-zinc-900 bg-white dark:border-white dark:bg-white/10'
+                  ? 'border-red-600 bg-white dark:border-red-400 dark:bg-red-500/10'
                   : 'border-black/10 bg-white/50 hover:border-black/30 dark:border-white/15 dark:bg-white/5 dark:hover:border-white/40'
               )}
             >
@@ -52,7 +52,7 @@ export default function RiderSelector({
                 className={cn(
                   'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border',
                   selected
-                    ? 'border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-black'
+                    ? 'border-red-600 bg-red-600 text-white'
                     : 'border-zinc-500 dark:border-zinc-400'
                 )}
               >

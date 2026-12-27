@@ -48,7 +48,7 @@ export default function Hero() {
             const Icon = BADGE_ICONS[badge.id as keyof typeof BADGE_ICONS];
             return (
               <Badge key={badge.id} className="gap-1.5 text-zinc-600 dark:text-zinc-300">
-                <Icon className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-glow" />
+                <Icon className="h-3.5 w-3.5 text-red-700 dark:text-red-400" />
                 {badge.label}
               </Badge>
             );
