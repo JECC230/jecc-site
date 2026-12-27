@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CalendarPlus, ChevronDown, Disc3, FileText, Youtube } from 'lucide-react';
 import { DJ_GEAR, LIVE_SETS, MUSIC_GENRES } from '@/lib/data';
 import { ARTIST_MEDIA, OFFICIAL_LINKS, SOCIAL_PROFILES } from '@/lib/links';
+import { DEFAULT_RIDER_SETUP, type RiderSetupId } from '@/lib/epk';
 import { useLanguage } from '@/app/providers';
 import SectionHeading from './ui/SectionHeading';
 import Badge from './ui/Badge';
@@ -29,6 +30,8 @@ export default function MusicSection() {
   const { t } = useLanguage();
   const [openSet, setOpenSet] = useState<string | null>(LIVE_SETS[0]?.id ?? null);
   const [bookingOpen, setBookingOpen] = useState(false);
+  // Shared by the press kit and the booking modal, so a choice carries over.
+  const [setup, setSetup] = useState<RiderSetupId>(DEFAULT_RIDER_SETUP);
   const openBooking = () => setBookingOpen(true);
 
   return (
@@ -101,7 +104,7 @@ export default function MusicSection() {
 
       <UpcomingEvents onBook={openBooking} />
       <PastEvents />
-      <PressKit onBook={openBooking} />
+      <PressKit onBook={openBooking} setup={setup} onSetupChange={setSetup} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <GlassCard className="p-6 lg:col-span-1">
@@ -186,7 +189,7 @@ export default function MusicSection() {
         </div>
       </div>
 
-      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
+      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} setup={setup} onSetupChange={setSetup} />
     </section>
   );
 }

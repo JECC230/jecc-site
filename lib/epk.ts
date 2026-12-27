@@ -7,13 +7,20 @@ export const EPK = {
   bpm: '118–171',
 };
 
-// Technical rider, as published on MavelPoint ("Main Setup").
-// TODO(JECC): exact player/mixer models, booth monitoring, hospitality, travel.
-// Until then the modal says the full rider is sent on request.
-export const RIDER = {
-  players: '3 × Pioneer DJ CDJ',
-  mixer: 'Pioneer DJ',
-};
+export type RiderSetupId = 'cdj' | 'xdj-az' | 'xdj-xz' | 'xdj-rx3' | 'xdj-rx2';
+
+// Booth setups the promoter can pick from. The choice is written into the
+// booking email. One-line descriptions live in i18n epk.rider.details.
+// TODO(JECC): exact CDJ/mixer models, booth monitoring, hospitality, travel.
+export const RIDER_SETUPS: { id: RiderSetupId; name: string; preferred?: true }[] = [
+  { id: 'cdj', name: '3 × Pioneer DJ CDJ + mixer', preferred: true },
+  { id: 'xdj-az', name: 'AlphaTheta XDJ-AZ' },
+  { id: 'xdj-xz', name: 'Pioneer DJ XDJ-XZ' },
+  { id: 'xdj-rx3', name: 'Pioneer DJ XDJ-RX3' },
+  { id: 'xdj-rx2', name: 'Pioneer DJ XDJ-RX2' },
+];
+
+export const DEFAULT_RIDER_SETUP: RiderSetupId = 'cdj';
 
 export type PressAsset = {
   // Looks up its bilingual label in i18n epk.assets.

@@ -3,17 +3,26 @@
 import { useState } from 'react';
 import { ArrowUpRight, CalendarPlus, Download, Music4 } from 'lucide-react';
 import { DISCOGRAPHY } from '@/lib/discography';
-import { EPK, PRESS_ASSETS } from '@/lib/epk';
+import { EPK, PRESS_ASSETS, type RiderSetupId } from '@/lib/epk';
 import { MAVELPOINT_ARCHIVE_URL } from '@/lib/links';
 import { useLanguage } from '@/app/providers';
 import { cn } from '@/lib/utils';
 import GlassCard from '../ui/GlassCard';
 import SmartImage from '../ui/SmartImage';
+import RiderSelector from './RiderSelector';
 import { BTN_PRIMARY, LABEL, MUTED } from './styles';
 
 const BIO_LENGTHS = ['short', 'long'] as const;
 
-export default function PressKit({ onBook }: { onBook: () => void }) {
+export default function PressKit({
+  onBook,
+  setup,
+  onSetupChange,
+}: {
+  onBook: () => void;
+  setup: RiderSetupId;
+  onSetupChange: (id: RiderSetupId) => void;
+}) {
   const { t } = useLanguage();
   const [length, setLength] = useState<(typeof BIO_LENGTHS)[number]>('short');
 
@@ -56,20 +65,22 @@ export default function PressKit({ onBook }: { onBook: () => void }) {
           ))}
         </div>
 
-        <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <dl className="flex flex-wrap gap-x-10 gap-y-4">
-            {facts.map((fact) => (
-              <div key={fact.label}>
-                <dt className={LABEL}>{fact.label}</dt>
-                <dd className="mt-1 text-sm font-semibold tabular-nums">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <button type="button" onClick={onBook} className={BTN_PRIMARY}>
-            <CalendarPlus className="h-4 w-4" aria-hidden />
-            {t.epk.bookingCta}
-          </button>
-        </div>
+        <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt className={LABEL}>{fact.label}</dt>
+              <dd className="mt-1 text-sm font-semibold tabular-nums">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </GlassCard>
+
+      <GlassCard className="mt-6 p-6 sm:p-8">
+        <RiderSelector value={setup} onChange={onSetupChange} />
+        <button type="button" onClick={onBook} className={cn(BTN_PRIMARY, 'mt-6')}>
+          <CalendarPlus className="h-4 w-4" aria-hidden />
+          {t.epk.booking.send}
+        </button>
       </GlassCard>
 
       <h4 className="mb-3 mt-10 font-semibold">{t.epk.assetsTitle}</h4>
@@ -89,7 +100,7 @@ export default function PressKit({ onBook }: { onBook: () => void }) {
                   alt=""
                   wrapperClassName={cn(
                     'aspect-square w-full',
-                    asset.tile === 'light' && 'bg-white dark:bg-white',
+                    asset.tile === 'light' && 'bg-white dark:bg-white dark:[&>div]:text-zinc-600',
                     asset.tile === 'dark' && 'bg-zinc-950 dark:bg-zinc-950'
                   )}
                   className={cn('h-full w-full', asset.tile ? 'object-contain p-8' : 'object-cover object-top')}

@@ -2,23 +2,35 @@
 
 import { Mail } from 'lucide-react';
 import { DJ_GEAR, SITE } from '@/lib/data';
-import { RIDER } from '@/lib/epk';
+import { RIDER_SETUPS, type RiderSetupId } from '@/lib/epk';
 import { useLanguage } from '@/app/providers';
 import { cn } from '@/lib/utils';
 import Modal from '../ui/Modal';
+import RiderSelector from './RiderSelector';
 import { BTN_PRIMARY, LABEL, MUTED } from './styles';
 
 // Booking + technical rider. Like the contact form, it sends nothing itself:
 // the button opens the visitor's mail app with the questions already laid out.
-export default function BookingModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function BookingModal({
+  open,
+  onClose,
+  setup,
+  onSetupChange,
+}: {
+  open: boolean;
+  onClose: () => void;
+  setup: RiderSetupId;
+  onSetupChange: (id: RiderSetupId) => void;
+}) {
   const { t } = useLanguage();
-  const body = t.epk.booking.emailFields.map((field) => `${field}: `).join('\n');
+  const chosen = RIDER_SETUPS.find((option) => option.id === setup) ?? RIDER_SETUPS[0];
+  const status = chosen.preferred ? t.epk.rider.preferred : t.epk.rider.accepted;
+  // mailto bodies use CRLF line breaks (RFC 6068).
+  const body = [
+    `${t.epk.booking.emailSetup}: ${chosen.name} (${status})`,
+    ...t.epk.booking.emailFields.map((field) => `${field}: `),
+  ].join('\r\n');
   const mailto = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(t.epk.booking.emailSubject)}&body=${encodeURIComponent(body)}`;
-
-  const rider = [
-    { label: t.epk.booking.players, value: RIDER.players },
-    { label: t.epk.booking.mixer, value: RIDER.mixer },
-  ];
 
   return (
     <Modal
@@ -26,17 +38,9 @@ export default function BookingModal({ open, onClose }: { open: boolean; onClose
       onClose={onClose}
       title={t.epk.booking.title}
       description={t.epk.booking.body}
-      className="max-w-lg bg-white/95 dark:bg-zinc-900/95"
+      className="max-w-xl bg-white/95 dark:bg-zinc-900/95"
     >
-      <h3 className="mt-6 text-sm font-semibold">{t.epk.booking.riderTitle}</h3>
-      <dl className="mt-3 divide-y divide-black/10 text-sm dark:divide-white/10">
-        {rider.map((row) => (
-          <div key={row.label} className="flex justify-between gap-4 py-2.5">
-            <dt className={MUTED}>{row.label}</dt>
-            <dd className="text-right font-semibold">{row.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <RiderSelector value={setup} onChange={onSetupChange} className="mt-6" />
 
       <p className={cn('mt-4', LABEL)}>{t.epk.booking.experience}</p>
       <ul className={cn('mt-2 list-disc space-y-1 pl-5 text-sm', MUTED)}>

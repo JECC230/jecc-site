@@ -47,6 +47,8 @@ y la línea de `public/llms.txt`.
 
 ### EPK
 
+- [x] Opciones de cabina: 3 CDJ + mixer (preferida); XDJ-AZ, XDJ-XZ, XDJ-RX3 y XDJ-RX2 (aceptadas).
+- [ ] Flyers de los 4 eventos pasados (`flyerImage`): `public/assets/gigs/<venue>-<año>-<mes>-flyer.webp`.
 - [ ] Rider completo: modelos de CDJ y mixer, monitoreo, hospitality y viáticos.
 - [ ] Retrato en alta resolución (el de MavelPoint mide 512 × 512).
 - [ ] Logo en vector (SVG o PDF).

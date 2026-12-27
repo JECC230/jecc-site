@@ -6,7 +6,11 @@
 // instead of shipping: see the types below.
 //
 // HOW TO ADD A PAST EVENT
-//   1. Drop the cover in public/assets/gigs/ (~900px wide, .webp or .jpg).
+//   1. Drop the images in public/assets/gigs/, named after venue and month:
+//        venue-2027-01.webp         cover, ~900px wide
+//        venue-2027-01-flyer.webp   official flyer, ~1200px tall
+//        venue-2027-01-02.webp      more gallery photos (-03, -04...), ~1200px
+//      Strip photo metadata first: phone photos can carry GPS coordinates.
 //   2. Copy an entry of PAST_EVENTS and edit it. Order doesn't matter: the page
 //      sorts by date.
 //   No cover yet? Use coverImage: '' and the card shows a branded fallback.
@@ -27,7 +31,12 @@ export type PastEvent = {
   date: IsoDate;
   venue: string;
   city: string;
+  // Fallback for the card when there is no flyer.
   coverImage: ImageSrc | '';
+  // Official flyer. Shown whole (never cropped) in place of the cover.
+  flyerImage?: ImageSrc | '';
+  // Photos from that night. When set, the card opens them in a modal.
+  gallery?: { src: ImageSrc; alt: string }[];
   // Short clip, aftermovie or photo post from the night.
   recapUrl?: HttpsUrl;
   // Full recording of the set.
@@ -90,6 +99,11 @@ export const PAST_EVENTS: PastEvent[] = [
     venue: 'Panorama Azotea',
     city: 'Chihuahua, MX',
     coverImage: '/assets/gigs/panorama-azotea-2026-11.webp',
+    gallery: [
+      { src: '/assets/gigs/panorama-azotea-2026-11.webp', alt: 'Le Prof and JECC mixing B2B under red lights' },
+      { src: '/assets/gigs/panorama-azotea-2026-11-02.webp', alt: 'Le Prof and JECC in the rooftop booth at dusk' },
+      { src: '/assets/gigs/panorama-azotea-2026-11-03.webp', alt: 'JECC mixing in the rooftop booth' },
+    ],
     recapUrl: 'https://www.youtube.com/shorts/6i_buNnrZAM',
     genres: ['House'],
   },
@@ -100,6 +114,11 @@ export const PAST_EVENTS: PastEvent[] = [
     venue: 'Epicentro Foro',
     city: 'Chihuahua, MX',
     coverImage: '/assets/gigs/epicentro-foro-2026-09.webp',
+    gallery: [
+      { src: '/assets/gigs/epicentro-foro-2026-09.webp', alt: 'JECC behind the decks at Open Decks' },
+      { src: '/assets/gigs/epicentro-foro-2026-09-02.webp', alt: 'JECC mixing, side view of the booth' },
+      { src: '/assets/gigs/epicentro-foro-2026-09-03.webp', alt: 'Close-up of a hand on the mixer in the booth' },
+    ],
     recapUrl: 'https://www.youtube.com/shorts/wzY-Nf4brDg',
     genres: ['Tech House', 'Bass House'],
   },
@@ -111,6 +130,10 @@ export const PAST_EVENTS: PastEvent[] = [
     venue: 'Local 8 Speakeasy',
     city: 'Chihuahua, MX',
     coverImage: '/assets/gigs/local-8-2025-10.webp',
+    gallery: [
+      { src: '/assets/gigs/local-8-2025-10.webp', alt: 'JECC mixing at the bar, surrounded by candles' },
+      { src: '/assets/gigs/local-8-2025-10-02.webp', alt: 'JECC in the booth above rows of candles' },
+    ],
     recapUrl: 'https://www.youtube.com/shorts/ivw6zWdqI8s',
   },
   {
@@ -120,6 +143,10 @@ export const PAST_EVENTS: PastEvent[] = [
     venue: 'Hard Rock Hotel Riviera Maya',
     city: 'Riviera Maya, MX',
     coverImage: '/assets/gigs/hard-rock-riviera-maya-2025-09.webp',
+    gallery: [
+      { src: '/assets/gigs/hard-rock-riviera-maya-2025-09.webp', alt: 'JECC mixing next to the pool' },
+      { src: '/assets/gigs/hard-rock-riviera-maya-2025-09-02.webp', alt: 'JECC in the booth, facing the pool' },
+    ],
     recapUrl: 'https://www.youtube.com/shorts/MBd23usq8M8',
     genres: ['House'],
   },
