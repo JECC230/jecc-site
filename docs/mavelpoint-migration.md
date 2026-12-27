@@ -60,11 +60,85 @@ y la línea de `public/llms.txt`.
 - [ ] Retrato en alta resolución (el de MavelPoint mide 512 × 512).
 - [ ] Logo en vector (SVG o PDF).
 - [ ] Crédito de fotografía y permiso de uso en prensa.
-- [ ] Clips limpios (B-roll sin texto): subirlos a Drive o similar y agregar el enlace en `PRESS_ASSETS` (`lib/epk.ts`), con el ejemplo que está ahí. Mientras tanto, el kit ofrece pedirlos por correo.
+- [ ] Clips limpios (B-roll sin texto): los 7 de la carpeta local `videos/` están revisados, falta subirlos a Drive y pegar los enlaces. Ver [Clips limpios](#clips-limpios).
 - [x] Catálogo completo (23 lanzamientos) con portada local y enlaces verificados.
 - [ ] Spotify de FAIRLADY, 80's Disco y SYNC: sin enlace verificado, el modal no muestra ese botón.
 - [ ] HyperFollow de Gold Song, Step It Up, Stand With You y Lucky Red: tienen Spotify y Apple Music.
 - [ ] SoundCloud: MavelPoint enlaza `soundcloud.com/z9CCVRamh0C5YiuzIG` y el sitio `soundcloud.com/user-249930961`. ¿Cuál es el oficial?
+
+### Clips limpios
+
+Revisados el 27 de diciembre de 2026. Suman 441 MB y todos son verticales. En los fotogramas revisados no hay textos ni subtítulos encima, solo letreros propios del lugar. `videos/` está en `.gitignore`: el archivo más grande pasa el límite de 100 MB por archivo de GitHub.
+
+| Archivo | Duración | Resolución | Peso | Evento | GPS | Enlace |
+|---|---|---|---|---|---|---|
+| `epic centro n.MOV` | 1:31 | 1080 × 1920 | 121 MB | Open Decks, 2026-09-10 | Sí | pendiente |
+| `epic centro.mov` | 0:28 | 2160 × 3840 | 78 MB | Open Decks, 2026-09-10 | No | pendiente |
+| `hard rock n.MOV` | 0:24 | 2160 × 3840 | 78 MB | Heaven Pool Party, 2025-09-13 | Sí | pendiente |
+| `hard rock.MOV` | 0:20 | 1080 × 1920 | 60 MB | Heaven Pool Party, 2025-09-13 | No | pendiente |
+| `local 8 primera vez.MP4` | 1:37 | 720 × 1280 | 38 MB | After Classes, 2025-10-09 | No | pendiente |
+| `panorama azotea.MP4` | 2:39 | 720 × 1280 | 62 MB | Le Prof B2B JECC, 2026-11-15 | No | pendiente |
+| `panorama la azotea.mov` | 0:09 | 720 × 1280 | 4 MB | Le Prof B2B JECC, 2026-11-15 | No | pendiente |
+
+Los marcados con GPS llevan en sus metadatos la ubicación exacta y el modelo del teléfono. Para quitarlos sin recomprimir:
+
+```bash
+ffmpeg -i "entrada.MOV" -map 0:v:0 -map 0:a:0 -c copy -map_metadata -1 "salida.mov"
+```
+
+Al tener los enlaces (Drive con acceso para cualquiera que tenga el enlace, o YouTube no listado), pegar en `PRESS_ASSETS` (`lib/epk.ts`) solo las entradas que ya lo tengan. Con la primera, la tarjeta de clips reemplaza al aviso de "Solicitar clips".
+
+```ts
+  {
+    id: 'broll-epicentro-front',
+    category: 'broll',
+    label: { en: 'Epicentro Foro, booth front', es: 'Epicentro Foro, cabina de frente' },
+    spec: 'MOV · 1:31 · 1080 × 1920',
+    externalUrl: 'https://PEGAR-ENLACE',
+  },
+  {
+    id: 'broll-epicentro-side',
+    category: 'broll',
+    label: { en: 'Epicentro Foro, side view', es: 'Epicentro Foro, vista lateral' },
+    spec: 'MOV · 0:28 · 2160 × 3840',
+    externalUrl: 'https://PEGAR-ENLACE',
+  },
+  {
+    id: 'broll-hard-rock-booth',
+    category: 'broll',
+    label: { en: 'Hard Rock Riviera Maya, booth and pool', es: 'Hard Rock Riviera Maya, cabina y alberca' },
+    spec: 'MOV · 0:24 · 2160 × 3840',
+    externalUrl: 'https://PEGAR-ENLACE',
+  },
+  {
+    id: 'broll-hard-rock-pool',
+    category: 'broll',
+    label: { en: 'Hard Rock Riviera Maya, from the pool', es: 'Hard Rock Riviera Maya, desde la alberca' },
+    spec: 'MOV · 0:20 · 1080 × 1920',
+    externalUrl: 'https://PEGAR-ENLACE',
+  },
+  {
+    id: 'broll-local-8',
+    category: 'broll',
+    label: { en: 'Local 8, in the booth', es: 'Local 8, en cabina' },
+    spec: 'MP4 · 1:37 · 720 × 1280',
+    externalUrl: 'https://PEGAR-ENLACE',
+  },
+  {
+    id: 'broll-panorama-night',
+    category: 'broll',
+    label: { en: 'Panorama Azotea, night', es: 'Panorama Azotea, noche' },
+    spec: 'MP4 · 2:39 · 720 × 1280',
+    externalUrl: 'https://PEGAR-ENLACE',
+  },
+  {
+    id: 'broll-panorama-sunset',
+    category: 'broll',
+    label: { en: 'Panorama Azotea, late afternoon', es: 'Panorama Azotea, tarde' },
+    spec: 'MOV · 0:09 · 720 × 1280',
+    externalUrl: 'https://PEGAR-ENLACE',
+  },
+```
 
 ### Fuera del repo
 

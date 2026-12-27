@@ -12,3 +12,6 @@ next-env.d.ts
 
 # Original flyers: only the optimised copies in public/assets/gigs/ are published.
 /Flyers/
+
+# Raw press clips: too heavy for the repo, linked through externalUrl in lib/epk.ts.
+/videos/
