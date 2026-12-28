@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { TECH_STACK } from '@/lib/data';
 import { useLanguage } from '@/app/providers';
 import SectionHeading from './ui/SectionHeading';
-import { ProjectGrid } from './ProjectsSection';
+import ProjectGrid from './ProjectGrid';
 import Badge from './ui/Badge';
 
 export default function TechSection() {

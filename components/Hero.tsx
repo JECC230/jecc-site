@@ -83,10 +83,10 @@ export default function Hero() {
         </motion.p>
 
         <motion.div {...rise(0.32)} className="mt-10 flex flex-wrap items-center gap-3">
-          <button type="button" onClick={() => scrollTo('projects')} className="btn-shimmer">
+          <Link href="/tech" className="btn-shimmer">
             {t.hero.ctaProjects}
             <ArrowRight className="h-4 w-4" />
-          </button>
+          </Link>
           <Link
             href="/contact"
             className="inline-flex items-center gap-2 rounded-full border border-black/5 bg-black/5 px-6 py-3 text-sm font-semibold backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"

@@ -3,12 +3,10 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PROJECTS } from '@/lib/data';
-import { useLanguage } from '@/app/providers';
-import SectionHeading from './ui/SectionHeading';
 import ProjectCard from './ProjectCard';
 import ProModal from './ProModal';
 
-export function ProjectGrid() {
+export default function ProjectGrid() {
   // `teaser` outlives `open` so the modal keeps its copy during the exit animation.
   const [teaser, setTeaser] = useState({ feature: '', product: '' });
   const [open, setOpen] = useState(false);
@@ -37,16 +35,5 @@ export function ProjectGrid() {
       </div>
       <ProModal open={open} feature={teaser.feature} product={teaser.product} onClose={() => setOpen(false)} />
     </>
-  );
-}
-
-export default function ProjectsSection() {
-  const { t } = useLanguage();
-
-  return (
-    <section id="projects" className="section-shell">
-      <SectionHeading kicker={t.projectsHub.kicker} title={t.projectsHub.title} intro={t.projectsHub.intro} />
-      <ProjectGrid />
-    </section>
   );
 }

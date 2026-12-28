@@ -10,13 +10,14 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 
 const OUTPUT = path.join(__dirname, '..', 'lib', 'latest-content.json');
-// Both of JECC's channels; every video is tagged with the side it came from.
+// JECC's three channels; every video is tagged with the side it came from.
 // (@jecc23 is the main channel, not the auto-generated "Jecc - Topic" one.)
 // Each channel gets a fixed quota: the music channel uploads far more often,
-// so a plain newest-first cut would push the car channel off the page.
+// so a plain newest-first cut would push the others off the page.
 const YOUTUBE_CHANNELS = [
   { id: 'UCxTfstFlt1ngDzGIXHsf_uw', category: 'music', take: 4 }, // @jecc23
   { id: 'UCLIfsm2L1TnGnuyk4UxzT_w', category: 'auto', take: 2 }, // @jecc_23
+  { id: 'UC8F4BHddnyxxVTX6kYK5SAg', category: 'sneakers', take: 4 }, // @vitecours2454
 ];
 
 const byNewest = (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
@@ -115,6 +116,21 @@ async function fetchYouTube(previous = []) {
   return perChannel.flat().sort(byNewest);
 }
 
+// Whether a video that a channel listing left out is still public. YouTube
+// sometimes skips a few while paging, so only drop one when it says so: private
+// or deleted (oEmbed), or unlisted (the video's page). No answer means keep it.
+async function isStillPublic(id) {
+  try {
+    const video = encodeURIComponent(`https://www.youtube.com/watch?v=${id}`);
+    const { status } = await fetch(`https://www.youtube.com/oembed?format=json&url=${video}`);
+    if ([400, 401, 403, 404].includes(status)) return false;
+    const html = await (await fetch(`https://www.youtube.com/watch?v=${id}`)).text();
+    return !html.includes('"isUnlisted":true');
+  } catch {
+    return true;
+  }
+}
+
 // Public YouTube playlists. The RSS feeds stop at 15 videos, so these read the
 // playlist's own page, 100 at a time. That page has no dates: they come from the
 // previous run, then the RSS feed, then the video's own page.
@@ -193,7 +209,9 @@ const nextPageToken = (data) => {
 // has no recording dates, so `recordings` reads each new video's page instead.
 // Known videos are not read again: to pick up a date added to a description
 // later, delete that video from latest-content.json and run this script.
-async function fetchPlaylist(playlistId, previous, { channel = YOUTUBE_CHANNELS[0], recordings = false } = {}) {
+// `wholeChannel` is for lists YouTube keeps itself, where a missing video is
+// more likely a glitch than someone taking it out.
+async function fetchPlaylist(playlistId, previous, { channel = YOUTUBE_CHANNELS[0], recordings = false, wholeChannel = false } = {}) {
   const res = await fetch(`https://www.youtube.com/playlist?list=${playlistId}&hl=es`);
   if (!res.ok) throw new Error(`playlist responded ${res.status}`);
   const html = await res.text();
@@ -258,13 +276,21 @@ async function fetchPlaylist(playlistId, previous, { channel = YOUTUBE_CHANNELS[
 
   const videos = [...listed].filter(([id]) => dates.has(id)).map(([id, video]) => ({ id, ...video, ...dates.get(id) }));
   // A token left over means the list was cut short: keep the videos already known.
-  if (token) videos.push(...previous.filter((video) => !listed.has(video.id)));
+  const absent = previous.filter((video) => !listed.has(video.id));
+  if (token) videos.push(...absent);
+  else if (wholeChannel) {
+    for (let i = 0; i < absent.length; i += 5) {
+      const batch = absent.slice(i, i + 5);
+      const keep = await Promise.all(batch.map(({ id }) => isStillPublic(id)));
+      videos.push(...batch.filter((_, n) => keep[n]));
+    }
+  }
   return videos.sort((a, b) => byNewest(a, b) || a.id.localeCompare(b.id));
 }
 
 // Every Short on the DJ channel: YouTube keeps them in a playlist with the
 // channel's id, with UUSH instead of UC.
-const fetchDjShorts = (previous = []) => fetchPlaylist(YOUTUBE_CHANNELS[0].id.replace(/^UC/, 'UUSH'), previous);
+const fetchDjShorts = (previous = []) => fetchPlaylist(YOUTUBE_CHANNELS[0].id.replace(/^UC/, 'UUSH'), previous, { wholeChannel: true });
 
 // Long sets, tagged by the playlist they sit in. To move a set between "Live
 // Set" and "Studio Set" on the site, move it between the playlists on YouTube.
@@ -296,7 +322,7 @@ async function fetchDjSets(previous = []) {
 async function fetchAutoVideos(previous = []) {
   const channel = YOUTUBE_CHANNELS[1];
   const playlist = (prefix) => channel.id.replace(/^UC/, prefix);
-  const uploads = await fetchPlaylist(playlist('UU'), previous, { channel });
+  const uploads = await fetchPlaylist(playlist('UU'), previous, { channel, wholeChannel: true });
 
   const kinds = new Map(previous.map((video) => [video.id, video.kind]));
   try {
@@ -318,6 +344,32 @@ async function fetchInstagram() {
 
 async function fetchTikTok() {
   return [];
+}
+
+// The hub's feed is the first thing YouTube refuses to GitHub (503). The full
+// lists come from another page, so top it up with anything newer they found.
+function topUpFeed({ youtube, djShorts, djSets, autoVideos }) {
+  const full = {
+    music: [...djSets.map((video) => ({ ...video, kind: 'video' })), ...djShorts.map((video) => ({ ...video, kind: 'short' }))],
+    auto: autoVideos,
+  };
+  return YOUTUBE_CHANNELS.flatMap(({ category, take }) => {
+    const shown = youtube.filter((video) => video.category === category);
+    const newest = Math.max(0, ...shown.map((video) => Date.parse(video.publishedAt)));
+    const known = new Set(shown.map((video) => video.id));
+    const added = (full[category] ?? [])
+      .filter((video) => !known.has(video.id) && Date.parse(video.publishedAt) > newest)
+      .map(({ id, title, kind, publishedAt }) => ({
+        id,
+        title,
+        url: kind === 'short' ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`,
+        category,
+        kind,
+        thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+        publishedAt,
+      }));
+    return [...shown, ...added].sort(byNewest).slice(0, take);
+  }).sort(byNewest);
 }
 
 const SOURCES = {
@@ -350,6 +402,8 @@ async function main() {
       next[name] = current?.[name] ?? [];
     }
   }
+
+  next.youtube = topUpFeed(next);
 
   const changed = Object.keys(SOURCES).some(
     (name) => JSON.stringify(next[name]) !== JSON.stringify(current?.[name] ?? null)

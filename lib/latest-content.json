@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T05:51:20.546Z",
+  "updatedAt": "2026-12-28T19:06:50.011Z",
   "youtube": [
     {
       "id": "GKfpkUTynGI",
@@ -54,6 +54,42 @@
       "kind": "video",
       "thumbnail": "https://i3.ytimg.com/vi/zzbE4R2hu3o/hqdefault.jpg",
       "publishedAt": "2026-10-23T17:50:51+00:00"
+    },
+    {
+      "id": "KHP0mOSJwtI",
+      "title": "¿Por qué amo estos sneakers? La verdad detrás de mi colección | Vite Cours",
+      "url": "https://www.youtube.com/watch?v=KHP0mOSJwtI",
+      "category": "sneakers",
+      "kind": "video",
+      "thumbnail": "https://i4.ytimg.com/vi/KHP0mOSJwtI/hqdefault.jpg",
+      "publishedAt": "2024-09-20T06:00:23+00:00"
+    },
+    {
+      "id": "Mzoat11dxEA",
+      "title": "Un par vegano!!",
+      "url": "https://www.youtube.com/watch?v=Mzoat11dxEA",
+      "category": "sneakers",
+      "kind": "video",
+      "thumbnail": "https://i2.ytimg.com/vi/Mzoat11dxEA/hqdefault.jpg",
+      "publishedAt": "2021-01-18T18:44:51+00:00"
+    },
+    {
+      "id": "doZPDiEYH5k",
+      "title": "El primer Jordan 1 del año (2021)",
+      "url": "https://www.youtube.com/watch?v=doZPDiEYH5k",
+      "category": "sneakers",
+      "kind": "video",
+      "thumbnail": "https://i1.ytimg.com/vi/doZPDiEYH5k/hqdefault.jpg",
+      "publishedAt": "2021-01-14T02:08:28+00:00"
+    },
+    {
+      "id": "eCbCGIVkBLU",
+      "title": "Los más importante en los sneakers",
+      "url": "https://www.youtube.com/watch?v=eCbCGIVkBLU",
+      "category": "sneakers",
+      "kind": "video",
+      "thumbnail": "https://i2.ytimg.com/vi/eCbCGIVkBLU/hqdefault.jpg",
+      "publishedAt": "2020-12-16T00:26:35+00:00"
     }
   ],
   "djShorts": [
@@ -3603,6 +3639,15 @@
       "kind": "short"
     },
     {
+      "id": "auapSFhJ_90",
+      "title": "vean este | JECC",
+      "tags": [
+        "350z"
+      ],
+      "publishedAt": "2023-11-18T15:07:30.000Z",
+      "kind": "short"
+    },
+    {
       "id": "qfMNOYn0-5A",
       "title": "Pocos entenderán esto | JECC",
       "tags": [
@@ -3854,6 +3899,15 @@
         "350z"
       ],
       "publishedAt": "2023-10-21T17:25:44.000Z",
+      "kind": "short"
+    },
+    {
+      "id": "kjIUT_YUytI",
+      "title": "Cambiando el motor del vidrio del 350Z | JECC",
+      "tags": [
+        "350z"
+      ],
+      "publishedAt": "2023-10-20T14:27:40.000Z",
       "kind": "short"
     },
     {

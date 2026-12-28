@@ -12,7 +12,7 @@ export type Video = {
   id: string;
   title: string;
   url: string;
-  category: 'music' | 'auto';
+  category: 'music' | 'auto' | 'sneakers';
   kind: 'video' | 'short';
   // Long DJ sets only: played for a crowd, or recorded in the studio.
   set?: 'live' | 'studio';
@@ -22,14 +22,22 @@ export type Video = {
   tracklist?: TracklistEntry[];
 };
 
-export const LATEST_VIDEOS: Video[] = latest.youtube.map(({ id, title, url, category, kind, publishedAt }) => ({
+const CATEGORIES = ['music', 'auto', 'sneakers'] as const;
+
+const FEED: Video[] = latest.youtube.map(({ id, title, url, category, kind, publishedAt }) => ({
   id,
   title,
   url,
-  category: category === 'auto' ? 'auto' : 'music',
+  category: CATEGORIES.find((known) => known === category) ?? 'music',
   kind: kind === 'short' ? 'short' : 'video',
   publishedAt,
 }));
+
+// In turns: the newest video of each channel, then the second of each, and so
+// on. By date alone the sneaker channel, which uploads least, would never make
+// the first rows.
+const turn = (video: Video) => FEED.filter((other) => other.category === video.category).indexOf(video);
+export const LATEST_VIDEOS: Video[] = [...FEED].sort((a, b) => turn(a) - turn(b) || Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
 const FEATURED_SETS: Video[] = LIVE_SETS.map((set) => ({
   id: set.youtubeId,
