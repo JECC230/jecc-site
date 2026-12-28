@@ -284,6 +284,7 @@ const en = {
     sending: 'Opening your email client...',
     sent: 'Ready — check your email app to send it.',
     socialsTitle: 'Find me elsewhere',
+    socialGroups: { dj: 'DJ', car: 'Cars', sneakers: 'Sneakers & Fashion', general: 'General' },
     charsLeft: 'characters left',
   },
   footer: {
@@ -291,7 +292,11 @@ const en = {
   },
   themeToggle: { light: 'Light mode', dark: 'Dark mode' },
   langToggle: { label: 'Language' },
-  dock: { open: 'Show social links', close: 'Hide social links' },
+  dock: {
+    open: 'Show social links',
+    close: 'Hide social links',
+    groups: { hero: 'JECC', tech: 'Code', dj: 'DJ', car: 'Cars', media: 'Vite Cours', contact: 'Contact' },
+  },
   latest: {
     kicker: 'Latest',
     title: 'Fresh from the channels',
@@ -674,6 +679,7 @@ const es: typeof en = {
     sending: 'Abriendo tu cliente de correo...',
     sent: 'Listo — revisa tu app de correo para enviarlo.',
     socialsTitle: 'Encuéntrame en otras redes',
+    socialGroups: { dj: 'DJ', car: 'Carros', sneakers: 'Sneakers & Moda', general: 'General' },
     charsLeft: 'caracteres restantes',
   },
   footer: {
@@ -681,7 +687,11 @@ const es: typeof en = {
   },
   themeToggle: { light: 'Modo claro', dark: 'Modo oscuro' },
   langToggle: { label: 'Idioma' },
-  dock: { open: 'Mostrar redes sociales', close: 'Ocultar redes sociales' },
+  dock: {
+    open: 'Mostrar redes sociales',
+    close: 'Ocultar redes sociales',
+    groups: { hero: 'JECC', tech: 'Código', dj: 'DJ', car: 'Carros', media: 'Vite Cours', contact: 'Contacto' },
+  },
   latest: {
     kicker: 'Lo último',
     title: 'Recién salido de los canales',

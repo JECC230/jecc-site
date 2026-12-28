@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react';
 import { Home, Code2, Disc3, Car, Camera, Mail, Github, Instagram, Youtube, Facebook, Link2 } from 'lucide-react';
 import { OFFICIAL_LINKS, SOCIAL_PROFILES } from './links';
 import { TikTokIcon, SpotifyIcon, AppleMusicIcon, SoundCloudIcon } from '@/components/ui/icons';
@@ -27,25 +28,57 @@ export const NAV_ITEMS = [
 ] as const;
 
 // ---------------------------------------------------------------------------
-// Social links — verified real profiles (see lib/links.ts)
+// Social links — verified real profiles (see lib/links.ts), by facet
 // ---------------------------------------------------------------------------
-// Curated set for the floating dock (kept short so it doesn't overflow on mobile).
-export const DOCK_LINKS = [
-  { label: 'Instagram', href: SOCIAL_PROFILES.instagram, icon: Instagram },
-  { label: 'YouTube', href: SOCIAL_PROFILES.youtube, icon: Youtube },
-  { label: 'TikTok', href: SOCIAL_PROFILES.tiktok, icon: TikTokIcon },
-  { label: 'Spotify', href: SOCIAL_PROFILES.spotify, icon: SpotifyIcon },
-  { label: 'SoundCloud', href: SOCIAL_PROFILES.soundcloud, icon: SoundCloudIcon },
-  { label: 'GitHub', href: SOCIAL_PROFILES.github, icon: Github },
-];
+export type SocialLink = { platform: string; handle: string; href: string; icon: ComponentType<{ className?: string }> };
 
-// Full set for the Contact page.
-export const SOCIAL_LINKS = [
-  ...DOCK_LINKS,
-  { label: 'Apple Music', href: SOCIAL_PROFILES.appleMusic, icon: AppleMusicIcon },
-  { label: 'Facebook', href: SOCIAL_PROFILES.facebook, icon: Facebook },
-  { label: 'Linktree', href: OFFICIAL_LINKS.linktree, icon: Link2 },
-];
+const instagram = (handle: string, href: string): SocialLink => ({ platform: 'Instagram', handle, href, icon: Instagram });
+const youtube = (handle: string, href: string): SocialLink => ({ platform: 'YouTube', handle, href, icon: Youtube });
+const tiktok = (handle: string, href: string): SocialLink => ({ platform: 'TikTok', handle, href, icon: TikTokIcon });
+
+const DJ = {
+  instagram: instagram('@jecc23', SOCIAL_PROFILES.instagram),
+  tiktok: tiktok('@jecc__23', SOCIAL_PROFILES.tiktok),
+  youtube: youtube('@jecc23', SOCIAL_PROFILES.youtube),
+  spotify: { platform: 'Spotify', handle: 'JECC', href: SOCIAL_PROFILES.spotify, icon: SpotifyIcon },
+  appleMusic: { platform: 'Apple Music', handle: 'JECC', href: SOCIAL_PROFILES.appleMusic, icon: AppleMusicIcon },
+  soundcloud: { platform: 'SoundCloud', handle: 'JECC', href: SOCIAL_PROFILES.soundcloud, icon: SoundCloudIcon },
+} satisfies Record<string, SocialLink>;
+
+const GENERAL = {
+  github: { platform: 'GitHub', handle: 'JECC230', href: SOCIAL_PROFILES.github, icon: Github },
+  facebook: { platform: 'Facebook', handle: 'DJJECC', href: SOCIAL_PROFILES.facebook, icon: Facebook },
+  linktree: { platform: 'Linktree', handle: 'JECC_23', href: OFFICIAL_LINKS.linktree, icon: Link2 },
+} satisfies Record<string, SocialLink>;
+
+const EMAIL: SocialLink = { platform: 'Email', handle: SITE.contactEmail, href: `mailto:${SITE.contactEmail}`, icon: Mail };
+
+// Every account, for the Contact page. Titles live in i18n contact.socialGroups.
+export const SOCIAL_GROUPS = {
+  dj: Object.values(DJ),
+  car: [
+    instagram('@___jecc___', SOCIAL_PROFILES.instagramCars),
+    tiktok('@jecc23', SOCIAL_PROFILES.tiktokCars),
+    youtube('@JECC_23', SOCIAL_PROFILES.youtubeCars),
+  ],
+  sneakers: [
+    instagram('@vite_cours', SOCIAL_PROFILES.instagramSneakers),
+    youtube('@vitecours2454', SOCIAL_PROFILES.youtubeSneakers),
+  ],
+  general: Object.values(GENERAL),
+} satisfies Record<string, SocialLink[]>;
+
+// What the floating dock offers on each page, by NAV_ITEMS id. Six at most, so
+// it fits on a phone, and never the same platform twice: the icons are all it
+// shows. Pages without their own set use the hub's.
+export const DOCK_LINKS: Record<(typeof NAV_ITEMS)[number]['id'], SocialLink[]> = {
+  hero: [DJ.instagram, DJ.youtube, DJ.tiktok, DJ.spotify, GENERAL.github, GENERAL.linktree],
+  tech: [GENERAL.github, EMAIL],
+  dj: SOCIAL_GROUPS.dj,
+  car: SOCIAL_GROUPS.car,
+  media: SOCIAL_GROUPS.sneakers,
+  contact: [EMAIL, GENERAL.github, GENERAL.facebook, GENERAL.linktree],
+};
 
 // ---------------------------------------------------------------------------
 // B. Software Engineer & Tech Profile

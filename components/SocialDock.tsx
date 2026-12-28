@@ -1,15 +1,24 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { DOCK_LINKS } from '@/lib/data';
+import { DOCK_LINKS, NAV_ITEMS } from '@/lib/data';
 import { useLanguage } from '@/app/providers';
 import { CloseIcon, OrbitIcon } from './ui/icons';
 
+// Floating button with the accounts that match the page: music on /dj/, the car
+// channels on /car/, and so on.
 export default function SocialDock() {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  const page = NAV_ITEMS.find((item) => item.id === pathname.split('/')[1])?.id ?? 'hero';
+
+  // It stays mounted across pages: close it, so the icons never swap in place.
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -17,7 +26,9 @@ export default function SocialDock() {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      buttonRef.current?.focus();
     };
     window.addEventListener('mousedown', onClick);
     window.addEventListener('keydown', onKey);
@@ -41,18 +52,19 @@ export default function SocialDock() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.9 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="glass-panel mb-3 flex items-center gap-1 rounded-full px-2 py-2"
+            className="glass-panel mb-3 flex items-center gap-1 rounded-full bg-white/90 px-2 py-2 dark:bg-zinc-900/90"
           >
-            {DOCK_LINKS.map((social, i) => {
+            <span className="pl-2 pr-1 text-xs font-semibold text-zinc-700 dark:text-zinc-200">{t.dock.groups[page]}</span>
+            {DOCK_LINKS[page].map((social, i) => {
               const Icon = social.icon;
               return (
                 <motion.a
-                  key={social.label}
+                  key={social.href}
                   href={social.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  aria-label={social.label}
-                  title={social.label}
+                  aria-label={`${social.platform}: ${social.handle}`}
+                  title={`${social.platform}: ${social.handle}`}
                   initial={{ opacity: 0, y: 8, scale: 0.8 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ delay: i * 0.04 }}
@@ -69,6 +81,7 @@ export default function SocialDock() {
       </AnimatePresence>
 
       <motion.button
+        ref={buttonRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
         whileTap={{ scale: 0.92 }}

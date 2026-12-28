@@ -3,14 +3,17 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Send } from 'lucide-react';
-import { SITE, SOCIAL_LINKS } from '@/lib/data';
+import { SITE, SOCIAL_GROUPS } from '@/lib/data';
 import { useLanguage } from '@/app/providers';
+import { cn } from '@/lib/utils';
 import SectionHeading from './ui/SectionHeading';
 import GlassCard from './ui/GlassCard';
 
 // Hard caps enforced by the browser (maxLength) and shown as live counters.
 const LIMITS = { name: 80, email: 120, message: 1000 } as const;
 type Field = keyof typeof LIMITS;
+
+const GROUPS = Object.keys(SOCIAL_GROUPS) as (keyof typeof SOCIAL_GROUPS)[];
 
 // Collapses control characters (incl. line breaks) so a pasted value can't
 // smuggle extra lines into the mailto subject.
@@ -65,7 +68,7 @@ export default function ContactSection() {
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
         <GlassCard className="p-6 lg:col-span-3">
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="flex h-full flex-col items-stretch gap-4">
             <div>
               <div className="mb-1.5 flex items-baseline justify-between gap-3">
                 <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
@@ -81,7 +84,7 @@ export default function ContactSection() {
                 type="text"
                 required
                 placeholder={t.contact.namePlaceholder}
-                className="w-full rounded-xl border border-black/5 bg-white/60 px-4 py-2.5 text-sm outline-none ring-red-glow/40 backdrop-blur-md transition-shadow placeholder:text-zinc-500 focus:ring-2 dark:border-white/10 dark:bg-white/5 dark:placeholder:text-zinc-500"
+                className="w-full rounded-xl border border-black/5 bg-white/60 px-4 py-2.5 text-sm outline-none ring-red-glow/40 backdrop-blur-md transition-shadow placeholder:text-zinc-500 focus:ring-2 dark:border-white/10 dark:bg-white/5 dark:placeholder:text-zinc-400"
               />
             </div>
             <div>
@@ -99,10 +102,10 @@ export default function ContactSection() {
                 type="email"
                 required
                 placeholder={t.contact.emailPlaceholder}
-                className="w-full rounded-xl border border-black/5 bg-white/60 px-4 py-2.5 text-sm outline-none ring-red-glow/40 backdrop-blur-md transition-shadow placeholder:text-zinc-500 focus:ring-2 dark:border-white/10 dark:bg-white/5 dark:placeholder:text-zinc-500"
+                className="w-full rounded-xl border border-black/5 bg-white/60 px-4 py-2.5 text-sm outline-none ring-red-glow/40 backdrop-blur-md transition-shadow placeholder:text-zinc-500 focus:ring-2 dark:border-white/10 dark:bg-white/5 dark:placeholder:text-zinc-400"
               />
             </div>
-            <div>
+            <div className="flex flex-1 flex-col">
               <div className="mb-1.5 flex items-baseline justify-between gap-3">
                 <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                   {t.contact.messageLabel}
@@ -117,12 +120,12 @@ export default function ContactSection() {
                 required
                 rows={5}
                 placeholder={t.contact.messagePlaceholder}
-                className="w-full resize-none rounded-xl border border-black/5 bg-white/60 px-4 py-2.5 text-sm outline-none ring-red-glow/40 backdrop-blur-md transition-shadow placeholder:text-zinc-500 focus:ring-2 dark:border-white/10 dark:bg-white/5 dark:placeholder:text-zinc-500"
+                className="w-full flex-1 resize-none rounded-xl border border-black/5 bg-white/60 px-4 py-2.5 text-sm outline-none ring-red-glow/40 backdrop-blur-md transition-shadow placeholder:text-zinc-500 focus:ring-2 dark:border-white/10 dark:bg-white/5 dark:placeholder:text-zinc-400"
               />
             </div>
             <button
               type="submit"
-              className="btn-shimmer"
+              className="btn-shimmer self-start"
             >
               <Send className="h-4 w-4" />
               {t.contact.send}
@@ -139,24 +142,38 @@ export default function ContactSection() {
           </form>
         </GlassCard>
 
-        <GlassCard className="p-6 lg:col-span-2">
-          <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">{t.contact.socialsTitle}</h3>
-          <div className="flex flex-col gap-3">
-            {SOCIAL_LINKS.map((social) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="flex items-center gap-3 rounded-xl px-2 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-black/5 hover:text-red-700 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-red-400"
-                >
-                  <Icon className="h-4 w-4" />
-                  {social.label}
-                </a>
-              );
-            })}
+        <GlassCard className="p-5 sm:p-6 lg:col-span-2">
+          <h3 className="mb-5 text-lg font-semibold">{t.contact.socialsTitle}</h3>
+          {/* The music accounts fill the first column, the rest stack in the second. */}
+          <div className="grid grid-cols-2 gap-x-2 gap-y-6">
+            {GROUPS.map((group) => (
+              <section key={group} aria-labelledby={`social-${group}`} className={cn('min-w-0', group === 'dj' ? 'row-span-3' : 'col-start-2')}>
+                <h4 id={`social-${group}`} className="mb-1 px-2 text-sm font-semibold text-red-700 dark:text-red-400">
+                  {t.contact.socialGroups[group]}
+                </h4>
+                <ul>
+                  {SOCIAL_GROUPS[group].map((social) => {
+                    const Icon = social.icon;
+                    return (
+                      <li key={social.href}>
+                        <a
+                          href={social.href}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="flex items-center gap-2.5 rounded-xl py-2 pl-2 transition-colors hover:bg-black/5 dark:hover:bg-white/5"
+                        >
+                          <Icon className="h-4 w-4 shrink-0 text-zinc-700 dark:text-zinc-200" />
+                          <span className="min-w-0">
+                            <span className="block text-sm font-medium leading-tight">{social.platform}</span>
+                            <span className="block text-xs [overflow-wrap:anywhere] text-zinc-600 dark:text-zinc-300">{social.handle}</span>
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
           </div>
         </GlassCard>
       </div>
