@@ -1,4 +1,5 @@
-// Builds the 1200x630 link-preview cards in public/assets/og/, one per route.
+// Builds the 1200x630 link-preview cards in public/assets/og/, one per route and
+// language (hub.jpg, hub-es.jpg).
 // Run it by hand after changing a photo or a line below, then commit the JPGs:
 //   node scripts/build-og.mjs
 // It needs a connection: the site's font (Geist) comes from Google Fonts.
@@ -27,12 +28,42 @@ const BG = '#09090b';
 const INK = { title: '#fafafa', kicker: '#f87171', body: '#d4d4d8' };
 
 const CARDS = [
-  { id: 'hub', kicker: 'Chihuahua, MX', title: 'JECC', body: 'Software Engineer, DJ & Producer, and Automotive Builder', photos: ['press/jecc-epicentro-foro.jpg', 'auto/350z-duo-front.webp'] },
-  { id: 'tech', kicker: 'JECC / Code', title: 'Software Engineer', body: 'Web, Android, data and automation projects', photos: ['projects/deckcue.webp', 'projects/codi.webp'] },
-  { id: 'dj', kicker: 'JECC / DJ & Producer', title: 'Press Kit & Booking', body: 'Tech House, House and Bass House from Chihuahua, MX', photos: ['press/jecc-epicentro-foro.jpg'] },
-  { id: 'car', kicker: 'JECC / Cars', title: 'The VQ Lab', body: 'Two Nissan 350Z builds: VQ35DE and VQ35HR', photos: ['auto/350z-duo-front.webp'] },
-  { id: 'media', kicker: 'JECC / Media', title: 'Visuals & Setup', body: 'Portraits, sneakers and studio gear', photos: ['press/broll-panorama-sunset.webp'] },
-  { id: 'contact', kicker: 'JECC / Contact', title: 'Get in touch', body: 'Bookings, software projects and collaborations', photos: ['press/jecc-portrait.jpg'] },
+  {
+    id: 'hub',
+    photos: ['press/jecc-epicentro-foro.jpg', 'auto/350z-duo-front.webp'],
+    en: { kicker: 'Chihuahua, MX', title: 'JECC', body: 'Software Engineer, DJ & Producer, and Automotive Builder' },
+    es: { kicker: 'Chihuahua, MX', title: 'JECC', body: 'Ingeniero de software, DJ y productor, y constructor automotriz' },
+  },
+  {
+    id: 'tech',
+    photos: ['projects/deckcue.webp', 'projects/codi.webp'],
+    en: { kicker: 'JECC / Code', title: 'Software Engineer', body: 'Web, Android, data and automation projects' },
+    es: { kicker: 'JECC / Código', title: 'Ingeniero de software', body: 'Proyectos web, Android, datos y automatización' },
+  },
+  {
+    id: 'dj',
+    photos: ['press/jecc-epicentro-foro.jpg'],
+    en: { kicker: 'JECC / DJ & Producer', title: 'Press Kit & Booking', body: 'Tech House, House and Bass House from Chihuahua, MX' },
+    es: { kicker: 'JECC / DJ y productor', title: 'Kit de prensa y booking', body: 'Tech House, House y Bass House desde Chihuahua, MX' },
+  },
+  {
+    id: 'car',
+    photos: ['auto/350z-duo-front.webp'],
+    en: { kicker: 'JECC / Cars', title: 'The VQ Lab', body: 'Two Nissan 350Z builds: VQ35DE and VQ35HR' },
+    es: { kicker: 'JECC / Carros', title: 'The VQ Lab', body: 'Dos Nissan 350Z: VQ35DE y VQ35HR' },
+  },
+  {
+    id: 'media',
+    photos: ['press/broll-panorama-sunset.webp'],
+    en: { kicker: 'JECC / Media', title: 'Visuals & Setup', body: 'Portraits, sneakers and studio gear' },
+    es: { kicker: 'JECC / Media', title: 'Visuales y setup', body: 'Retratos, sneakers y equipo de estudio' },
+  },
+  {
+    id: 'contact',
+    photos: ['press/jecc-portrait.jpg'],
+    en: { kicker: 'JECC / Contact', title: 'Get in touch', body: 'Bookings, software projects and collaborations' },
+    es: { kicker: 'JECC / Contacto', title: 'Hablemos', body: 'Bookings, proyectos de software y colaboraciones' },
+  },
 ];
 
 const luminance = (hex) => {
@@ -85,7 +116,10 @@ const fontDir = await mkdtemp(path.join(os.tmpdir(), 'geist-'));
 const fonts = await downloadGeist(fontDir);
 await mkdir(OUT, { recursive: true });
 
-for (const card of CARDS) {
+for (const { copy, name, ...card } of CARDS.flatMap(({ en, es, ...card }) => [
+  { ...card, copy: en, name: card.id },
+  { ...card, copy: es, name: `${card.id}-es` },
+])) {
   const photoH = Math.ceil(H / card.photos.length);
   const photos = await Promise.all(
     card.photos.map(async (src, i) => ({
@@ -97,16 +131,16 @@ for (const card of CARDS) {
     }))
   );
   const logo = await sharp(path.join(PUBLIC, 'logo-white.png')).resize({ height: 96 }).toBuffer();
-  const kicker = await text(card.kicker, { size: 26, color: INK.kicker, weight: 600 });
-  const title = await text(card.title, { size: card.id === 'hub' ? 128 : 72, color: INK.title, weight: 600 });
-  const body = await text(card.body, { size: 32, color: INK.body });
+  const kicker = await text(copy.kicker, { size: 26, color: INK.kicker, weight: 600 });
+  const title = await text(copy.title, { size: card.id === 'hub' ? 128 : 72, color: INK.title, weight: 600 });
+  const body = await text(copy.body, { size: 32, color: INK.body });
 
   // Stacked from the bottom margin up.
   const bodyTop = H - PAD - body.height;
   const titleTop = bodyTop - 32 - title.height;
   const kickerTop = titleTop - 28 - kicker.height;
 
-  const file = path.join(OUT, `${card.id}.jpg`);
+  const file = path.join(OUT, `${name}.jpg`);
   await sharp({ create: { width: W, height: H, channels: 3, background: BG } })
     .composite([
       ...photos,
@@ -120,7 +154,7 @@ for (const card of CARDS) {
 
   const meta = await sharp(file).metadata();
   if (meta.width !== W || meta.height !== H || meta.exif || meta.xmp || meta.iptc) throw new Error(`${file}: wrong size or leftover metadata`);
-  console.log(`${card.id}.jpg ${meta.width}x${meta.height}`);
+  console.log(`${name}.jpg ${meta.width}x${meta.height}`);
 }
 
 await rm(fontDir, { recursive: true });

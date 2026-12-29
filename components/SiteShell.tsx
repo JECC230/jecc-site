@@ -1,29 +1,20 @@
-import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import './globals.css';
-import { Providers } from './providers';
-import PageTransition from './page-transition';
+import '@/app/globals.css';
+import { Providers } from '@/app/providers';
+import PageTransition from '@/app/page-transition';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import InteractiveBackground from '@/components/InteractiveBackground';
 import SmoothScroll from '@/components/SmoothScroll';
 import SocialDock from '@/components/SocialDock';
-import { pageMetadata, SITE_URL } from '@/lib/seo';
+import type { Lang } from '@/lib/i18n';
+import { HTML_LANG } from '@/lib/locale';
+import LanguageNotice from './LanguageNotice';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
-// Fallback for routes without their own metadata, such as the 404. No canonical
-// here: every child route would inherit it.
-const { alternates: _canonical, ...hubMetadata } = pageMetadata('hub');
-
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  ...hubMetadata,
-};
-
-// Runs before hydration: applies the right theme class immediately (no flash)
-// and best-effort sets <html lang> ahead of the React-driven language state.
+// Runs before hydration: applies the right theme class immediately (no flash).
 const noFlashScript = `
 (function () {
   try {
@@ -32,27 +23,26 @@ const noFlashScript = `
       theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
     document.documentElement.classList.toggle('dark', theme === 'dark');
-
-    var lang = localStorage.getItem('jecc-lang');
-    if (!lang) {
-      lang = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
-    }
-    document.documentElement.lang = lang;
   } catch (e) {}
 })();
 `;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+// The whole document. Each language has its own root layout, app/(en)/ and
+// app/(es)/, so <html lang> is right in the exported HTML; both render this.
+export default function SiteShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={HTML_LANG[lang]} suppressHydrationWarning>
+      {/* This is the root layout's own <head>, only in another file. */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
       </head>
       <body className={`${geist.variable} ${geistMono.variable} font-sans font-medium antialiased`} suppressHydrationWarning>
-        <Providers>
+        <Providers lang={lang}>
           <SmoothScroll>
             <InteractiveBackground />
             <Navbar />
+            <LanguageNotice />
             <main className="relative z-10">
               <PageTransition>{children}</PageTransition>
             </main>

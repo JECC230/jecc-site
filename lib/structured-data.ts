@@ -1,11 +1,14 @@
 // Schema.org graphs, built from the same data the pages render so they can't
-// drift apart. Nodes point at each other by @id across pages.
+// drift apart. Nodes point at each other by @id across pages. The person, the
+// artist and each event keep one @id in both languages: they are one entity. Only
+// the page nodes differ.
 
 import { MUSIC_GENRES, PROJECTS, SITE } from './data';
 import { sortedPastEvents, sortedUpcomingEvents, type PastEvent, type UpcomingEvent } from './events';
-import { dictionaries } from './i18n';
+import { dictionaries, type Lang } from './i18n';
 import { ARTIST_MEDIA, OFFICIAL_LINKS, SOCIAL_PROFILES } from './links';
-import { absoluteUrl, PAGES } from './seo';
+import { HTML_LANG, localePath } from './locale';
+import { absoluteUrl, PAGES, type PageId } from './seo';
 
 const WEBSITE_ID = absoluteUrl('/#website');
 const PERSON_ID = absoluteUrl('/#person');
@@ -24,26 +27,29 @@ const HOME = {
 // Enough to name the person on pages where they aren't the main subject.
 const PERSON_REF = { '@type': 'Person', '@id': PERSON_ID, name: SITE.fullName, url: absoluteUrl('/') };
 
-const webPage = (type: string, id: keyof typeof PAGES) => ({
-  '@type': type,
-  '@id': `${absoluteUrl(PAGES[id].path)}#webpage`,
-  url: absoluteUrl(PAGES[id].path),
-  name: PAGES[id].title,
-  description: PAGES[id].description,
-  inLanguage: ['en', 'es'],
-  isPartOf: { '@id': WEBSITE_ID },
-});
+const webPage = (type: string, id: PageId, lang: Lang) => {
+  const url = absoluteUrl(localePath(PAGES[id].path, lang));
+  return {
+    '@type': type,
+    '@id': `${url}#webpage`,
+    url,
+    name: PAGES[id][lang].title,
+    description: PAGES[id][lang].description,
+    inLanguage: HTML_LANG[lang],
+    isPartOf: { '@id': WEBSITE_ID },
+  };
+};
 
-export const hubJsonLd = () =>
+export const hubJsonLd = (lang: Lang) =>
   graph(
-    { '@type': 'WebSite', '@id': WEBSITE_ID, url: absoluteUrl('/'), name: SITE.name, alternateName: SITE.fullName, inLanguage: ['en', 'es'] },
-    { ...webPage('ProfilePage', 'hub'), mainEntity: { '@id': PERSON_ID } },
+    { '@type': 'WebSite', '@id': WEBSITE_ID, url: absoluteUrl('/'), name: SITE.name, alternateName: SITE.fullName, inLanguage: Object.values(HTML_LANG) },
+    { ...webPage('ProfilePage', 'hub', lang), mainEntity: { '@id': PERSON_ID } },
     {
       ...PERSON_REF,
       alternateName: SITE.name,
       image: absoluteUrl(ARTIST_MEDIA.avatar),
-      description: PAGES.hub.description,
-      jobTitle: dictionaries.en.hero.roles,
+      description: PAGES.hub[lang].description,
+      jobTitle: dictionaries[lang].hero.roles,
       homeLocation: HOME,
       knowsAbout: ['Software Engineering', 'Data Analysis', ...MUSIC_GENRES, 'Nissan 350Z', 'VQ35DE', 'VQ35HR'],
       // Vite Cours has its own accounts: they identify the project, not the person.
@@ -85,9 +91,9 @@ const pastEvent = (event: PastEvent) => ({
   ...(event.setUrl && { recordedIn: { '@type': 'CreativeWork', name: `${event.title} (DJ set)`, url: event.setUrl } }),
 });
 
-export const djJsonLd = () =>
+export const djJsonLd = (lang: Lang) =>
   graph(
-    { ...webPage('WebPage', 'dj'), mainEntity: { '@id': ARTIST_ID } },
+    { ...webPage('WebPage', 'dj', lang), mainEntity: { '@id': ARTIST_ID } },
     {
       '@type': 'MusicGroup',
       '@id': ARTIST_ID,
@@ -95,7 +101,7 @@ export const djJsonLd = () =>
       url: absoluteUrl('/dj/'),
       image: absoluteUrl(ARTIST_MEDIA.avatar),
       logo: absoluteUrl('/logo-black.png'),
-      description: dictionaries.en.epk.bio.short[0],
+      description: dictionaries[lang].epk.bio.short[0],
       genre: MUSIC_GENRES,
       location: HOME,
       member: PERSON_REF,
@@ -105,9 +111,9 @@ export const djJsonLd = () =>
     ...sortedPastEvents().map(pastEvent)
   );
 
-export const techJsonLd = () =>
+export const techJsonLd = (lang: Lang) =>
   graph({
-    ...webPage('CollectionPage', 'tech'),
+    ...webPage('CollectionPage', 'tech', lang),
     about: PERSON_REF,
     mainEntity: {
       '@type': 'ItemList',
@@ -120,7 +126,7 @@ export const techJsonLd = () =>
           item: {
             '@type': 'CreativeWork',
             name: project.title,
-            description: dictionaries.en.tech.projects[project.id],
+            description: dictionaries[lang].tech.projects[project.id],
             keywords: project.tags.join(', '),
             creator: { '@id': PERSON_ID },
             ...(url && { url }),

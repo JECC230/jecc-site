@@ -5,15 +5,13 @@ import LatestVideos from '@/components/LatestVideos';
 import ExploreGrid from '@/components/ExploreGrid';
 import StatsStrip from '@/components/StatsStrip';
 import JsonLd from '@/components/JsonLd';
-import { pageMetadata } from '@/lib/seo';
+import type { Lang } from '@/lib/i18n';
 import { hubJsonLd } from '@/lib/structured-data';
 
-export const metadata = pageMetadata('hub');
-
-export default function Home() {
+export default function HomePage({ lang }: { lang: Lang }) {
   return (
     <>
-      <JsonLd data={hubJsonLd()} />
+      <JsonLd data={hubJsonLd(lang)} />
       <Hero />
       <HubCategories />
       <ExploreGrid />

@@ -2,10 +2,10 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { dictionaries, type Lang } from '@/lib/i18n';
+import { dictionaries, type Dictionary, type Lang } from '@/lib/i18n';
 
 // ---------------------------------------------------------------------------
-// Theme (system-aware, zero-flash — the blocking script in app/layout.tsx
+// Theme (system-aware, zero-flash — the blocking script in components/SiteShell.tsx
 // already applies the right class before paint; this just keeps React state
 // and localStorage in sync so the toggle works).
 // ---------------------------------------------------------------------------
@@ -69,42 +69,13 @@ export function useTheme() {
 }
 
 // ---------------------------------------------------------------------------
-// Language (browser-detected default, persisted override, EN/ES dictionary)
+// Language: fixed by the URL. Each root layout passes its own, so the exported
+// HTML is already in the right language and nothing changes after hydration.
 // ---------------------------------------------------------------------------
-const LanguageContext = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (typeof dictionaries)['en'] } | null>(
-  null
-);
+const LanguageContext = createContext<{ lang: Lang; t: Dictionary } | null>(null);
 
-function getInitialLang(): Lang {
-  if (typeof window === 'undefined') return 'en';
-  const stored = window.localStorage.getItem('jecc-lang');
-  if (stored === 'en' || stored === 'es') return stored;
-  return window.navigator.language?.toLowerCase().startsWith('es') ? 'es' : 'en';
-}
-
-function LanguageProvider({ children }: { children: React.ReactNode }) {
-  // Same reasoning as ThemeProvider above: start at the server's fixed
-  // default ('en') and correct after mount, so hydration never mismatches.
-  // Non-English visitors briefly see English text before this corrects it —
-  // unavoidable on a fully static export with no server-side knowledge of
-  // the visitor's language.
-  const [lang, setLangState] = useState<Lang>('en');
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setLangState(getInitialLang());
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    document.documentElement.lang = lang;
-    window.localStorage.setItem('jecc-lang', lang);
-  }, [lang, mounted]);
-
-  const setLang = useCallback((l: Lang) => setLangState(l), []);
-
-  const value = useMemo(() => ({ lang, setLang, t: dictionaries[lang] }), [lang, setLang]);
+function LanguageProvider({ lang, children }: { lang: Lang; children: React.ReactNode }) {
+  const value = useMemo(() => ({ lang, t: dictionaries[lang] }), [lang]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
@@ -115,10 +86,10 @@ export function useLanguage() {
   return ctx;
 }
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
     <ThemeProvider>
-      <LanguageProvider>
+      <LanguageProvider lang={lang}>
         {/* Framer drops movement and keeps fades when the OS asks for less motion. */}
         <MotionConfig reducedMotion="user">{children}</MotionConfig>
       </LanguageProvider>

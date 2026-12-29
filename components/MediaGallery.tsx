@@ -16,7 +16,7 @@ import SectionHeading from './ui/SectionHeading';
 const thumbnail = (id: string) => `https://i.ytimg.com/vi/${id}/hq720.jpg`;
 
 export default function MediaGallery() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [playing, setPlaying] = useState<{ id: string; title: string } | null>(null);
 
   return (
@@ -69,9 +69,9 @@ export default function MediaGallery() {
         <GlassCard className="grid grid-cols-1 gap-8 p-6 sm:p-8 md:grid-cols-2 md:items-center">
           <ul className="space-y-3">
             {SETUP_GEAR.map((gear) => (
-              <li key={gear} className="flex items-start gap-3">
+              <li key={gear.en} className="flex items-start gap-3">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red-glow" />
-                <span className="text-zinc-700 dark:text-zinc-300">{gear}</span>
+                <span className="text-zinc-700 dark:text-zinc-300">{gear[lang]}</span>
               </li>
             ))}
           </ul>

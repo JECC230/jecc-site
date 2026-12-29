@@ -80,7 +80,7 @@ export default function AutoSection({ videos }: { videos: Video[] }) {
             </Badge>
           </div>
           <p className="mt-1 font-mono text-sm text-zinc-500 dark:text-zinc-400">
-            {car.engine} · {car.trans}
+            {car.engine} · {t.auto.transmissions[car.trans]}
           </p>
           {car.badges.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">

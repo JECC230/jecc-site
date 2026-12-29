@@ -85,19 +85,19 @@ export const DOCK_LINKS: Record<(typeof NAV_ITEMS)[number]['id'], SocialLink[]> 
 // ---------------------------------------------------------------------------
 export const TECH_STACK = [
   {
-    category: 'Languages',
+    category: { en: 'Languages', es: 'Lenguajes' },
     items: ['Java', 'Python', 'TypeScript', 'JavaScript', 'SQL', 'Kotlin'],
   },
   {
-    category: 'Frontend & Frameworks',
+    category: { en: 'Frontend & Frameworks', es: 'Frontend y frameworks' },
     items: ['React', 'Next.js', 'Jetpack Compose', 'Tailwind CSS'],
   },
   {
-    category: 'Backend & Data',
+    category: { en: 'Backend & Data', es: 'Backend y datos' },
     items: ['Node.js', 'MySQL', 'AWS / Cloud', 'Git', 'CLI Workflows'],
   },
   {
-    category: 'Enterprise & Low-Code / RPA',
+    category: { en: 'Enterprise & Low-Code / RPA', es: 'Empresarial y low-code / RPA' },
     items: ['Google Apps Script', 'Mendix'],
   },
 ];
@@ -255,7 +255,7 @@ export type CarBuild = {
   name: string;
   year: string;
   engine: string;
-  trans: string;
+  trans: 'Manual' | 'Automatic'; // shown through i18n auto.transmissions
   badges: string[]; // ids into i18n auto.badges — e.g. 'launch-control'
   // Paint, shown as a swatch next to the car's name. `id` looks up the
   // bilingual name in i18n auto.colors.
@@ -358,9 +358,9 @@ export const SNEAKER_VIDEOS = [
 ];
 
 export const SETUP_GEAR = [
-  'MacBook Pro (Apple Silicon)',
-  'Pioneer DM-50D studio monitors',
-  'OLED reference display',
-  'Audio interface + XLR chain',
-  'Mirrorless camera + prime lenses',
+  { en: 'MacBook Pro (Apple Silicon)', es: 'MacBook Pro (Apple Silicon)' },
+  { en: 'Pioneer DM-50D studio monitors', es: 'Monitores de estudio Pioneer DM-50D' },
+  { en: 'OLED reference display', es: 'Pantalla OLED de referencia' },
+  { en: 'Audio interface + XLR chain', es: 'Interfaz de audio + cadena XLR' },
+  { en: 'Mirrorless camera + prime lenses', es: 'Cámara mirrorless + lentes fijos' },
 ];

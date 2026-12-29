@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import Link from './ui/LocaleLink';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { useLenis } from 'lenis/react';
 import { NAV_ITEMS } from '@/lib/data';
 import { useLanguage } from '@/app/providers';
+import { stripLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import ThemeToggle from './ThemeToggle';
 import LanguageToggle from './LanguageToggle';
@@ -27,7 +28,7 @@ const PILL_SPRING = { type: 'spring', stiffness: 380, damping: 32 } as const;
 export default function Navbar() {
   const { t } = useLanguage();
   const pathname = usePathname();
-  const currentPath = stripTrailingSlash(pathname);
+  const currentPath = stripTrailingSlash(stripLocale(pathname));
   const [scrolled, setScrolled] = useState(false);
   const lenis = useLenis();
 
@@ -78,7 +79,7 @@ export default function Navbar() {
             <Logo className="h-6" />
           </Link>
 
-          <nav aria-label="Main" className="flex items-center gap-1">
+          <nav aria-label={t.nav.mainLabel} className="flex items-center gap-1">
             {items.map((item) => (
               <Link
                 key={item.id}
@@ -120,7 +121,7 @@ export default function Navbar() {
       </motion.div>
 
       <motion.nav
-        aria-label="Main"
+        aria-label={t.nav.mainLabel}
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: 'easeOut', delay: 0.1 }}

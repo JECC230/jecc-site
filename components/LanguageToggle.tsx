@@ -2,22 +2,26 @@
 
 import { useLanguage } from '@/app/providers';
 import { LANGS } from '@/lib/i18n';
+import { HTML_LANG } from '@/lib/locale';
+import { useLanguageSwitch } from '@/lib/useLanguageSwitch';
 import { cn } from '@/lib/utils';
 
 export default function LanguageToggle() {
-  const { lang, setLang, t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const switchTo = useLanguageSwitch();
 
   return (
     <div
+      role="group"
       aria-label={t.langToggle.label}
       className="flex items-center rounded-full border border-black/5 bg-white/70 p-0.5 text-xs font-semibold uppercase tracking-wide dark:border-white/10 dark:bg-white/[0.06]"
     >
       {LANGS.map((l) => (
-        <button
+        <a
           key={l}
-          type="button"
-          onClick={() => setLang(l)}
-          aria-pressed={lang === l}
+          {...switchTo(l)}
+          hrefLang={HTML_LANG[l]}
+          aria-current={lang === l ? 'true' : undefined}
           className={cn(
             'rounded-full px-2.5 py-1 transition-colors',
             lang === l
@@ -26,7 +30,7 @@ export default function LanguageToggle() {
           )}
         >
           {l}
-        </button>
+        </a>
       ))}
     </div>
   );

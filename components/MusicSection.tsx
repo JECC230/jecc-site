@@ -61,7 +61,7 @@ export default function MusicSection() {
         <div className="relative h-40 w-full sm:h-56">
           <SmartImage
             src={ARTIST_MEDIA.cover}
-            alt="JECC cover"
+            alt={`${t.music.coverAlt}: JECC`}
             wrapperClassName="h-full w-full"
             className="h-full w-full object-cover"
           />
@@ -77,7 +77,7 @@ export default function MusicSection() {
             />
             <div className="pb-1">
               <p className="text-lg font-semibold">JECC</p>
-              <p className="text-sm text-zinc-600 dark:text-zinc-300">DJ & Music Producer</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300">{t.hero.roles[2]}</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">

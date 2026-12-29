@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ArrowUpRight, ChevronDown, Images } from 'lucide-react';
 import { ARCHIVE_SESSIONS, formatEventDate, sortedPastEvents, type ArchiveSession, type PastEvent } from '@/lib/events';
 import { useLanguage } from '@/app/providers';
+import type { Lang } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import Badge from '../ui/Badge';
 import GlassCard from '../ui/GlassCard';
@@ -16,9 +17,9 @@ import { BTN_SECONDARY, MUTED } from './styles';
 type Night = PastEvent | ArchiveSession;
 
 // The flyer opens the set: on the card it is too small to read.
-const photosOf = (night: Night, flyerAlt: string) => [
+const photosOf = (night: Night, flyerAlt: string, lang: Lang) => [
   ...(night.flyerImage ? [{ src: night.flyerImage, alt: `${flyerAlt}: ${night.title}` }] : []),
-  ...(('gallery' in night && night.gallery) || []),
+  ...(('gallery' in night && night.gallery) || []).map(({ src, alt }) => ({ src, alt: alt[lang] })),
 ];
 
 // Newest first in a horizontal rail, or every night in a grid.
@@ -28,7 +29,7 @@ export default function PastEvents() {
 
   const { expanded, toggle, edge, slide, sectionRef, listProps } = useRail();
   const events = sortedPastEvents();
-  const photos = active ? photosOf(active, t.events.flyerAlt) : [];
+  const photos = active ? photosOf(active, t.events.flyerAlt, lang) : [];
 
   return (
     <section ref={sectionRef} tabIndex={-1} id="past-events" aria-labelledby="past-events-title" className="mb-16 scroll-mt-28 outline-none">
@@ -46,7 +47,7 @@ export default function PastEvents() {
       </div>
       <ul id="past-events-list" {...listProps} className={expanded ? 'grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3' : RAIL}>
         {events.map((event) => {
-          const photos = photosOf(event, t.events.flyerAlt);
+          const photos = photosOf(event, t.events.flyerAlt, lang);
           const openLabel = event.gallery?.length ? t.events.viewGallery : t.events.viewFlyer;
           const links = [
             { href: event.setUrl, label: t.events.watchSet },

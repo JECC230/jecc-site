@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from './ui/LocaleLink';
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';

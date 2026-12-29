@@ -8,7 +8,7 @@ import ProjectGrid from './ProjectGrid';
 import Badge from './ui/Badge';
 
 export default function TechSection() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <section id="tech" className="section-shell">
@@ -20,7 +20,7 @@ export default function TechSection() {
       <div className="mb-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {TECH_STACK.map((group, i) => (
           <motion.div
-            key={group.category}
+            key={group.category.en}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
@@ -28,7 +28,7 @@ export default function TechSection() {
             className="glass-card p-5"
           >
             <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-              {group.category}
+              {group.category[lang]}
             </p>
             <div className="flex flex-wrap gap-1.5">
               {group.items.map((item) => (

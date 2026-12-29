@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from './ui/LocaleLink';
 import { motion } from 'framer-motion';
 import { ArrowRight, Car, Code2, Disc3 } from 'lucide-react';
 import { CARS, CARS_COVER, PROJECTS } from '@/lib/data';

@@ -9,7 +9,7 @@ Sitio personal de Juan Esteban Campos Cruz (JECC) — Next.js (App Router) + Tai
 - Tailwind CSS (dark mode por clase, detecta `prefers-color-scheme` automáticamente)
 - Framer Motion (animaciones, layout transitions)
 - Lucide React (iconografía)
-- i18n propio EN/ES (`lib/i18n.ts`), con auto-detección de `navigator.language` y toggle manual
+- i18n propio EN/ES (`lib/i18n.ts`): inglés en `/`, español en `/es/`, cada uno con su HTML estático. Sin redirecciones: un aviso ofrece el español en las páginas en inglés
 
 ## Desarrollo local
 
@@ -24,11 +24,13 @@ Abre `http://localhost:3000`.
 
 ```
 app/
-  layout.tsx        # Shell raíz, fuentes, script anti-flash de tema/idioma
-  page.tsx          # Composición de secciones (SPA de una sola página)
+  (en)/              # Rutas en inglés: /, /tech/, /dj/...
+  (es)/es/           # Las mismas en español: /es/, /es/tech/...
+  global-not-found.tsx # 404 bilingüe
   providers.tsx      # ThemeProvider + LanguageProvider (contextos)
   globals.css
 components/
+  SiteShell.tsx      # Documento HTML común a los dos idiomas: fuentes, tema, navegación
   Navbar.tsx         # Dock flotante de navegación con indicador animado
   SocialDock.tsx      # Mini-dock flotante de redes sociales
   ThemeToggle.tsx
@@ -49,6 +51,9 @@ lib/
   videos.ts          # Videos del hub y de /dj/ (latest-content.json: subidas, Shorts y playlists Live/Studio Sets)
   discography.ts      # Catálogo de tracks (DistroKid HyperFollow)
   i18n.ts             # Diccionarios EN/ES
+  locale.ts           # Prefijo /es en las rutas (enlaces internos: components/ui/LocaleLink.tsx)
+  seo.ts              # Título, descripción, hreflang y tarjeta OG por ruta e idioma
+  structured-data.ts  # JSON-LD
   utils.ts
 public/
   CNAME              # info.jecc.mx — necesario para el dominio personalizado

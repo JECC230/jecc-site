@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from './ui/LocaleLink';
 import { ShieldCheck } from 'lucide-react';
 import { NAV_ITEMS, SITE } from '@/lib/data';
 import { useLanguage } from '@/app/providers';

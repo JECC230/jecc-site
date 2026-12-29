@@ -21,6 +21,9 @@ const isExport = process.env.NODE_ENV === 'production';
 const nextConfig = {
   output: 'export',
   trailingSlash: true,
+  // app/global-not-found.tsx: with one root layout per language there is no shared
+  // layout for a regular not-found.tsx to render in.
+  experimental: { globalNotFound: true },
   images: {
     unoptimized: true,
   },

@@ -4,7 +4,7 @@ import { SITE } from '@/lib/data';
 import { useLanguage } from '@/app/providers';
 import SectionHeading from '@/components/ui/SectionHeading';
 
-export default function PrivacyPage() {
+export default function PrivacySection() {
   const { t } = useLanguage();
   const page = t.legal.privacyPage;
 

@@ -14,6 +14,7 @@ const en = {
     media: 'Media',
     contact: 'Contact',
     homeLabel: 'Go to home',
+    mainLabel: 'Main',
   },
   hero: {
     roles: ['Software Engineer', 'Data Analyst', 'DJ & Music Producer', 'Automotive Builder'],
@@ -200,6 +201,7 @@ const en = {
       silverstone: 'Silverstone Gray',
       'pearl-white': 'Pearl White',
     } as Record<string, string>,
+    transmissions: { Manual: 'Manual', Automatic: 'Automatic' },
     mediaTitle: 'Build Videos',
     galleryTitle: 'Gallery',
     channelTitle: 'The whole channel',
@@ -291,7 +293,7 @@ const en = {
     rights: 'All rights reserved',
   },
   themeToggle: { light: 'Light mode', dark: 'Dark mode' },
-  langToggle: { label: 'Language' },
+  langToggle: { label: 'Language', notice: 'View in English', dismiss: 'Dismiss' },
   dock: {
     open: 'Show social links',
     close: 'Hide social links',
@@ -407,6 +409,7 @@ const es: typeof en = {
     media: 'Media',
     contact: 'Contacto',
     homeLabel: 'Ir al inicio',
+    mainLabel: 'Principal',
   },
   hero: {
     roles: ['Software Engineer', 'Data Analyst', 'DJ & Productor Musical', 'Automotive Builder'],
@@ -593,6 +596,7 @@ const es: typeof en = {
       silverstone: 'Gris Silverstone',
       'pearl-white': 'Blanco Perla',
     },
+    transmissions: { Manual: 'Manual', Automatic: 'Automática' },
     mediaTitle: 'Videos del build',
     galleryTitle: 'Galería',
     channelTitle: 'Todo el canal',
@@ -683,7 +687,7 @@ const es: typeof en = {
     rights: 'Todos los derechos reservados',
   },
   themeToggle: { light: 'Modo claro', dark: 'Modo oscuro' },
-  langToggle: { label: 'Idioma' },
+  langToggle: { label: 'Idioma', notice: 'Ver en español', dismiss: 'Cerrar aviso' },
   dock: {
     open: 'Mostrar redes sociales',
     close: 'Ocultar redes sociales',

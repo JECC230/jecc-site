@@ -42,7 +42,7 @@ export type PastEvent = {
   // For flyers with text up to the edges: fit all of it in the frame instead.
   flyerWhole?: boolean;
   // Photos from that night. When set, the card opens them in a modal.
-  gallery?: { src: ImageSrc; alt: string }[];
+  gallery?: { src: ImageSrc; alt: { en: string; es: string } }[];
   // Short clip, aftermovie or photo post from the night.
   recapUrl?: HttpsUrl;
   // Full recording of the set.
@@ -136,9 +136,9 @@ export const PAST_EVENTS: PastEvent[] = [
     coverImage: '/assets/gigs/panorama-azotea-2026-11.webp',
     flyerImage: '/assets/gigs/panorama-azotea-2026-11-flyer.webp',
     gallery: [
-      { src: '/assets/gigs/panorama-azotea-2026-11.webp', alt: 'Le Prof and JECC mixing B2B under red lights' },
-      { src: '/assets/gigs/panorama-azotea-2026-11-02.webp', alt: 'Le Prof and JECC in the rooftop booth at dusk' },
-      { src: '/assets/gigs/panorama-azotea-2026-11-03.webp', alt: 'JECC mixing in the rooftop booth' },
+      { src: '/assets/gigs/panorama-azotea-2026-11.webp', alt: { en: 'Le Prof and JECC mixing B2B under red lights', es: 'Le Prof y JECC mezclando B2B bajo luces rojas' } },
+      { src: '/assets/gigs/panorama-azotea-2026-11-02.webp', alt: { en: 'Le Prof and JECC in the rooftop booth at dusk', es: 'Le Prof y JECC en la cabina de la azotea al atardecer' } },
+      { src: '/assets/gigs/panorama-azotea-2026-11-03.webp', alt: { en: 'JECC mixing in the rooftop booth', es: 'JECC mezclando en la cabina de la azotea' } },
     ],
     recapUrl: 'https://www.youtube.com/shorts/6i_buNnrZAM',
     genres: ['House'],
@@ -174,9 +174,9 @@ export const PAST_EVENTS: PastEvent[] = [
     coverImage: '/assets/gigs/epicentro-foro-2026-09.webp',
     flyerImage: '/assets/gigs/epicentro-foro-2026-09-flyer.webp',
     gallery: [
-      { src: '/assets/gigs/epicentro-foro-2026-09.webp', alt: 'JECC behind the decks at Open Decks' },
-      { src: '/assets/gigs/epicentro-foro-2026-09-02.webp', alt: 'JECC mixing, side view of the booth' },
-      { src: '/assets/gigs/epicentro-foro-2026-09-03.webp', alt: 'Close-up of a hand on the mixer in the booth' },
+      { src: '/assets/gigs/epicentro-foro-2026-09.webp', alt: { en: 'JECC behind the decks at Open Decks', es: 'JECC en la cabina durante Open Decks' } },
+      { src: '/assets/gigs/epicentro-foro-2026-09-02.webp', alt: { en: 'JECC mixing, side view of the booth', es: 'JECC mezclando, vista lateral de la cabina' } },
+      { src: '/assets/gigs/epicentro-foro-2026-09-03.webp', alt: { en: 'Close-up of a hand on the mixer in the booth', es: 'Primer plano de una mano sobre la mezcladora' } },
     ],
     recapUrl: 'https://www.youtube.com/shorts/wzY-Nf4brDg',
     setUrl: 'https://www.youtube.com/watch?v=zzbE4R2hu3o',
@@ -202,8 +202,8 @@ export const PAST_EVENTS: PastEvent[] = [
     flyerImage: '/assets/gigs/local-8-2025-10-flyer.webp',
     flyerFocus: '50% 33%',
     gallery: [
-      { src: '/assets/gigs/local-8-2025-10.webp', alt: 'JECC mixing at the bar, surrounded by candles' },
-      { src: '/assets/gigs/local-8-2025-10-02.webp', alt: 'JECC in the booth above rows of candles' },
+      { src: '/assets/gigs/local-8-2025-10.webp', alt: { en: 'JECC mixing at the bar, surrounded by candles', es: 'JECC mezclando en la barra, entre velas' } },
+      { src: '/assets/gigs/local-8-2025-10-02.webp', alt: { en: 'JECC in the booth above rows of candles', es: 'JECC en la cabina, sobre filas de velas' } },
     ],
     recapUrl: 'https://www.youtube.com/shorts/ivw6zWdqI8s',
   },
@@ -217,8 +217,8 @@ export const PAST_EVENTS: PastEvent[] = [
     flyerImage: '/assets/gigs/hard-rock-riviera-maya-2025-09-flyer.webp',
     flyerFocus: '50% 70%',
     gallery: [
-      { src: '/assets/gigs/hard-rock-riviera-maya-2025-09.webp', alt: 'JECC mixing next to the pool' },
-      { src: '/assets/gigs/hard-rock-riviera-maya-2025-09-02.webp', alt: 'JECC in the booth, facing the pool' },
+      { src: '/assets/gigs/hard-rock-riviera-maya-2025-09.webp', alt: { en: 'JECC mixing next to the pool', es: 'JECC mezclando junto a la alberca' } },
+      { src: '/assets/gigs/hard-rock-riviera-maya-2025-09-02.webp', alt: { en: 'JECC in the booth, facing the pool', es: 'JECC en la cabina, frente a la alberca' } },
     ],
     recapUrl: 'https://www.youtube.com/shorts/MBd23usq8M8',
     genres: ['House'],

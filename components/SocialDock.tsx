@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { DOCK_LINKS, NAV_ITEMS } from '@/lib/data';
 import { useLanguage } from '@/app/providers';
+import { stripLocale } from '@/lib/locale';
 import { CloseIcon, OrbitIcon } from './ui/icons';
 
 // Floating button with the accounts that match the page: music on /dj/, the car
@@ -15,7 +16,7 @@ export default function SocialDock() {
   const ref = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-  const page = NAV_ITEMS.find((item) => item.id === pathname.split('/')[1])?.id ?? 'hero';
+  const page = NAV_ITEMS.find((item) => item.id === stripLocale(pathname).split('/')[1])?.id ?? 'hero';
 
   // It stays mounted across pages: close it, so the icons never swap in place.
   useEffect(() => setOpen(false), [pathname]);
