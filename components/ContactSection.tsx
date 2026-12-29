@@ -64,7 +64,7 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="section-shell">
-      <SectionHeading kicker={t.contact.kicker} title={t.contact.title} intro={t.contact.intro} />
+      <SectionHeading as="h1" kicker={t.contact.kicker} title={t.contact.title} intro={t.contact.intro} />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
         <GlassCard className="p-6 lg:col-span-3">

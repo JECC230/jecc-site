@@ -21,7 +21,7 @@ export default function MediaGallery() {
 
   return (
     <section id="media" className="section-shell">
-      <SectionHeading kicker={t.media.kicker} title={t.media.title} intro={t.media.intro} />
+      <SectionHeading as="h1" kicker={t.media.kicker} title={t.media.title} intro={t.media.intro} />
 
       <PhotoGallery id="style" title={t.media.styleTitle} intro={t.media.styleText} photos={PORTRAITS} captions={t.media.portraits} />
 

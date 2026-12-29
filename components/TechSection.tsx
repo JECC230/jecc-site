@@ -12,7 +12,7 @@ export default function TechSection() {
 
   return (
     <section id="tech" className="section-shell">
-      <SectionHeading kicker={t.tech.kicker} title={t.tech.title} intro={t.tech.intro} />
+      <SectionHeading as="h1" kicker={t.tech.kicker} title={t.tech.title} intro={t.tech.intro} />
 
       <h3 className="mb-5 text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
         {t.tech.stackTitle}

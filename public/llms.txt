@@ -1,17 +1,17 @@
 # JECC — Juan Esteban Campos Cruz
 
-> Personal hub of Juan Esteban Campos Cruz (JECC), based in Chihuahua, MX: Software Engineer & Data Analyst, DJ & Music Producer, and Automotive Builder (Nissan 350Z / VQ35). The site is bilingual (English / Spanish).
+> Personal hub of Juan Esteban Campos Cruz (JECC), based in Chihuahua, MX: Software Engineer & Data Analyst, Tech House and House DJ & Music Producer, and Automotive Builder (Nissan 350Z / VQ35). The site is bilingual (English / Spanish).
 
 JECC builds clean systems by day — web apps, Android apps, data pipelines and automation — plays club sets by night (Tech House, Bass House, House, Afro House, UK Bass, French House, Nu-Disco), and documents two Nissan 350Z builds in the garage.
 
 ## Site sections
 
-- [Hub](https://info.jecc.mx/): Overview of all three profiles, latest videos and featured work
+- [Hub](https://info.jecc.mx/): Overview of all three profiles, with the latest videos on music, cars and sneakers
 - [Code](https://info.jecc.mx/tech/): Software engineering profile, tech stack and featured projects
 - [DJ](https://info.jecc.mx/dj/): Official DJ & producer press kit — upcoming and past events, biography, press photos, technical rider, booking, live sets and discography
 - [Cars](https://info.jecc.mx/car/): Nissan 350Z builds (2003 VQ35DE manual, 2007 VQ35HR automatic) and their mod lists
 - [Media](https://info.jecc.mx/media/): Style and portraits, sneakers (Vite Cours) and tech setup
-- [Contact](https://info.jecc.mx/contact/): Booking and project inquiries — contacto@jecc.mx
+- [Contact](https://info.jecc.mx/contact/): Booking and project inquiries, plus every official profile — contacto@jecc.mx
 
 ## Software projects
 

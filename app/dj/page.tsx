@@ -1,13 +1,15 @@
-import type { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
 import MusicSection from '@/components/MusicSection';
+import { pageMetadata } from '@/lib/seo';
+import { djJsonLd } from '@/lib/structured-data';
 
-export const metadata: Metadata = {
-  title: 'JECC — DJ & Producer | Press Kit, Events & Booking',
-  description:
-    'Official press kit of JECC, DJ and producer from Chihuahua, MX: upcoming and past events, biography, discography, press photos, technical rider and booking.',
-  alternates: { canonical: '/dj/' },
-};
+export const metadata = pageMetadata('dj');
 
 export default function DjPage() {
-  return <MusicSection />;
+  return (
+    <>
+      <JsonLd data={djJsonLd()} />
+      <MusicSection />
+    </>
+  );
 }

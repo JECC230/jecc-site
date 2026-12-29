@@ -44,7 +44,7 @@ export default function AutoSection({ videos }: { videos: Video[] }) {
 
   return (
     <section id="auto" className="section-shell">
-      <SectionHeading kicker={t.auto.kicker} title={t.auto.title} intro={t.auto.intro} />
+      <SectionHeading as="h1" kicker={t.auto.kicker} title={t.auto.title} intro={t.auto.intro} />
 
       <div className="mb-6 flex flex-wrap gap-2">
         {CARS.map((c) => (

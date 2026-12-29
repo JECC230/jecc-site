@@ -6,10 +6,13 @@ export default function SectionHeading({
   kicker,
   title,
   intro,
+  as: Heading = 'h2',
 }: {
   kicker: string;
   title: string;
   intro?: string;
+  // 'h1' for the heading that names the whole page.
+  as?: 'h1' | 'h2';
 }) {
   return (
     <motion.div
@@ -20,7 +23,7 @@ export default function SectionHeading({
       className="mb-14 max-w-2xl"
     >
       <p className="kicker mb-3">{kicker}</p>
-      <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+      <Heading className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</Heading>
       {intro && <p className="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-300">{intro}</p>}
     </motion.div>
   );

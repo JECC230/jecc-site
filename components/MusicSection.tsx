@@ -55,7 +55,7 @@ export default function MusicSection() {
 
   return (
     <section id="music" className="section-shell">
-      <SectionHeading kicker={t.music.kicker} title={t.music.title} intro={t.music.intro} />
+      <SectionHeading as="h1" kicker={t.music.kicker} title={t.music.title} intro={t.music.intro} />
 
       <GlassCard className="mb-10 overflow-hidden rounded-3xl">
         <div className="relative h-40 w-full sm:h-56">

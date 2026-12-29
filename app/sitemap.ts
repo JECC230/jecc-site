@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next';
+import latestContent from '@/lib/latest-content.json';
+import { absoluteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-static';
-
-const BASE_URL = 'https://info.jecc.mx';
 
 // `trailingSlash: true` in next.config.mjs makes the slash-terminated URL the
 // canonical one, so list those to avoid a redirect hop for crawlers.
@@ -17,10 +17,11 @@ const ROUTES: { path: string; priority: number; changeFrequency: 'weekly' | 'mon
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
   return ROUTES.map(({ path, priority, changeFrequency }) => ({
-    url: `${BASE_URL}${path}`,
-    lastModified,
+    url: absoluteUrl(path),
+    // Only the hub has a real modification date. Stamping the build time on every
+    // page would report changes that never happened, and crawlers stop trusting it.
+    ...(path === '/' && { lastModified: latestContent.updatedAt }),
     changeFrequency,
     priority,
   }));

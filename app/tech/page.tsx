@@ -1,5 +1,15 @@
+import JsonLd from '@/components/JsonLd';
 import TechSection from '@/components/TechSection';
+import { pageMetadata } from '@/lib/seo';
+import { techJsonLd } from '@/lib/structured-data';
+
+export const metadata = pageMetadata('tech');
 
 export default function TechPage() {
-  return <TechSection />;
+  return (
+    <>
+      <JsonLd data={techJsonLd()} />
+      <TechSection />
+    </>
+  );
 }

@@ -10,7 +10,7 @@ export default function PrivacyPage() {
 
   return (
     <section className="section-shell !pt-32">
-      <SectionHeading kicker={page.kicker} title={page.title} intro={page.updated} />
+      <SectionHeading as="h1" kicker={page.kicker} title={page.title} intro={page.updated} />
       <div className="max-w-2xl space-y-6">
         {page.sections.map((section) => (
           <article key={section.id} id={section.id} className="glass-panel scroll-mt-24 rounded-3xl p-7">
