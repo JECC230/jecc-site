@@ -1,10 +1,15 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
 export default function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  // The page the visitor lands on shows at once. Fading it in would keep all of it
+  // at opacity 0 for the first paint; only later navigations get the entrance.
+  const navigated = useRef(false);
+  const landing = useRef(pathname);
+  if (pathname !== landing.current) navigated.current = true;
 
   useEffect(() => {
     // Keep deep links such as /dj/#epk on their section instead of the top.
@@ -26,7 +31,7 @@ export default function PageTransition({ children }: { children: React.ReactNode
   // page a fade/slide-in entrance — it just never depends on an exit
   // finishing first.
   return (
-    <div key={pathname} className="animate-fade-up">
+    <div key={pathname} className={navigated.current ? 'animate-fade-up' : undefined}>
       {children}
     </div>
   );

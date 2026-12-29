@@ -16,11 +16,9 @@ const BADGE_ICONS = {
   available: TerminalPromptIcon,
 } as const;
 
-const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] as const },
-});
+// CSS, and movement only: the text is painted with the HTML instead of waiting,
+// invisible, for the JavaScript to load.
+const rise = (delay: number) => ({ style: { animationDelay: `${delay}s` } });
 
 export default function Hero() {
   const { t } = useLanguage();
@@ -45,7 +43,7 @@ export default function Hero() {
   return (
     <section id="hero" className="relative flex min-h-[92svh] items-center overflow-hidden">
       <div className="section-shell !pb-24 !pt-28">
-        <motion.div {...rise(0)} className="mb-8 flex flex-wrap gap-2">
+        <div {...rise(0)} className="animate-rise motion-reduce:animate-none mb-8 flex flex-wrap gap-2">
           {t.hero.badges.map((badge) => {
             const Icon = BADGE_ICONS[badge.id as keyof typeof BADGE_ICONS];
             return (
@@ -55,34 +53,35 @@ export default function Hero() {
               </Badge>
             );
           })}
-        </motion.div>
+        </div>
 
-        <motion.h1 {...rise(0.08)} className="text-7xl font-semibold tracking-tighter sm:text-8xl md:text-9xl">
+        <h1 {...rise(0.08)} className="animate-rise motion-reduce:animate-none text-7xl font-semibold tracking-tighter sm:text-8xl md:text-9xl">
           <span className="bg-gradient-to-b from-zinc-950 to-zinc-600 bg-clip-text text-transparent dark:from-white dark:to-zinc-300">
             {SITE.name}
           </span>
-        </motion.h1>
+        </h1>
 
-        <motion.div {...rise(0.16)} className="mt-5 h-9 text-xl font-medium tracking-tight sm:text-2xl">
-          <AnimatePresence mode="wait">
+        <div {...rise(0.16)} className="animate-rise motion-reduce:animate-none mt-5 h-9 text-xl font-medium tracking-tight sm:text-2xl">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.span
               key={roleIndex}
-              initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -12, filter: 'blur(6px)' }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.4 }}
+              data-text={roles[roleIndex]}
               className="text-shimmer inline-block"
             >
               {roles[roleIndex]}
             </motion.span>
           </AnimatePresence>
-        </motion.div>
+        </div>
 
-        <motion.p {...rise(0.24)} className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-800 dark:text-zinc-100 sm:text-xl">
+        <p {...rise(0.24)} className="animate-rise motion-reduce:animate-none mt-6 max-w-2xl text-lg leading-relaxed text-zinc-800 dark:text-zinc-100 sm:text-xl">
           {t.hero.tagline}
-        </motion.p>
+        </p>
 
-        <motion.div {...rise(0.32)} className="mt-10 flex flex-wrap items-center gap-3">
+        <div {...rise(0.32)} className="animate-rise motion-reduce:animate-none mt-10 flex flex-wrap items-center gap-3">
           <Link href="/tech" className="btn-shimmer">
             {t.hero.ctaProjects}
             <ArrowRight className="h-4 w-4" />
@@ -94,7 +93,7 @@ export default function Hero() {
             <Mail className="h-4 w-4" />
             {t.hero.ctaContact}
           </Link>
-        </motion.div>
+        </div>
       </div>
 
       <motion.button

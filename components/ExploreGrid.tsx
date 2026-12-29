@@ -60,7 +60,7 @@ export default function ExploreGrid() {
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {CARS.map((car) => (
               <li key={car.id}>
-                <SmartImage src={car.cover} alt={`${car.name} ${car.year}, ${t.auto.colors[car.color.id]}`} wrapperClassName="aspect-[4/3] w-full overflow-hidden rounded-2xl" className="h-full w-full object-cover" />
+                <SmartImage src={car.cover} alt={`${car.name} ${car.year}, ${t.auto.colors[car.color.id]}`} width={1400} height={1050} wrapperClassName="aspect-[4/3] w-full overflow-hidden rounded-2xl" className="h-full w-full object-cover" />
                 <p className="mt-3 font-semibold">
                   {car.year} {car.name}
                 </p>
@@ -83,7 +83,7 @@ export default function ExploreGrid() {
                   aria-label={`${t.projectsHub.open}: ${project.title}`}
                   className="relative z-10 flex items-center gap-3 rounded-2xl bg-black/5 p-2 pr-4 text-sm font-semibold transition-colors hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10"
                 >
-                  {project.image && <img src={project.image} alt="" loading="lazy" className="h-12 w-20 rounded-xl object-cover object-top" />}
+                  {project.image && <img src={project.image} alt="" loading="lazy" width={1200} height={750} className="h-12 w-20 rounded-xl object-cover object-top" />}
                   <span className="flex-1">{project.title}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </a>
@@ -93,14 +93,14 @@ export default function ExploreGrid() {
         </Tile>
 
         <Tile index={2} href="/media" title={t.home.cards.media.title} teaser={t.home.cards.media.teaser}>
-          <SmartImage src="/assets/gigs/panorama-azotea-2026-11-02.webp" alt={e.mediaAlt} wrapperClassName="aspect-[4/3] w-full overflow-hidden rounded-2xl" className="h-full w-full object-cover" />
+          <SmartImage src="/assets/gigs/panorama-azotea-2026-11-02.webp" alt={e.mediaAlt} width={1200} height={1200} wrapperClassName="aspect-[4/3] w-full overflow-hidden rounded-2xl" className="h-full w-full object-cover" />
         </Tile>
 
         <Tile index={3} href="/dj" title={t.home.cards.dj.title} teaser={t.home.cards.dj.teaser} className="lg:col-span-2">
           <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
             {DISCOGRAPHY.slice(0, 5).map((release, i) => (
               <li key={release.title} className={i > 2 ? 'hidden sm:block' : undefined}>
-                <SmartImage src={release.cover} alt={`${t.music.coverAlt}: ${release.title}`} wrapperClassName="aspect-square w-full overflow-hidden rounded-xl" className="h-full w-full object-cover" />
+                <SmartImage src={release.cover} alt={`${t.music.coverAlt}: ${release.title}`} width={640} height={640} wrapperClassName="aspect-square w-full overflow-hidden rounded-xl" className="h-full w-full object-cover" />
               </li>
             ))}
           </ul>

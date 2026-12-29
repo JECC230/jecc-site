@@ -52,16 +52,37 @@
     @apply rounded-3xl border border-black/5 bg-white/50 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-red-glow/20 hover:shadow-accent dark:border-white/5 dark:bg-white/5 dark:hover:border-white/10;
   }
 
-  /* Primary action: a slow red -> rose gradient with a diffuse red glow
-     that breathes. Every stop keeps white text above 4.5:1. */
+  /* Primary action: a slow red -> rose gradient with a diffuse red glow that
+     breathes. Each effect is a second layer that fades in and out, because
+     opacity runs on the compositor; moving the gradient or animating the shadow
+     repaints every frame. Every stop keeps white text above 4.5:1. */
   .btn-shimmer {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-rose-600 bg-[length:200%_auto] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_40px_-10px_rgba(239,68,68,0.5)] ring-1 ring-inset ring-white/20 transition-transform duration-300 hover:-translate-y-0.5;
-    animation: gradient-x 6s ease infinite, breathe 4s ease-in-out infinite;
+    @apply relative isolate inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-rose-600 bg-[length:200%_auto] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_40px_-10px_rgba(239,68,68,0.5)] ring-1 ring-inset ring-white/20 transition-transform duration-300 hover:-translate-y-0.5;
+  }
+  .btn-shimmer::before,
+  .btn-shimmer::after {
+    @apply pointer-events-none absolute inset-0 -z-10 rounded-full opacity-0 content-[''];
+  }
+  .btn-shimmer::before {
+    @apply bg-gradient-to-r from-red-700 via-red-600 to-rose-600 bg-[length:200%_auto] bg-right ring-1 ring-inset ring-white/20;
+    animation: shimmer 6s ease-in-out infinite;
+  }
+  .btn-shimmer::after {
+    /* Adds up with the resting shadow to 0.7 at the peak. */
+    box-shadow: 0 0 56px -8px rgba(239, 68, 68, 0.4);
+    animation: shimmer 4s ease-in-out infinite;
   }
 
-  /* Keyword highlight: gradient text that drifts. */
+  /* Keyword highlight: gradient text that drifts, the same way. The second layer
+     draws `data-text`, which has to match the content. */
   .text-shimmer {
-    @apply bg-gradient-to-r from-red-700 via-red-600 to-red-700 bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient-x dark:from-red-400 dark:via-rose-300 dark:to-red-400;
+    @apply relative bg-gradient-to-r from-red-700 via-red-600 to-red-700 bg-[length:200%_auto] bg-clip-text text-transparent dark:from-red-400 dark:via-rose-300 dark:to-red-400;
+  }
+  .text-shimmer::after {
+    @apply absolute inset-0 bg-gradient-to-r from-red-700 via-red-600 to-red-700 bg-[length:200%_auto] bg-clip-text bg-right opacity-0 dark:from-red-400 dark:via-rose-300 dark:to-red-400;
+    /* The empty alternative keeps screen readers from reading it twice. */
+    content: attr(data-text) / '';
+    animation: shimmer 6s ease-in-out infinite;
   }
 
   .section-shell {
@@ -69,19 +90,16 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .btn-shimmer,
-    .text-shimmer {
+    .btn-shimmer::before,
+    .btn-shimmer::after,
+    .text-shimmer::after {
       animation: none;
     }
   }
 
-  @keyframes breathe {
-    0%,
-    100% {
-      box-shadow: 0 0 40px -10px rgba(239, 68, 68, 0.5);
-    }
+  @keyframes shimmer {
     50% {
-      box-shadow: 0 0 56px -8px rgba(239, 68, 68, 0.7);
+      opacity: 1;
     }
   }
 

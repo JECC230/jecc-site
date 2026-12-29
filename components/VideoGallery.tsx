@@ -34,6 +34,8 @@ function Thumbnail({ id }: { id: string }) {
       alt=""
       loading="lazy"
       decoding="async"
+      width={1280}
+      height={720}
       onLoad={(e) => check(e.currentTarget)}
       onError={() => setSharp(false)}
       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"

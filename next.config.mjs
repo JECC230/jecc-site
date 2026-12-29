@@ -28,6 +28,13 @@ const nextConfig = {
     unoptimized: true,
   },
   outputFileTracingRoot: __dirname,
+  // Next always ships polyfills for features every browser has had since March 2022
+  // (Safari 15.4, the last to get them), whatever browserslist says. The layout
+  // already needs that version for its `svh` units, so leave them out.
+  webpack: (config) => {
+    config.resolve.alias[path.join(__dirname, 'node_modules/next/dist/build/polyfills/polyfill-module')] = false;
+    return config;
+  },
   // `headers()` is unsupported with a static export (Next warns on build), so
   // it's only registered for the dev server.
   ...(!isExport && {

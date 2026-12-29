@@ -17,13 +17,14 @@ export default function HubCategories() {
   const c = t.home.categories;
 
   const panels = [
-    { id: 'tech', href: '/tech', icon: Code2, image: '/assets/projects/deckcue.webp', fit: 'object-top', facts: [`${PROJECTS.length} ${c.projects}`] },
-    { id: 'car', href: '/car', icon: Car, image: CARS_COVER, fit: 'object-center', facts: CARS.map((car) => `${car.year} · ${car.engine}`) },
+    { id: 'tech', href: '/tech', icon: Code2, image: '/assets/projects/deckcue.webp', size: [1200, 750], fit: 'object-top', facts: [`${PROJECTS.length} ${c.projects}`] },
+    { id: 'car', href: '/car', icon: Car, image: CARS_COVER, size: [1400, 1400], fit: 'object-center', facts: CARS.map((car) => `${car.year} · ${car.engine}`) },
     {
       id: 'dj',
       href: '/dj',
       icon: Disc3,
       image: '/assets/press/broll-panorama-sunset.webp',
+      size: [600, 600],
       fit: 'object-center',
       facts: [`${CONFIRMED_GIG_COUNT} ${c.shows}`, `${DISCOGRAPHY.length} ${c.releases}`],
     },
@@ -42,7 +43,7 @@ export default function HubCategories() {
           {c.title}
         </h2>
         <div className="flex flex-col gap-3 md:flex-row">
-          {panels.map(({ id, href, icon: Icon, image, fit, facts }, i) => (
+          {panels.map(({ id, href, icon: Icon, image, size, fit, facts }, i) => (
             <motion.div
               key={id}
               initial={{ opacity: 0, y: 28 }}
@@ -62,6 +63,10 @@ export default function HubCategories() {
                   <img
                     src={image}
                     alt=""
+                    width={size[0]}
+                    height={size[1]}
+                    loading="lazy"
+                    decoding="async"
                     className={cn(
                       'h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100',
                       fit

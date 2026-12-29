@@ -30,6 +30,8 @@ const config: Config = {
       },
       animation: {
         'fade-up': 'fade-up 0.6s ease-out forwards',
+        rise: 'rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards',
+        bob: 'bob 6s ease-in-out infinite',
         float: 'float 6s ease-in-out infinite',
         'spin-slow': 'spin 14s linear infinite',
         drift: 'drift 22s ease-in-out infinite',
@@ -43,6 +45,12 @@ const config: Config = {
         'fade-up': {
           '0%': { opacity: '0', transform: 'translateY(16px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        rise: {
+          '0%': { transform: 'translateY(24px)' },
+        },
+        bob: {
+          '50%': { transform: 'translateY(-8px)' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
